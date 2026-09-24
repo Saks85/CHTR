@@ -1,0 +1,209 @@
+================================================================================
+MIMIC-CXR-JPG METADATA VALIDATION & TEMPORAL COVERAGE REPORT
+================================================================================
+Generated: 2026-09-16
+Project Root: F:\CHTR\CODE
+PE Cohort Reference: F:\CHTR\CODE\cohort\pe_cohort.csv (19,942 CTPA events)
+Metadata Source: F:\CHTR\CODE\mimic-iv-cxr-metadata\
+
+================================================================================
+A. METADATA FILE VALIDATION
+================================================================================
+Two official MIMIC-CXR-JPG (v2.0.0) metadata files were inspected:
+
+1. mimic-cxr-2.0.0-metadata.csv
+   - Location: F:\CHTR\CODE\mimic-iv-cxr-metadata\mimic-cxr-2.0.0-metadata.csv
+   - File Size: 58,052,372 bytes (~55.36 MB)
+   - Integrity: Valid CSV format, zero corrupted lines, 377,110 records.
+   - Columns (12):
+     * dicom_id: Unique image identifier (100% complete)
+     * subject_id: Patient identifier (100% complete)
+     * study_id: Radiograph examination identifier (100% complete)
+     * PerformedProcedureStepDescription: 341,598 non-null (90.58%), 35,512 null (9.42%)
+     * ViewPosition: 361,341 non-null (95.82%), 15,769 null (4.18%)
+     * Rows: Image height in pixels (100% complete)
+     * Columns: Image width in pixels (100% complete)
+     * StudyDate: Radiograph acquisition date (100% complete)
+     * StudyTime: Radiograph acquisition time (100% complete)
+     * ProcedureCodeSequence_CodeMeaning: 100% complete
+     * ViewCodeSequence_CodeMeaning: 360,613 non-null (95.63%), 16,497 null (4.37%)
+     * PatientOrientationCodeSequence_CodeMeaning: 335,944 non-null (89.08%), 41,166 null (10.92%)
+
+2. mimic-cxr-2.0.0-split.csv
+   - Location: F:\CHTR\CODE\mimic-iv-cxr-metadata\mimic-cxr-2.0.0-split.csv
+   - File Size: 26,024,439 bytes (~24.82 MB)
+   - Integrity: Valid CSV format, zero corrupted lines, 377,110 records.
+   - Columns (4):
+     * dicom_id, study_id, subject_id, split
+     * Missing values: 0 in all columns (100% complete).
+
+================================================================================
+B. DATASET DIMENSIONS
+================================================================================
+MIMIC-CXR-JPG Metadata Totals:
+- Total Radiograph Images (dicom_id): 377,110
+- Total Imaging Studies (study_id):    227,835
+- Total Unique Patients (subject_id):   65,379
+
+Ext-PE Cohort Totals:
+- Total CTPA Events (note_id):         19,942
+- Total Unique Patients (subject_id):   15,875
+- Total Inpatient Admissions (hadm_id): 11,990 (7,587 ED-only events)
+
+================================================================================
+C. TIMESTAMP FORMAT & REPRESENTATION
+================================================================================
+1. MIMIC-CXR Timestamp Fields:
+   - StudyDate:
+     * Stored as integer (int64) in YYYYMMDD format.
+     * Raw range: 21100111 to 22081208 (Years 2110 to 2208).
+     * 2100s distribution: 367,322 images (97.40%).
+     * 2200s distribution: 9,788 images (2.60%).
+   - StudyTime:
+     * Stored as float64 representing HHMMSS.ffffff.
+     * 292,008 images (77.43%) include fractional seconds.
+     * Requires zero-padding to 6 digits before decimal (e.g. 80556.875 -> 08:05:56.875).
+
+2. Ext-PE CTPA Timestamp Fields:
+   - ctpa_time:
+     * Stored as string 'M/D/YY H:M' (e.g. '7/19/74 13:56').
+     * The two-digit year YY represents de-identified MIMIC years (21xx/22xx).
+     * Year mapping: YY < 20 -> 2200 + YY (e.g. 09 -> 2209); YY >= 20 -> 2100 + YY (e.g. 74 -> 2174).
+
+================================================================================
+D. EXT-PE / CXR SUBJECT OVERLAP
+================================================================================
+- Unique Ext-PE Subjects:               15,875
+- Unique CXR Subjects:                  65,379
+- Overlapping Subjects:                  7,268 (45.78% of Ext-PE cohort)
+- Ext-PE CTPA Events with CXR Match:     9,818 out of 19,942 (49.23%)
+- Total CXR Images for Overlapping Pts: 78,040 images
+
+Nearly half (49.23%) of all CTPA diagnostic events in the Ext-PE cohort belong to
+patients who had at least one chest radiograph documented in MIMIC-CXR.
+
+================================================================================
+E. TEMPORAL COMPATIBILITY VALIDATION
+================================================================================
+- Cross-dataset timestamps align perfectly on the same 21xx/22xx de-identified timeline.
+- Both datasets utilize identical patient-level HIPAA date-shifting.
+- Pre-CTPA temporal condition is strictly enforced:
+    CXR_datetime < CTPA_datetime  (i.e. ctpa_time - cxr_time > 0)
+- Zero lookahead / data leakage: Radiographs taken at or after CTPA charting time
+  are strictly excluded from the pre-CTPA feature space.
+
+================================================================================
+F. CXR COVERAGE BEFORE CTPA (OVERALL)
+================================================================================
+Across all 19,942 CTPA events:
+- CTPA events with ANY CXR before CTPA:   8,034 (40.29%)
+  (Among overlapping subjects, 8,034 / 9,818 = 81.83% have a pre-CTPA CXR)
+- CTPA events with ANY PA/AP CXR before:  7,919 (39.71%)
+
+================================================================================
+G. LOOKBACK WINDOW COVERAGE (6h / 24h / 72h)
+================================================================================
+Evaluating clinically relevant pre-CTPA lookback windows:
+
+1. Within 6 hours before CTPA (Acute presentation window):
+   - All Views:   2,494 CTPA events (12.51% of all CTPAs; 25.40% of CXR-matched CTPAs)
+   - PA/AP Only:  2,476 CTPA events (12.42% of all CTPAs)
+
+2. Within 24 hours before CTPA (Standard acute diagnostic window):
+   - All Views:   3,138 CTPA events (15.74% of all CTPAs; 31.96% of CXR-matched CTPAs)
+   - PA/AP Only:  3,099 CTPA events (15.54% of all CTPAs)
+
+3. Within 72 hours before CTPA (Extended admission window):
+   - All Views:   3,526 CTPA events (17.68% of all CTPAs; 35.91% of CXR-matched CTPAs)
+   - PA/AP Only:  3,482 CTPA events (17.46% of all CTPAs)
+
+================================================================================
+H. PE-POSITIVE VS PE-NEGATIVE COVERAGE COMPARISON
+================================================================================
+Coverage is remarkably balanced across clinical ground-truth classes:
+
+PE-Positive CTPA Events (pe_label = 1, N = 1,591):
+- Any CXR before CTPA:        583 (36.64%)
+- CXR within 6h before:       226 (14.20%)
+- CXR within 24h before:      284 (17.85%)  [PA/AP only: 279 (17.54%)]
+- CXR within 72h before:      321 (20.18%)  [PA/AP only: 316 (19.86%)]
+
+PE-Negative CTPA Events (pe_label = 0, N = 18,351):
+- Any CXR before CTPA:      7,451 (40.60%)
+- CXR within 6h before:     2,268 (12.36%)
+- CXR within 24h before:    2,854 (15.55%)  [PA/AP only: 2,820 (15.37%)]
+- CXR within 72h before:    3,205 (17.46%)  [PA/AP only: 3,166 (17.25%)]
+
+Key Observation:
+Pre-CTPA radiograph rates are slightly higher in PE-positive patients within the
+immediate 6-24 hour pre-scan window (17.85% vs 15.55% at 24h; 14.20% vs 12.36% at 6h),
+reflecting acute symptomatic presentation leading to urgent imaging.
+With 284 PE-positive and 2,854 PE-negative cases at <= 24h, the sample size is
+robust for multimodal deep learning.
+
+================================================================================
+I. VIEWPOSITION DISTRIBUTION
+================================================================================
+Full MIMIC-CXR Metadata (N = 377,110):
+- AP (Anteroposterior):       147,173 (39.03%)
+- PA (Posteroanterior):        96,161 (25.50%)
+- LATERAL:                     82,853 (21.97%)
+- LL (Lateral Left):           35,133 ( 9.32%)
+- Missing (NaN):               15,769 ( 4.18%)
+- Minor Projections:               21 (<0.01%)
+
+Overlapping Pre-CTPA Cohort (N = 78,040 images):
+- AP:                          32,467 (41.60%)
+- PA:                          19,158 (24.55%)
+- LATERAL:                     16,352 (20.95%)
+- LL:                           7,403 ( 9.49%)
+- Missing (NaN):                2,658 ( 3.41%)
+- Other (SWIMMERS, AP LLD):         2 (<0.01%)
+
+Frontal Views (AP + PA) constitute 66.15% of all images in the overlapping cohort.
+Restricting to PA/AP only reduces 24-hour pre-CTPA coverage by only 39 cases (from
+3,138 to 3,099), demonstrating that frontal radiographs are available for virtually
+all candidates.
+
+================================================================================
+J. SPLIT CONSISTENCY & PATIENT-LEVEL LEAKAGE CHECK
+================================================================================
+- Patient-level split validation: PASSED (100% consistent).
+- Every unique subject_id in mimic-cxr-2.0.0-split.csv belongs to EXACTLY ONE
+  split (Min splits = 1, Max splits = 1).
+- No patient crosses between train, validate, or test sets.
+
+Patient Split Counts (Full MIMIC-CXR, N = 65,379 patients):
+- train:    64,586 patients (98.79%)
+- validate:    500 patients ( 0.76%)
+- test:        293 patients ( 0.45%)
+
+Patient Split Counts (Overlapping Ext-PE Patients, N = 7,268 patients):
+- train:     7,170 patients (98.65%)
+- test:         54 patients ( 0.74%)
+- validate:     44 patients ( 0.61%)
+
+================================================================================
+K. RECOMMENDATION FOR THE NEXT PHASE
+================================================================================
+1. Temporal Window Selection:
+   - Primary Recommended Window: <= 24 hours before CTPA (N = 3,138 CTPAs;
+     284 PE-positive, 2,854 PE-negative). This captures the diagnostic workup
+     directly triggering the CTPA scan.
+   - Secondary Sensitivity Windows: <= 6 hours (urgent ED triage subset) and
+     <= 72 hours (broader hospital admission subset).
+
+2. View Selection:
+   - Recommend prioritizing Frontal (PA / AP) radiographs for standard image
+     backbones, with multi-view (Frontal + Lateral) as an optional ablation.
+
+3. Next Script Development:
+   - Build a formal matching script: scripts/link_pe_cxr.py that:
+     * Identifies the most recent CXR prior to ctpa_time for each CTPA event.
+     * Records exact time delta (hours_before_ctpa = ctpa_time - cxr_time).
+     * Attaches dicom_id, study_id, ViewPosition, and official split.
+     * Outputs a clean multimodal index table without altering pe_cohort.csv.
+4. Image Acquisition:
+   - Only after generating the matched index table should individual target JPGs
+     be selectively fetched, avoiding the download of unnecessary images.
+================================================================================

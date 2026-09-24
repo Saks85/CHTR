@@ -1,0 +1,27 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets and image corpora
+cxr_images/
+mimic-iv-3.1/
+mimic-iv-cxr-metadata/
+mimic-iv-ed-2.2/
+mimic-iv-ext-pe-pulmonary-embolism-labels-for-ct-pulmonary-angiography-radiology-reports-1.0.0/
+*.jpg
+*.jpeg
+*.png
+
+# Generated cohort tables and source manifests
+cohort/*.csv
+cohort/*.parquet
+cohort_archive_pre_v3_mapping/*.csv
+cohort_archive_pre_v3_mapping/*.parquet
+
+# Python caches and local tooling output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

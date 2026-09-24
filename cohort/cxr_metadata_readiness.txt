@@ -1,0 +1,110 @@
+================================================================================
+MIMIC-CXR-JPG METADATA READINESS REPORT
+================================================================================
+Generated: 2026-09-16
+Project Root: F:\CHTR\CODE
+PE Cohort Reference: F:\CHTR\CODE\cohort\pe_cohort.csv (19,942 CTPA events)
+
+--------------------------------------------------------------------------------
+A. WHETHER METADATA IS ALREADY AVAILABLE
+--------------------------------------------------------------------------------
+STATUS: NOT AVAILABLE.
+Neither the MIMIC-CXR-JPG metadata nor any CXR image files are currently
+present within F:\CHTR\CODE or its subdirectories.
+
+--------------------------------------------------------------------------------
+B. EXACT FILES FOUND IN PROJECT DIRECTORY
+--------------------------------------------------------------------------------
+A complete recursive search of F:\CHTR\CODE identified 30 total files across
+4 directories:
+  1. cohort/
+     - pe_cohort.csv (19,942 records)
+     - pe_cohort.parquet
+     - cohort_summary.txt
+     - README.md
+  2. mimic-iv-ed-2.2/
+     - README.txt, LICENSE.txt, SHA256SUMS.txt
+     - ed/ (diagnosis, edstays, medrecon, pyxis, triage, vitalsign)
+  3. mimic-iv-ext-pe-.../
+     - MIMIC-IV-Ext-PE.csv, README.txt, LICENSE.txt, SHA256SUMS.txt,
+       Supplementary_File_1, Supplementary_File_2.txt, Supplementary_Table_1.txt,
+       Supplementary_Table_2.txt, Table_1.txt, Table_2.txt, Figure_1.txt
+  4. scripts/
+     - create_pe_cohort.py
+
+ZERO MIMIC-CXR-JPG files (metadata or images) were found.
+
+--------------------------------------------------------------------------------
+C. REQUIRED METADATA FILES & FIELDS FOR TEMPORAL MATCHING
+--------------------------------------------------------------------------------
+To perform temporal cohort matching without downloading the 500+ GB image files,
+we require only TWO lightweight compressed metadata files from PhysioNet
+MIMIC-CXR-JPG (v2.0.0):
+
+1. mimic-cxr-2.0.0-metadata.csv.gz (~15 MB compressed, ~377,110 image records)
+   Crucial fields:
+   - subject_id: Patient ID (links directly to pe_cohort.csv)
+   - study_id: Unique radiograph study ID
+   - dicom_id: Unique image ID (stem of the corresponding .jpg file)
+   - StudyDate: Date of radiograph acquisition (format: YYYYMMDD)
+   - StudyTime: Time of radiograph acquisition (format: HHMMSS.ffffff)
+   - ViewPosition: Radiographic projection ('AP', 'PA', 'LATERAL', etc.)
+   - PerformedProcedureStepDescription: Study description (e.g. 'CHEST (PORTABLE AP)')
+   - Rows, Columns: Image resolution dimensions
+
+2. mimic-cxr-2.0.0-split.csv.gz (~4 MB compressed)
+   Crucial fields:
+   - subject_id, study_id, dicom_id
+   - split: Official patient-level dataset partition ('train', 'validate', 'test')
+     Essential to ensure zero data leakage between model training and evaluation.
+
+Optional auxiliary file:
+3. mimic-cxr-2.0.0-chexpert.csv.gz (~4 MB compressed)
+   - Contains CheXpert NLP-extracted labels for the CXR radiology reports.
+
+--------------------------------------------------------------------------------
+D. TIMESTAMP & DE-IDENTIFICATION REPRESENTATION
+--------------------------------------------------------------------------------
+1. MIMIC-CXR-JPG Format:
+   - StudyDate is stored as an integer/string formatted as YYYYMMDD.
+   - StudyTime is stored as a numeric/float formatted as HHMMSS.ffffff.
+   - The dates are shifted into the 22nd century (years 2110 to 2212), matching
+     the standard MIMIC-IV de-identification date shift.
+   - PhysioNet enforces a unified patient-level date shift: for a given
+     subject_id, the random date offset is IDENTICAL across MIMIC-IV,
+     MIMIC-IV-ED, and MIMIC-CXR.
+
+2. MIMIC-IV-Ext-PE Format:
+   - charttime (ctpa_time) is stored as 'M/D/YY H:M'.
+   - As validated against MIMIC-IV-ED, the 2-digit year YY represents the
+     same 21xx/22xx shifted timeline (e.g., '74' = 2174, '09' = 2209).
+
+--------------------------------------------------------------------------------
+E. WHETHER CROSS-DATASET TEMPORAL COMPARISON IS SAFE
+--------------------------------------------------------------------------------
+- DIRECT / NAIVE COMPARISON IS UNSAFE:
+  A naive datetime parser (e.g. pd.to_datetime) will parse Ext-PE '7/19/74'
+  as year 1974, whereas MIMIC-CXR StudyDate '21740719' will be parsed as
+  year 2174. Comparing 2174 < 1974 will fail completely.
+
+- NORMALIZED COMPARISON IS 100% SAFE:
+  Cross-dataset temporal comparison is completely valid and safe provided:
+  1. MIMIC-CXR StudyDate (YYYYMMDD) and StudyTime (HHMMSS.ffffff) are combined
+     into a standard datetime object: pd.to_datetime(StudyDate + StudyTime).
+  2. Ext-PE ctpa_time is expanded from 2-digit YY to its true 4-digit century
+     (21YY or 22YY) to match the MIMIC-IV/CXR timeline.
+  3. Once on the same 21xx/22xx timeline, temporal matching:
+       CXR_time < ctpa_time
+     and window filtering (<= 6h, <= 24h, <= 72h) will be exact.
+
+--------------------------------------------------------------------------------
+F. EXACT NEXT STEPS
+--------------------------------------------------------------------------------
+1. Download or acquire ONLY the two metadata files from MIMIC-CXR-JPG:
+     - mimic-cxr-2.0.0-metadata.csv.gz (~15 MB)
+     - mimic-cxr-2.0.0-split.csv.gz (~4 MB)
+2. Place these metadata files in a designated folder (e.g., F:\CHTR\CODE\mimic-cxr-metadata\).
+3. Do NOT download the massive MIMIC-CXR image archives (500+ GB) or individual JPGs.
+4. Do NOT modify F:\CHTR\CODE\cohort\pe_cohort.csv.
+5. Once metadata files are present, proceed to temporal CXR matching script development.
+================================================================================

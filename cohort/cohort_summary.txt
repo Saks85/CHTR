@@ -1,0 +1,69 @@
+================================================================================
+MIMIC-IV-Ext-PE COHORT SUMMARY REPORT
+================================================================================
+
+1. Source File Inspected:         F:\CHTR\CODE\mimic-iv-ext-pe-pulmonary-embolism-labels-for-ct-pulmonary-angiography-radiology-reports-1.0.0\MIMIC-IV-Ext-PE.csv
+2. Dataset Version Detected:       MIMIC-IV-Ext-PE v1.0.0
+3. Number of Source Records:       19,942
+4. Number of Cohort Records:       19,942 (Exclusions: 0, 100% retained)
+5. Unique Patients (subject_id):   15,875
+6. Unique Admissions (hadm_id):    11,990 (non-null)
+7. Unique CTPA Reports (note_id):  19,942
+
+8. PE-Type Distribution (original classification):
+   - Negative       : 17,902 ( 89.77%)
+   - Acute          :  1,358 (  6.81%)
+   - Chronic        :    320 (  1.60%)
+   - Subsegmental   :    230 (  1.15%)
+   - Equivocal      :     92 (  0.46%)
+   - chronic        :     25 (  0.13%)
+   - equivocal      :     12 (  0.06%)
+   - subsegmental   :      3 (  0.02%)
+
+9. Binary PE Label Distribution:
+   - PE-positive (pe_label = 1):  1,591 (  7.98%)
+     * Acute: 1,358
+     * Subsegmental (including lowercase 'subsegmental'): 233
+   - PE-negative (pe_label = 0): 18,351 ( 92.02%)
+     * Negative: 17,902
+     * Chronic (including lowercase 'chronic'): 345
+     * Equivocal (including lowercase 'equivocal'): 104
+
+10. Missing-Value Summary:
+   - subject_id     :      0 missing ( 0.00%)
+   - hadm_id        :  7,587 missing (38.05%) (Expected: CTPA performed during ED visit without inpatient admission)
+   - note_id        :      0 missing ( 0.00%)
+   - Type_of_PE     :      0 missing ( 0.00%)
+   - pe_label       :      0 missing ( 0.00%)
+   - ctpa_time      :      0 missing ( 0.00%)
+   - storetime      :      0 missing ( 0.00%)
+   - yy09_ambiguous_timestamp:      0 missing ( 0.00%)
+
+11. Duplicate Summary:
+   - Duplicate note_id:                            0
+   - Duplicate (subject_id, hadm_id, note_id):      0
+   - Duplicate (subject_id, hadm_id):              1428
+     Note: (subject_id, hadm_id) duplicates represent patients who underwent
+     multiple CTPA imaging studies during the same hospital stay or multiple
+     ED-only visits. These are valid distinct imaging events and preserved.
+
+12. Timestamp Fields Identified:
+   - charttime: Charting/examination timestamp associated with the radiology note
+   - storetime: Database ingestion/storage timestamp for the report
+
+13. Definition of ctpa_time:
+   - ctpa_time is mapped directly from charttime.
+   - Rationale: charttime represents the documented time of the CTPA exam/report
+     event. It serves as the primary temporal cutoff: all predictor features (EHR,
+     vitals, labs, CXR) must precede ctpa_time to avoid data leakage.
+
+14. Definition of pe_label:
+   - pe_label = 1: Acute PE or Subsegmental PE (Type_of_PE in ['Acute', 'Subsegmental', 'subsegmental'])
+   - pe_label = 0: Negative, Chronic, or Equivocal (Type_of_PE in ['Negative', 'Chronic', 'chronic', 'Equivocal', 'equivocal'])
+
+15. Data Quality Observations & Notes:
+   - Lowercase category variants ('chronic' x25, 'equivocal' x12, 'subsegmental' x3) were found in
+     the source CSV and successfully mapped without data loss.
+   - 7,587 records have null hadm_id corresponding to ED-only visits (consistent with official Table 1).
+   - The radiology text column was excluded from pe_cohort.csv to prevent label/feature leakage.
+================================================================================

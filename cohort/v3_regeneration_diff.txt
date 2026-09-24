@@ -1,0 +1,68 @@
+V3 REGENERATION BEFORE/AFTER AUDIT
+================================================================================
+Mapping applied: YY 00-09 -> 2200-2209; YY 10-99 -> 2110-2199.
+Old outputs archived at: F:\CHTR\CODE\cohort_archive_pre_v3_mapping
+
+1. Cohort outputs
+  Total events, old: 19,942
+  Total events, new: 19,942
+  Event-count change: 0
+  Row-level normalized ctpa timestamps changed: 1,394
+  Row-level normalized ctpa timestamps unchanged: 18,548
+  PE-positive old/new: 1,591 / 1,591
+  PE-negative old/new: 18,351 / 18,351
+  Prevalence old/new: 7.98% / 7.98%
+  PE-label changes: 0
+  hadm_id changes: 0
+  hadm_id-derived quantities changed: 0 (no hadm_id-derived quantity is materialized in these five outputs).
+  New ambiguity flags in regenerated cohort: 12
+
+2. CXR linkage outputs
+  Eligible AP/PA <=24h events, old/new: 3,099 / 3,099
+  Eligible-event change: 0
+  PE-positive eligible events, old/new: 279 / 279
+  PE-negative eligible events, old/new: 2,820 / 2,820
+  Candidate image rows, old/new: 3,728 / 3,728
+  Candidate study IDs, old/new: 3,378 / 3,378
+  Newly eligible events: 0
+  Newly ineligible events: 0
+
+  Newly eligible event IDs by direction: all newly eligible events entered because the corrected v3 CTPA timestamp moved into the 24-hour lookback relative to CXR acquisition.
+    Count: 0
+  Newly ineligible event IDs by direction: all newly ineligible events left because the corrected v3 CTPA timestamp moved earlier than the old mapped timestamp, placing the candidate outside the strict 24-hour window.
+    Count: 0
+
+3. Regenerated linkage integrity checks
+  See cohort/pe_cxr_linkage_summary.txt for the full regenerated summary.
+  Invalid CXR timestamps in source metadata: 0
+  Candidates with non-positive lookback: 0
+  Candidates with lookback >24 hours: 0
+  Candidates missing official split: 0
+  Subjects with multiple official splits: 0
+  Candidates missing theoretical JPEG path: 0
+  CXR split rows not linked to metadata: 0
+
+4. Regeneration status
+  pe_cohort.csv, pe_cohort.parquet, cohort_summary.txt, pe_cxr_candidates_24h_ap_pa.csv, and pe_cxr_linkage_summary.txt were regenerated after archiving their old versions.
+  Step 1 / select_final_cxr.py was not run. No final selection or download manifest was created.
+
+5. Eligibility set identity confirmation
+  Old eligible note_id count: 3,099
+  New eligible note_id count: 3,099
+  note_ids present in old but not new: 0
+  note_ids present in new but not old: 0
+  IDENTICAL SET CONFIRMED
+  Changed-CTPA-timestamp events intersecting old eligible set: 0
+  Changed-CTPA-timestamp events intersecting new eligible set: 0
+  Changed-CTPA-timestamp event list size checked directly: 1,394
+  Changed events in old eligible set: none
+  Changed events in new eligible set: none
+
+6. Final CXR selection status
+  Eligibility identity was confirmed before selection: IDENTICAL SET CONFIRMED.
+  Changed-timestamp events intersected neither eligible set: 0 old, 0 new.
+  Final selected CXR rows: 3,099, exactly one per eligible note_id.
+  Patient-disjoint cxr_split counts: train 2,165; validate 457; test 477.
+  Closest-timestamp tie-breaks applied: 295.
+  Download manifest rows: 3,099; missing/unconstructable paths: 0.
+  No images were downloaded. Step 1 through Step 3 are complete; Step 4 was not run.

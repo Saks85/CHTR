@@ -1,0 +1,12 @@
+STEP 4 DOWNLOAD PLAN NOTE
+=========================
+
+Do not execute this note as a download script.
+
+When image download is approved, iterate over unique `dicom_id` values from
+`cohort/cxr_download_manifest.csv` rather than all 3,099 manifest rows. The
+current manifest has approximately 3,098 unique physical files because one
+selected DICOM is reused by two CTPA events. This avoids a redundant fetch.
+
+Keep `cxr_download_manifest.csv` as the one-row-per-event join table for later
+feature assembly; deduplicate only the actual download requests by `dicom_id`.
