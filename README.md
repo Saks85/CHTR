@@ -16,6 +16,7 @@ Event-level research pipeline for predicting pulmonary embolism before CTPA usin
 - `scripts/`: reproducible cohort construction, CXR linkage/validation, and EHR extraction scripts.
 - `cohort/`: audit reports, methodological notes, and feature-plan documentation.
 - `cohort/README.md`: detailed cohort definition and project changelog.
+- `dataset.md`: local dataset-folder map and GitHub data-handling policy.
 - `cohort/ehr_feature_plan.md`: approved EHR feature dictionary and cutoff rules.
 - `cohort/preprocessing_decisions.md`: intended CXR preprocessing decisions.
 
