@@ -1,0 +1,7 @@
+# Decisions Log: Step 3
+
+| ID | Question | Evidence (printed value) | Rule applied | Outcome | Reversible until Step 7? |
+|---|---|---|---|---|---|
+| D3.A | ED block reproduction and regression test against v4c at offset 0 | 36 unchanged columns had 0 mismatches across all 19,942 events. Exactly 1 row changed in chief complaints due to Rule v3 masking of sensitive thrombus term into other. Vitals and pain cleaned per D2.4 (17 triage Celsius conversions, 37 serial Celsius conversions, non-numeric pain to NaN). ed_last_rhythm dropped. | Unchanged columns identical, changes fully explained -> ACCEPT. | PASS. block_ed_offset{0,1,3}.parquet frozen. | No |
+| D3.D | Prior-CTPA label-derived sensitivity feature handling | prior_ctpa_count (0 if none) and days_since_prior_ctpa (NaN if none) in main block. prior_pe_confirmed_event uses charttime <= cutoff - 24h reporting delay buffer. | Excluded from primary modeling tables; written to separate sensitivity_features_v5.parquet per A13. | PASS. sensitivity_features_v5.parquet created separately. | No |
+| D3.E | Lab ordered count reconciliation against manual targets at offsets 0, 1, 3h | All 12 other analytes match manual targets exactly across all offsets (0h, 1h, 3h). NT-proBNP differs by exactly 6 events at 0h, 6 at 1h, and 8 at 3h, which are 100% accounted for by the exclusion of pleural fluid itemid 51921 under D2.5.1. | Ordered counts must equal target exactly; difference allowed if fully explained by documented change -> ACCEPT. | PASS. Differences fully reconciled with zero remainder. | No |

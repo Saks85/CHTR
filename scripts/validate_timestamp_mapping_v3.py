@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from ext_pe_time import EXT_PE_TIME_PATTERN, parse_ext_pe_timestamp
+
 
 PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
 BUCKETS = [0, 6, 24, 72, 168, 720, float("inf")]
@@ -14,12 +16,7 @@ LABELS = ["0-6h", "6-24h", "24-72h", "72h-7d", "7d-30d", "30d+"]
 
 
 def parse_ctpa(value: object) -> pd.Timestamp:
-    match = PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid ctpa_time: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    mapped_year = 2200 + year if year <= 9 else 2100 + year
-    return pd.Timestamp(datetime(mapped_year, month, day, hour, minute))
+    return parse_ext_pe_timestamp(value)
 
 
 def n(value: int) -> str:
@@ -38,7 +35,7 @@ def main() -> None:
 
     cohort["mapped_ctpa_time"] = cohort["ctpa_time"].map(parse_ctpa)
     cohort["mapped_year"] = cohort["mapped_ctpa_time"].dt.year
-    cohort["raw_yy"] = cohort["ctpa_time"].str.extract(PATTERN)[2].astype(int)
+    cohort["raw_yy"] = cohort["ctpa_time"].str.extract(EXT_PE_TIME_PATTERN)[2].astype(int)
 
     matched = cohort.merge(patients, on="subject_id", how="inner", validate="many_to_one")
     shifted_min = int(patients["anchor_year"].min())

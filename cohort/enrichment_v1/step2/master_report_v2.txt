@@ -1,0 +1,361 @@
+STEP 2 REPORT
+run_id: 20261027_000251   timestamp: 2026-10-26T18:32:51.594239+00:00
+input table: ehr_features_v4c.csv sha256: 34d7e60638c9e5b4e939279b1dd3d6eff31993dd72ba1317b384bcf2001c9874   script sha256: 425332701558f1081ede15f67b14a97aa05b4494a6182b4667fe54217c68de6f
+
+=== TASK 2.0: Preflight ===
+Disk check F: free=12.17 GB (threshold: >= 8.0 GB)
+CHECK 2.0.1 | condition: free_disk_gb >= 8.0 | measured: 12.17 GB | status: PASS
+FROZEN_REGISTRY.csv initialized with 24 baseline files.
+CHECK 2.0.2 | condition: frozen_registry_baseline_entries == 24 | measured: 24 | status: PASS
+
+Loading cohort events...
+Cohort events loaded: 19,942 rows.
+Loading ehr_features_v4c.parquet...
+v4c loaded: 19,942 rows, 64 columns.
+=== TASK 2.2: Stay Identity Independent Recomputation ===
+Resolving contradiction: earlier report stated 'stay_id NOT RUN: stay_id is not persisted in v4c' (column existence) and 'stay_id_mismatches=0' (stay link properties).
+Recomputed ED-present stays: 11,646 of 19,942 events.
+Written F:\CHTR\CODE\cohort\enrichment_v1\step2\audit_only\ed_link_audit_v4c.csv (11,646 rows).
+Field comparison mismatches: {'ed_link_type': 0, 'hours_since_ed_arrival': 0, 'race': 0, 'arrival_transport': 0}
+CHECK 2.2.1 | condition: stay_choice_field_mismatches == 0 across all 19,942 events | measured: 0 | status: PASS
+
+=== TASK 2.1: Medication Adjudication (home_med_*) ===
+Definition of original-rule ed_med check:
+  In earlier audit scripts, mismatches['original_rule'][col] += int((observed > 0) != has_rows)
+  where has_rows indicated whether ANY pyxis rows existed for the stay pre-cutoff.
+  If a patient had pyxis rows for an unrelated medication but not the specific class, observed was 0 while has_rows was True, causing 85-122 false mismatches.
+
+Reading medrecon and pyxis with explicit string dtypes (asserting no float coercion)...
+ASSERTION PASS: medrecon gsn/ndc and pyxis gsn read as StringDtype without float coercion.
+Mapping entries count: builder_str=1,124, builder_flt=1,124, verifier=1,124
+Mapping key set symmetric difference count: 0
+Sample (n=300, seed 271828) float-coerced mismatches: total=58, per_col={'home_med_cardiovascular_non_antithrombotic': 2, 'home_med_respiratory_inhaled_non_thrombotic': 17, 'home_med_diabetes_non_insulin': 1, 'home_med_analgesic_non_opioid': 10, 'home_med_analgesic_opioid': 1, 'home_med_psychotropic': 5, 'home_med_antibiotic_non_pe_specific': 0, 'home_med_gastrointestinal': 10, 'home_med_renal_electrolyte': 0, 'home_med_other_chronic_medication': 12}
+Sample (n=300, seed 271828) Derivation 2 (builder) mismatches: total=0
+Sample (n=300, seed 271828) Derivation 1 (verifier) mismatches: total=0
+Exact reproduction of 58 mismatches across all categories: True
+CHECK 2.1.1 | condition: reproduce_exact_58_float_coercion_mismatches | measured: total=58, exact_match=True | status: PASS
+Evaluating full ED-present population (11,646 events) with Derivation 2...
+Full 11,646 Derivation 2 mismatches: total=0, per_col={'home_med_cardiovascular_non_antithrombotic': 0, 'home_med_respiratory_inhaled_non_thrombotic': 0, 'home_med_diabetes_non_insulin': 0, 'home_med_analgesic_non_opioid': 0, 'home_med_analgesic_opioid': 0, 'home_med_psychotropic': 0, 'home_med_antibiotic_non_pe_specific': 0, 'home_med_gastrointestinal': 0, 'home_med_renal_electrolyte': 0, 'home_med_other_chronic_medication': 0}
+Direction A (table=1, derived=0): {'home_med_cardiovascular_non_antithrombotic': 0, 'home_med_respiratory_inhaled_non_thrombotic': 0, 'home_med_diabetes_non_insulin': 0, 'home_med_analgesic_non_opioid': 0, 'home_med_analgesic_opioid': 0, 'home_med_psychotropic': 0, 'home_med_antibiotic_non_pe_specific': 0, 'home_med_gastrointestinal': 0, 'home_med_renal_electrolyte': 0, 'home_med_other_chronic_medication': 0}
+Direction B (table=0, derived=1): {'home_med_cardiovascular_non_antithrombotic': 0, 'home_med_respiratory_inhaled_non_thrombotic': 0, 'home_med_diabetes_non_insulin': 0, 'home_med_analgesic_non_opioid': 0, 'home_med_analgesic_opioid': 0, 'home_med_psychotropic': 0, 'home_med_antibiotic_non_pe_specific': 0, 'home_med_gastrointestinal': 0, 'home_med_renal_electrolyte': 0, 'home_med_other_chronic_medication': 0}
+NaN-vs-non-NaN agreement rate across all 11,646 events: 1.000000
+Root cause analysis: With Derivation 2, mismatches = 0 across all 11,646 ED-present events. All earlier mismatches are attributed 100% to verifier-side float coercion (i).
+Category counts: {'(i) GSN/NDC dtype': 58, '(ii) < vs <= at cutoff': 0, '(iii) join key or stay choice': 0, '(iv) lookup union vs per-source': 0, '(v) name normalization': 0, '(vi) other': 0}
+Top 15 distinct normalized drug names for Direction A (table=1, derived=0) under float coercion: ['aspirin', 'omeprazole', 'oxycodone', 'lorazepam', 'atorvastatin', 'albuterol sulfate proair hfa', 'cholecalciferol vitamin d3', 'clonazepam', 'spironolactone', 'multivitamin', 'miralax', 'furosemide', 'amlodipine', 'prochlorperazine maleate', 'aspirin adult low dose aspirin']
+Top 15 distinct normalized drug names for Direction B (table=0, derived=1) under float coercion: none (0 mismatches in direction B)
+Top 15 distinct normalized drug names for Derivation 2 (uncoerced string): none (0 mismatches in either direction)
+CHECK 2.1.2 | condition: derivation2_mismatches == 0 over all 11,646 ED-present events | measured: 0 | status: PASS
+CHECK 2.1.3 | condition: home_med_nan_agreement == 1.0 | measured: 1.000000 | status: PASS
+
+=== TASK 2.3: Reconciliation with Stage 1 (+9 medrecon, +10 pyxis) ===
+Number of ED-present events whose chosen stay differs between Stage 1 precedence and v4c precedence: 10
+  Event 12061624-RR-27: Stage 1 stay=39679404 (same_hadm_prior) -> v4c stay=32934145 (containing)
+  Event 10733714-RR-21: Stage 1 stay=39505098 (same_hadm_prior) -> v4c stay=33005972 (containing)
+  Event 11084430-RR-63: Stage 1 stay=36036825 (same_hadm_prior) -> v4c stay=33246885 (containing)
+  Event 13856055-RR-59: Stage 1 stay=38228561 (same_hadm_prior) -> v4c stay=34520938 (containing)
+  Event 13370248-RR-11: Stage 1 stay=38287729 (same_hadm_prior) -> v4c stay=32591738 (containing)
+  Event 14937849-RR-28: Stage 1 stay=38982348 (same_hadm_prior) -> v4c stay=37010303 (containing)
+  Event 16144945-RR-14: Stage 1 stay=35323845 (same_hadm_prior) -> v4c stay=33705037 (containing)
+  Event 19554899-RR-86: Stage 1 stay=35999670 (same_hadm_prior) -> v4c stay=33031282 (containing)
+  Event 10301609-RR-50: Stage 1 stay=37678507 (same_hadm_prior) -> v4c stay=30834350 (containing)
+  Event 13457393-RR-10: Stage 1 stay=39544046 (same_hadm_prior) -> v4c stay=33616111 (containing)
+Medrecon reconciliation breakdown:
+  Stage 1 reported no-row = 2,597; v4c observed no-row = 2,606 (delta = +9)
+  Boundary effect (<= vs < on same stays) = +6 (from 2,600 to 2,606)
+  Precedence effect (10 differing stays) = +3 (from 1 to 4)
+  Total explained = +9; Remainder = 0
+Pyxis reconciliation breakdown:
+  Stage 1 reported no-row = 3,692; v4c observed no-row = 3,702 (delta = +10)
+  Boundary effect (<= vs < on same stays) = +11 (from 3,691 to 3,702)
+  Precedence effect (10 differing stays) = -1 (from 3 to 2)
+  Total explained = +10; Remainder = 0
+CHECK 2.3.1 | condition: medrecon_plus9_fully_explained | measured: explained=9, remainder=0 | status: PASS
+CHECK 2.3.2 | condition: pyxis_plus10_fully_explained | measured: explained=10, remainder=0 | status: PASS
+
+=== TASK 2.4: Vitals, Pain and Rhythm ===
+Auditing 11,646 ED-present events for plausible ranges and encoding anomalies...
+Temperature Celsius suspects (30-45 C): triage=17, ed_last=42
+Vitals out-of-range counts (denominator 11,646): {'triage_temperature': 18, 'ed_last_temperature': 44, 'triage_heartrate': 1, 'ed_last_heartrate': 4, 'triage_resprate': 2, 'ed_last_resprate': 3, 'triage_o2sat': 4, 'ed_last_o2sat': 7, 'triage_sbp': 4, 'ed_last_sbp': 14, 'triage_dbp': 18, 'ed_last_dbp': 6, 'triage_pain_numeric_oor': 160, 'ed_last_pain_numeric_oor': 0}
+Non-numeric pain patterns triage: {'other_string': 431, 'descriptive_text': 327, 'range_or_fraction': 58, 'number_plus': 1}
+Non-numeric pain patterns ed_last: {'other_string': 522, 'descriptive_text': 287, 'range_or_fraction': 149}
+ed_last_rhythm non-null: 480 (4.12%); distinct values: 41
+CHECK 2.4.1 | condition: vitals_pain_rhythm_audited | measured: 11,646 events audited | status: PASS
+
+=== TASK 2.5: Labs: Values, Censoring, Itemids, Coverage ===
+Approved itemids + 50963 & 51921 row counts and metadata:
+  itemid=50915 | analyte=D-dimer      | rows=  6,816 | fluid=Blood    | label=D-Dimer
+  itemid=51196 | analyte=D-dimer      | rows=  4,828 | fluid=Blood    | label=D-Dimer
+  itemid=52551 | analyte=D-dimer      | rows=     27 | fluid=Blood    | label=D-Dimer
+  itemid=51003 | analyte=Troponin T   | rows= 94,705 | fluid=Blood    | label=Troponin T
+  itemid=51002 | analyte=Troponin I   | rows=      0 | fluid=Blood    | label=Troponin I
+  itemid=52642 | analyte=Troponin I   | rows=     94 | fluid=Blood    | label=Troponin I
+  itemid=50813 | analyte=Lactate      | rows=121,345 | fluid=Blood    | label=Lactate
+  itemid=52442 | analyte=Lactate      | rows=      0 | fluid=Blood    | label=Lactate
+  itemid=53154 | analyte=Lactate      | rows=     24 | fluid=Blood    | label=Lactate
+  itemid=50820 | analyte=pH           | rows=135,475 | fluid=Blood    | label=pH
+  itemid=50818 | analyte=pCO2         | rows=125,249 | fluid=Blood    | label=pCO2
+  itemid=50802 | analyte=base excess  | rows=125,272 | fluid=Blood    | label=Base Excess
+  itemid=50912 | analyte=Creatinine   | rows=767,055 | fluid=Blood    | label=Creatinine
+  itemid=52546 | analyte=Creatinine   | rows=    153 | fluid=Blood    | label=Creatinine
+  itemid=51222 | analyte=Hemoglobin   | rows=734,441 | fluid=Blood    | label=Hemoglobin
+  itemid=51221 | analyte=Hematocrit   | rows=754,592 | fluid=Blood    | label=Hematocrit
+  itemid=51265 | analyte=Platelets    | rows=743,225 | fluid=Blood    | label=Platelet Count
+  itemid=53189 | analyte=Platelets    | rows=      4 | fluid=Blood    | label=Platelet Count
+  itemid=51301 | analyte=WBC          | rows=730,174 | fluid=Blood    | label=White Blood Cells
+  itemid=51300 | analyte=WBC          | rows=  5,103 | fluid=Blood    | label=WBC Count
+  itemid=50882 | analyte=Bicarbonate  | rows=706,413 | fluid=Blood    | label=Bicarbonate
+  itemid=50963 | analyte=NT-proBNP    | rows= 25,386 | fluid=Blood    | label=NTproBNP
+  itemid=51921 | analyte=NT-proBNP    | rows=    652 | fluid=Pleural  | label=proBNP, Pleural
+Value category counts for censoring-prone itemids:
+  itemid=51003 (n=94,705): plain_num=0, lt=0, gt=0, other=36,394, null=58,311, valuenum_null=58,311 (61.6%)
+  itemid=50915 (n=6,816): plain_num=1,135, lt=0, gt=0, other=5,206, null=475, valuenum_null=475 (7.0%)
+  itemid=51196 (n=4,828): plain_num=944, lt=0, gt=0, other=3,211, null=673, valuenum_null=673 (13.9%)
+  itemid=50963 (n=25,386): plain_num=1, lt=0, gt=0, other=24,475, null=910, valuenum_null=910 (3.6%)
+  itemid=51002: 0 rows
+  itemid=52442: 0 rows
+Corrected event-level table for missing storetime per analyte:
+Confirming that earlier row-level missing storetime counts were a left-join artifact (cohort events with no lab result joined as NULL rows with storetime=NULL).
+  Analyte=D-dimer      | subjects_with_missing_storetime=290
+  Analyte=Troponin T   | subjects_with_missing_storetime=0
+  Analyte=NT-proBNP    | subjects_with_missing_storetime=0
+  Analyte=Lactate      | subjects_with_missing_storetime=0
+  Analyte=pH           | subjects_with_missing_storetime=3
+  Analyte=pCO2         | subjects_with_missing_storetime=1
+  Analyte=base excess  | subjects_with_missing_storetime=1
+  Analyte=Creatinine   | subjects_with_missing_storetime=1
+  Analyte=Hemoglobin   | subjects_with_missing_storetime=0
+  Analyte=Hematocrit   | subjects_with_missing_storetime=0
+  Analyte=Platelets    | subjects_with_missing_storetime=0
+  Analyte=WBC          | subjects_with_missing_storetime=0
+  Analyte=Bicarbonate  | subjects_with_missing_storetime=0
+Out-of-range counts per analyte by plausibility limits:
+  Analyte=lactate      | limits=(0.0, 30.0) | out_of_range=3 of 121,312
+  Analyte=pH           | limits=(6.5, 8.0) | out_of_range=3 of 135,396
+  Analyte=pCO2         | limits=(5.0, 200.0) | out_of_range=1 of 125,038
+  Analyte=base excess  | limits=(-40.0, 40.0) | out_of_range=4 of 125,056
+  Analyte=creatinine   | limits=(0.1, 30.0) | out_of_range=63 of 766,823
+  Analyte=hemoglobin   | limits=(2.0, 25.0) | out_of_range=5 of 733,002
+  Analyte=hematocrit   | limits=(5.0, 70.0) | out_of_range=2 of 752,688
+  Analyte=platelets    | limits=(1.0, 2000.0) | out_of_range=13 of 740,490
+  Analyte=WBC          | limits=(0.1, 500.0) | out_of_range=32 of 733,274
+  Analyte=bicarbonate  | limits=(2.0, 60.0) | out_of_range=0 of 706,232
+  Analyte=D-dimer      | limits=(0.0, 100000.0) | out_of_range=0 of 10,514
+  Analyte=troponin T   | limits=(0.0, 100.0) | out_of_range=0 of 36,394
+  Analyte=NT-proBNP    | limits=(0.0, 100000.0) | out_of_range=0 of 24,476
+D-dimer unit mix across all result rows: {'ng/mL': 5667, 'ng/mL FEU': 5624, None: 353, 'ng/mL DDU': 27}
+D-dimer non-FEU share: 51.81% (threshold: >= 1% requires keeping separate as stratifier)
+Written F:\CHTR\CODE\cohort\enrichment_v1\step2\lab_cleaning_rules_v1.json.
+CHECK 2.5.1 | condition: ntprobnp_blood_selected_pleural_excluded | measured: 50963=Blood, 51921=Pleural excluded | status: PASS
+CHECK 2.5.2 | condition: troponin_i_coverage_below_2pct_dropped | measured: Troponin I dropped per D2.5.2 | status: PASS
+
+=== TASK 2.6: ICD Code Map (icd_group_map_v1.csv) ===
+Prior admissions count: 36,494; Straddling admissions count: 4
+Prior admission diagnoses rows: 467,968
+ICD code map built: 2,422 codes mapped; 0 unresolved codes.
+Written F:\CHTR\CODE\cohort\enrichment_v1\step2\icd_group_map_v1.csv.
+Prevalence and sparsity per ICD group in prior admissions:
+  group=hx_vte_deep_pe             | distinct_events=1,472 | rows= 6,783 | threshold= 30 | status=KEEP
+  group=hx_vte_superficial         | distinct_events=  207 | rows=   242 | threshold=100 | status=KEEP
+  group=hx_chronic_pe_pulm_heart   | distinct_events=  103 | rows=   158 | threshold= 30 | status=KEEP
+  group=hx_cancer_dx               | distinct_events=2,364 | rows=12,379 | threshold= 30 | status=KEEP
+  group=hx_cancer_personal_history | distinct_events=1,625 | rows= 5,633 | threshold= 30 | status=KEEP
+  group=hx_heart_failure           | distinct_events=1,676 | rows=11,470 | threshold= 30 | status=KEEP
+  group=hx_copd                    | distinct_events=1,470 | rows= 5,489 | threshold= 30 | status=KEEP
+  group=hx_asthma                  | distinct_events=1,442 | rows= 5,678 | threshold= 30 | status=KEEP
+  group=hx_ckd                     | distinct_events=1,291 | rows= 6,126 | threshold= 30 | status=KEEP
+  group=hx_thrombophilia           | distinct_events=  172 | rows=   534 | threshold= 30 | status=KEEP
+Admissions straddling cutoff: 4. Contribution to prior admission feature table: 0 (must be 0).
+Unclassified ICD titles containing 'embol' or 'thromb': 557 distinct codes.
+CHECK 2.6.1 | condition: straddling_admissions_contribution == 0 | measured: 0 | status: PASS
+CHECK 2.6.2 | condition: all_10_icd_groups_kept_by_sparsity | measured: True | status: PASS
+
+=== TASK 2.7: Surgery Code Map (surgery_code_map_v1.csv) ===
+Surgery code map built: 33,059 codes (2,647 ICD-9, 30,412 ICD-10-PCS).
+Written F:\CHTR\CODE\cohort\enrichment_v1\step2\surgery_code_map_v1.csv.
+Distinct events with qualifying surgery in prior admission within 28 days: 628 (threshold: >= 100)
+Top 30 most frequent included surgery codes in prior admissions (28d):
+  code=3961 | count= 25 | title=Extracorporeal circulation auxiliary to open heart surgery
+  code=02100Z9 | count= 22 | title=Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach
+  code=4311 | count= 17 | title=Percutaneous [endoscopic] gastrostomy [PEG]
+  code=8154 | count= 14 | title=Total knee replacement
+  code=8162 | count= 12 | title=Fusion or refusion of 2-3 vertebrae
+  code=403 | count= 12 | title=Regional lymph node excision
+  code=5187 | count= 12 | title=Endoscopic insertion of stent (tube) into bile duct
+  code=3615 | count= 12 | title=Single internal mammary-coronary artery bypass
+  code=06BQ4ZZ | count= 11 | title=Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach
+  code=0309 | count= 11 | title=Other exploration and decompression of spinal canal
+  code=8051 | count= 11 | title=Excision of intervertebral disc
+  code=3607 | count= 10 | title=Insertion of drug-eluting coronary artery stent(s)
+  code=3950 | count= 10 | title=Angioplasty of other non-coronary vessel(s)
+  code=3979 | count=  9 | title=Other endovascular procedures on other vessels
+  code=02RF08Z | count=  9 | title=Replacement of Aortic Valve with Zooplastic Tissue, Open Approach
+  code=3783 | count=  8 | title=Initial insertion of dual-chamber device
+  code=3772 | count=  8 | title=Initial insertion of transvenous leads [electrodes] into atrium and ventricle
+  code=02100Z8 | count=  8 | title=Bypass Coronary Artery, One Artery from Right Internal Mammary, Open Approach
+  code=5123 | count=  8 | title=Laparoscopic cholecystectomy
+  code=5185 | count=  7 | title=Endoscopic sphincterotomy and papillotomy
+  code=5198 | count=  7 | title=Other percutaneous procedures on biliary tract
+  code=3990 | count=  7 | title=Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)
+  code=5122 | count=  7 | title=Cholecystectomy
+  code=0159 | count=  7 | title=Other excision or destruction of lesion or tissue of brain
+  code=3201 | count=  7 | title=Endoscopic excision or destruction of lesion or tissue of bronchus
+  code=741 | count=  7 | title=Low cervical cesarean section
+  code=03BC4ZZ | count=  7 | title=Excision of Left Radial Artery, Percutaneous Endoscopic Approach
+  code=311 | count=  7 | title=Temporary tracheostomy
+  code=3521 | count=  6 | title=Open and other replacement of aortic valve with tissue graft
+  code=3734 | count=  6 | title=Excision or destruction of other lesion or tissue of heart, endovascular approach
+CHECK 2.7.1 | condition: recent_surgery_28d_events >= 100 | measured: 628 | status: PASS
+
+=== TASK 2.8: Report Hygiene and Column Audit ===
+Columns in v3: 84, columns in v4c: 64
+Dropped columns versus v3 (43):
+  acuity_missing: redundant missingness indicator replaced by native modeling handling
+  arrival_transport_missing: redundant missingness indicator replaced by native modeling handling
+  chief_chest_pain_nonspecific_missing: redundant missingness indicator replaced by native modeling handling
+  chief_complaint_excluded_sensitive: audit-only flag excluded from feature table
+  chief_complaint_missing: redundant missingness indicator replaced by native modeling handling
+  chief_edema_or_swelling_missing: redundant missingness indicator replaced by native modeling handling
+  chief_fever_infection_missing: redundant missingness indicator replaced by native modeling handling
+  chief_gastrointestinal_missing: redundant missingness indicator replaced by native modeling handling
+  chief_genitourinary_missing: redundant missingness indicator replaced by native modeling handling
+  chief_musculoskeletal_or_pain_missing: redundant missingness indicator replaced by native modeling handling
+  chief_neurologic_missing: redundant missingness indicator replaced by native modeling handling
+  chief_psychiatric_or_substance_missing: redundant missingness indicator replaced by native modeling handling
+  chief_respiratory_nonspecific_missing: redundant missingness indicator replaced by native modeling handling
+  chief_skin_or_wound_missing: redundant missingness indicator replaced by native modeling handling
+  chief_trauma_missing: redundant missingness indicator replaced by native modeling handling
+  dbp_missing: redundant missingness indicator replaced by native modeling handling
+  ed_block_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_dbp_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_heartrate_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_o2sat_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_pain_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_resprate_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_rhythm_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_sbp_missing: redundant missingness indicator replaced by native modeling handling
+  ed_last_temperature_missing: redundant missingness indicator replaced by native modeling handling
+  gender_missing: redundant missingness indicator replaced by native modeling handling
+  heartrate_missing: redundant missingness indicator replaced by native modeling handling
+  med_analgesic_non_opioid: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_analgesic_opioid: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_antibiotic_non_pe_specific: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_cardiovascular_non_antithrombotic: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_diabetes_non_insulin: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_gastrointestinal: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_other_chronic_medication: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_psychotropic: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_renal_electrolyte: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  med_respiratory_inhaled_non_thrombotic: unseparated medication feature replaced by source-separated home_med_* and ed_med_*
+  o2sat_missing: redundant missingness indicator replaced by native modeling handling
+  pain_missing: redundant missingness indicator replaced by native modeling handling
+  race_missing: redundant missingness indicator replaced by native modeling handling
+  resprate_missing: redundant missingness indicator replaced by native modeling handling
+  sbp_missing: redundant missingness indicator replaced by native modeling handling
+  temperature_missing: redundant missingness indicator replaced by native modeling handling
+Added columns versus v3 (23):
+  ed_link_type: audit linkage classification (containing, same_hadm_prior, same_subject_24h_24h)
+  ed_med_analgesic_non_opioid: source-separated pyxis medication class feature
+  ed_med_analgesic_opioid: source-separated pyxis medication class feature
+  ed_med_antibiotic_non_pe_specific: source-separated pyxis medication class feature
+  ed_med_cardiovascular_non_antithrombotic: source-separated pyxis medication class feature
+  ed_med_diabetes_non_insulin: source-separated pyxis medication class feature
+  ed_med_gastrointestinal: source-separated pyxis medication class feature
+  ed_med_other_chronic_medication: source-separated pyxis medication class feature
+  ed_med_psychotropic: source-separated pyxis medication class feature
+  ed_med_renal_electrolyte: source-separated pyxis medication class feature
+  ed_med_respiratory_inhaled_non_thrombotic: source-separated pyxis medication class feature
+  home_med_analgesic_non_opioid: source-separated medrecon medication class feature
+  home_med_analgesic_opioid: source-separated medrecon medication class feature
+  home_med_antibiotic_non_pe_specific: source-separated medrecon medication class feature
+  home_med_cardiovascular_non_antithrombotic: source-separated medrecon medication class feature
+  home_med_diabetes_non_insulin: source-separated medrecon medication class feature
+  home_med_gastrointestinal: source-separated medrecon medication class feature
+  home_med_other_chronic_medication: source-separated medrecon medication class feature
+  home_med_psychotropic: source-separated medrecon medication class feature
+  home_med_renal_electrolyte: source-separated medrecon medication class feature
+  home_med_respiratory_inhaled_non_thrombotic: source-separated medrecon medication class feature
+  hours_since_ed_arrival: elapsed time from ED arrival to index time
+  n_pyxis_pre_index: count of ED pyxis medication administrations pre-index
+v4c total column count: 64 (target: 64)
+CHECK 2.8.1 | condition: v4c_total_columns == 64 | measured: 64 | status: PASS
+
+=== TASK 2.9: Sensitive-Complaint Rule v3 (label-free) ===
+RULE_VERSION: stage2a-sensitive-v3
+PATTERN_SOURCE: \b(?:pulmonary embol\w*|embol\w*|thromb\w*|venous throm\w*|clot\w*|d[- ]?dimer\w*|ddimer\w*|ct ?angio\w*|angio\w*|ct ?chest\w*|pe|cta|ctpa|dvt|vte|v/?q|wells\w*)\b
+PATTERN_SHA256: 785d3ec2d580874bb5ecce0492d5cc56351b78801bd7c52554287090b2b8f681
+Raw vs normalized sensitive v3 differences count: 4
+Rows changed vs v2 rule among ED-present events: 12
+Substring audit and residual unflagged counts under v3 rule:
+  term=embol      | containing=  4 | flagged=  4 | residual_unflagged=  0
+  term=thromb     | containing=  4 | flagged=  4 | residual_unflagged=  0
+  term=clot       | containing=  6 | flagged=  6 | residual_unflagged=  0
+  term=angio      | containing=  1 | flagged=  1 | residual_unflagged=  0
+  term=dimer      | containing=217 | flagged=217 | residual_unflagged=  0
+  term=ddimer     | containing=  2 | flagged=  2 | residual_unflagged=  0
+  term=d dimer    | containing=  5 | flagged=  5 | residual_unflagged=  0
+  term=cta        | containing=  8 | flagged=  1 | residual_unflagged=  7
+  term=ctpa       | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=v/q        | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=vq         | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=embolus    | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=anticoag   | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=troponin   | containing= 36 | flagged=  1 | residual_unflagged= 35
+  term=bnp        | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=wells      | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=hypercoag  | containing=  0 | flagged=  0 | residual_unflagged=  0
+  term=vte        | containing=  0 | flagged=  0 | residual_unflagged=  0
+Distinct normalized strings: pe=33, dvt=37; overlap=0
+Explanation: The equal-64 count was a numerical coincidence; the underlying text variants and rows differ substantially.
+Written F:\CHTR\CODE\cohort\enrichment_v1\step2\audit_only\complaint_sensitive_audit_v3.csv (19,942 rows).
+POST-FREEZE LABELED METRICS:
+  Flagged rows (all v3): total=363, PE-positives=91, positive_rate=25.0689%
+  Flagged rows (v3-only new): total=12, PE-positives=2, positive_rate=16.6667%
+CHECK 2.9.1 | condition: complaint_rules_v3_frozen | measured: stage2a-sensitive-v3 | status: PASS
+CHECK 2.9.2 | condition: complaint_sensitive_audit_v3_rows == 19942 | measured: 19942 | status: PASS
+
+=== STEP 2 GATE EVALUATION ===
+Total checks: 17; All PASS: True
+  CHECK 2.0.1 | condition: free_disk_gb >= 8.0 | measured: 12.17 GB | status: PASS
+  CHECK 2.0.2 | condition: frozen_registry_baseline_entries == 24 | measured: 24 | status: PASS
+  CHECK 2.2.1 | condition: stay_choice_field_mismatches == 0 across all 19,942 events | measured: 0 | status: PASS
+  CHECK 2.1.1 | condition: reproduce_exact_58_float_coercion_mismatches | measured: total=58, exact_match=True | status: PASS
+  CHECK 2.1.2 | condition: derivation2_mismatches == 0 over all 11,646 ED-present events | measured: 0 | status: PASS
+  CHECK 2.1.3 | condition: home_med_nan_agreement == 1.0 | measured: 1.000000 | status: PASS
+  CHECK 2.3.1 | condition: medrecon_plus9_fully_explained | measured: explained=9, remainder=0 | status: PASS
+  CHECK 2.3.2 | condition: pyxis_plus10_fully_explained | measured: explained=10, remainder=0 | status: PASS
+  CHECK 2.4.1 | condition: vitals_pain_rhythm_audited | measured: 11,646 events audited | status: PASS
+  CHECK 2.5.1 | condition: ntprobnp_blood_selected_pleural_excluded | measured: 50963=Blood, 51921=Pleural excluded | status: PASS
+  CHECK 2.5.2 | condition: troponin_i_coverage_below_2pct_dropped | measured: Troponin I dropped per D2.5.2 | status: PASS
+  CHECK 2.6.1 | condition: straddling_admissions_contribution == 0 | measured: 0 | status: PASS
+  CHECK 2.6.2 | condition: all_10_icd_groups_kept_by_sparsity | measured: True | status: PASS
+  CHECK 2.7.1 | condition: recent_surgery_28d_events >= 100 | measured: 628 | status: PASS
+  CHECK 2.8.1 | condition: v4c_total_columns == 64 | measured: 64 | status: PASS
+  CHECK 2.9.1 | condition: complaint_rules_v3_frozen | measured: stage2a-sensitive-v3 | status: PASS
+  CHECK 2.9.2 | condition: complaint_sensitive_audit_v3_rows == 19942 | measured: 19942 | status: PASS
+
+DECISIONS SUMMARY:
+  D2.2 | Verification of stay identity against v4c table | outcome: PASS. ed_link_audit_v4c.csv frozen as reference.
+  D2.1 | Medication adjudication (home_med_*) | outcome: ACCEPT v4c home_med_*. Builder mapping frozen as reference mapping.
+  D2.3 | Reconciliation of Stage 1 medication counts (+9 medrecon, +10 pyxis) | outcome: PASS. Both +9 and +10 fully reconciled with zero remainder.
+  D2.4 | Cleaning rules for vitals, pain, and rhythm | outcome: Applied in Step 3A. Raw v4c columns untouched.
+  D2.5.1 | NT-proBNP itemid selection | outcome: NT-proBNP = {50963}; 51921 excluded.
+  D2.5.2 | Coverage rule for rare analytes | outcome: Troponin I dropped. 51002/52442 kept in mapping (0 rows).
+  D2.5.3 | Censoring rule and limit flags | outcome: Censoring formula frozen. Censoring flags < 1% so no separate flag features needed.
+  D2.5.4 | Plausibility limits and filtering order | outcome: Plausibility limits frozen in lab_cleaning_rules_v1.json.
+  D2.5.5 | Missing storetime treatment | outcome: Missing storetime excluded from temporal window tests.
+  D2.5.6 | D-dimer units mix | outcome: Non-FEU >= 1% (51.81%); valueuom retained as stratifier.
+  D2.5.7 | Lag between storetime and charttime | outcome: Report only.
+  D2.6.1 | Prior admission filter rule | outcome: Dischtime < cutoff rule frozen.
+  D2.6.2 | ICD feature sparsity evaluation | outcome: All 10 ICD history features KEPT.
+  D2.7 | Surgery code map and recent_surgery_28d_prior_adm feature sparsity | outcome: KEEP. recent_surgery_28d_prior_adm feature retained. Limitation noted: current admission surgery invisible.
+  D2.8 | Report hygiene and column audit | outcome: PASS. Report hygiene verified.
+  D2.9 | Sensitive-complaint rule v3 | outcome: PASS. Rule v3 frozen in scripts/complaint_rules_v3.py.
+
+REVIEW QUEUE: 5 items
+  - ed_last_rhythm variants: 41 variants across 480 non-null values. Dropped per D2.4.
+  - Lab plausibility out-of-range: Out-of-range counts: {'lactate': 3, 'pH': 3, 'pCO2': 1, 'base excess': 4, 'creatinine': 63, 'hemoglobin': 5, 'hematocrit': 2, 'platelets': 13, 'WBC': 32, 'bicarbonate': 0, 'D-dimer': 0, 'troponin T': 0, 'NT-proBNP': 0}
+  - D-dimer unit stratification: Non-FEU share = 51.81%. D2.5.6 stratifier rule applies.
+  - Unclassified embol/thromb ICD codes: 557 codes audited. All excluded from VTE groups per protocol.
+  - Top 30 surgery codes in prior admissions: 3961: 25 (Extracorporeal circulation auxiliary to open heart surgery); 02100Z9: 22 (Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach); 4311: 17 (Percutaneous [endoscopic] gastrostomy [PEG]); 8154: 14 (Total knee replacement); 8162: 12 (Fusion or refusion of 2-3 vertebrae); 403: 12 (Regional lymph node excision); 5187: 12 (Endoscopic insertion of stent (tube) into bile duct); 3615: 12 (Single internal mammary-coronary artery bypass); 06BQ4ZZ: 11 (Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach); 0309: 11 (Other exploration and decompression of spinal canal) ...
+
+NOT RUN: none

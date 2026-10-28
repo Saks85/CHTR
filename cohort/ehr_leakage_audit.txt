@@ -20,23 +20,23 @@ Disposition excluded: zero linked stays have outtime <= index_time.
 
 3. Triage and serial vitals
 Triage source rows: 425,087
-Events with pre-index serial vital row: 7,690
-Serial-vital candidate rows after cutoff: 24,389
+Events with pre-index serial vital row: 7,687
+Serial-vital candidate rows after cutoff: 24,330
 Serial-vital rows excluded because charttime > index_time: 27,910
 
 4. Medication linkage
 Medication source rows: 4,573,395
-Medication rows at or before index: 87,834
+Medication rows at or before index: 87,723
 Medication rows excluded because charttime > index_time: 32,025
-Mapped medication rows: 27,030
-Events with at least one mapped medication: 6,498
+Mapped medication rows: 26,991
+Events with at least one mapped medication: 6,491
 Lookup rows written: 1,124
 Identifier precedence: exact normalized 11-digit NDC, then exact normalized 6-digit GSN, then exact normalized medication name; no fuzzy matching. Excluded treatment/contrast classes never map to model features.
 
 5. Split assignment
 Subject counts by split: {'test': 2385, 'train': 11110, 'validate': 2380}
 Subjects assigned to multiple splits: 0
-Overlapping CXR/EHR subjects: 2,833
+Overlapping CXR/EHR subjects: 3,006
 Overlapping subject split mismatches: 0
 The EHR split reuses the CXR assignment for every overlapping subject; only unseen subjects receive deterministic new assignments.
 
@@ -87,14 +87,14 @@ Feature missing counts:
   chief_complaint_missing: 0
   chief_complaint_other: 0
   chief_complaint_excluded_sensitive: 0
-  ed_last_temperature: 16,610
-  ed_last_heartrate: 12,586
-  ed_last_resprate: 12,649
-  ed_last_o2sat: 12,729
-  ed_last_sbp: 12,659
-  ed_last_dbp: 12,659
-  ed_last_pain: 14,560
-  ed_last_rhythm: 19,583
+  ed_last_temperature: 16,613
+  ed_last_heartrate: 12,587
+  ed_last_resprate: 12,651
+  ed_last_o2sat: 12,734
+  ed_last_sbp: 12,662
+  ed_last_dbp: 12,662
+  ed_last_pain: 14,561
+  ed_last_rhythm: 19,586
   med_analgesic_non_opioid: 0
   med_analgesic_opioid: 0
   med_antibiotic_non_pe_specific: 0
@@ -138,9 +138,11 @@ Feature missing counts:
   ed_last_rhythm_missing: 0
 
 7. Cutoff audit
-All timestamped source rows used for serial vitals and medications were filtered with event_time <= index_time before aggregation.
-Post-filter vital rows: 24,389
-Post-filter medication rows: 87,834
+All timestamped source rows used for serial vitals and medications were filtered with event_time < index_time before aggregation.
+Post-filter vital rows: 24,330
+Post-filter medication rows: 87,723
+ED stays are matched by subject_id + hadm_id when hadm_id is present, otherwise by same-subject interval containment; outtime is used only to establish containment and is never a predictor.
+Global seed configuration: 20260924; split fractions: (0.7, 0.15, 0.15).
 No CTPA report text, CXR report text, PE label, or disposition was used as a feature.
 
 CONCLUSION

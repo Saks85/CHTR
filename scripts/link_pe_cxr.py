@@ -2,26 +2,12 @@
 """Create an event-level AP/PA CXR candidate table for PE CTPA events."""
 
 import argparse
-import re
-from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-
-CTPA_PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
-
-
-def parse_ctpa_time(value: object) -> pd.Timestamp:
-    match = CTPA_PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid ctpa_time format: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    # The observed Ext-PE/CXR alignment validates 00-19 as 2200-2219 and
-    # 20-99 as 2120-2199; this avoids pandas' naive 1900s interpretation.
-    full_year = 2200 + year if year <= 19 else 2100 + year
-    return pd.Timestamp(datetime(full_year, month, day, hour, minute))
+from ext_pe_time import parse_ext_pe_timestamp
 
 
 def parse_cxr_timestamp(metadata: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
@@ -56,6 +42,7 @@ def write_summary(
     candidates: pd.DataFrame,
     split_check: pd.DataFrame,
     timestamp_anomalies: dict[str, int],
+    window_hours: float,
 ) -> None:
     event_counts = candidates.groupby("event_id").size() if not candidates.empty else pd.Series(dtype="int64")
     study_counts = candidates.groupby("study_id").size() if not candidates.empty else pd.Series(dtype="int64")
@@ -70,7 +57,7 @@ def write_summary(
     with path.open("w", encoding="utf-8") as report:
         report.write("MIMIC-CXR-JPG PE CANDIDATE LINKAGE SUMMARY\n")
         report.write("=" * 80 + "\n\n")
-        report.write("Scope: event-level AP/PA CXR candidates strictly before CTPA and within 24 hours.\n")
+        report.write(f"Scope: event-level AP/PA CXR candidates strictly before CTPA and within {window_hours:g} hours.\n")
         report.write("No JPEGs, DICOMs, or reports were downloaded. The source PE cohort was not modified.\n\n")
 
         report.write("A. Total PE CTPA events\n")
@@ -132,19 +119,19 @@ def write_summary(
         report.write(f"   CTPA events with missing/inconsistent split: {format_count(candidates.groupby('event_id')['split'].nunique().eq(0).sum() if not candidates.empty else 0)}\n")
 
 
-def build_linkage(base_dir: Path) -> tuple[Path, Path]:
+def build_linkage(base_dir: Path, window_hours: float = 24, output_path: Path | None = None, summary_path: Path | None = None) -> tuple[Path, Path]:
     cohort_path = base_dir / "cohort" / "pe_cohort.csv"
     metadata_path = base_dir / "mimic-iv-cxr-metadata" / "mimic-cxr-2.0.0-metadata.csv"
     split_path = base_dir / "mimic-iv-cxr-metadata" / "mimic-cxr-2.0.0-split.csv"
-    output_path = base_dir / "cohort" / "pe_cxr_candidates_24h_ap_pa.csv"
-    summary_path = base_dir / "cohort" / "pe_cxr_linkage_summary.txt"
+    output_path = output_path or base_dir / "cohort" / "pe_cxr_candidates_24h_ap_pa.csv"
+    summary_path = summary_path or base_dir / "cohort" / "pe_cxr_linkage_summary.txt"
 
     cohort = pd.read_csv(cohort_path, dtype={"subject_id": "Int64", "hadm_id": "Int64", "note_id": "string", "ctpa_time": "string"})
     metadata = pd.read_csv(metadata_path, dtype={"dicom_id": "string", "subject_id": "Int64", "study_id": "Int64", "ViewPosition": "string", "StudyDate": "string", "StudyTime": "string"})
     split = pd.read_csv(split_path, dtype={"dicom_id": "string", "subject_id": "Int64", "study_id": "Int64", "split": "string"})
 
     cohort["event_id"] = np.arange(len(cohort), dtype="int64")
-    cohort["ctpa_datetime"] = cohort["ctpa_time"].map(parse_ctpa_time)
+    cohort["ctpa_datetime"] = cohort["ctpa_time"].map(parse_ext_pe_timestamp)
     metadata["cxr_time"], valid_cxr_time = parse_cxr_timestamp(metadata)
     metadata["ViewPosition"] = metadata["ViewPosition"].str.strip()
     split_check = split[["subject_id", "split"]].drop_duplicates()
@@ -164,7 +151,7 @@ def build_linkage(base_dir: Path) -> tuple[Path, Path]:
     frontal = metadata[metadata["ViewPosition"].isin(["AP", "PA"])].copy()
     joined = cohort.merge(frontal, on="subject_id", how="inner", suffixes=("", "_cxr"))
     joined["hours_before_ctpa"] = (joined["ctpa_datetime"] - joined["cxr_time"]).dt.total_seconds() / 3600
-    candidates = joined[(joined["cxr_time"] < joined["ctpa_datetime"]) & (joined["hours_before_ctpa"] <= 24)].copy()
+    candidates = joined[(joined["cxr_time"] < joined["ctpa_datetime"]) & (joined["hours_before_ctpa"] <= window_hours)].copy()
     closest_time = candidates.groupby("event_id")["cxr_time"].transform("min")
     candidates["is_closest_cxr"] = candidates["cxr_time"].eq(closest_time).astype("int64")
     candidates["StudyDate"] = candidates["StudyDate"].astype("string")
@@ -186,15 +173,18 @@ def build_linkage(base_dir: Path) -> tuple[Path, Path]:
         "Subjects with multiple official splits": int(split_per_subject.gt(1).sum()),
         "CXR split rows not linked to metadata": int(metadata["split"].isna().sum()),
     }
-    write_summary(summary_path, cohort, candidates, split_check, anomalies)
+    write_summary(summary_path, cohort, candidates, split_check, anomalies, window_hours)
     return output_path, summary_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-dir", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--window-hours", type=float, default=24)
+    parser.add_argument("--output-path", type=Path)
+    parser.add_argument("--summary-path", type=Path)
     args = parser.parse_args()
-    output_path, summary_path = build_linkage(args.base_dir)
+    output_path, summary_path = build_linkage(args.base_dir, args.window_hours, args.output_path, args.summary_path)
     print(f"Wrote {output_path}")
     print(f"Wrote {summary_path}")
 

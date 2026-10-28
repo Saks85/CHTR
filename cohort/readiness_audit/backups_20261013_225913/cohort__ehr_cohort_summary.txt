@@ -1,0 +1,12 @@
+EHR COHORT SUMMARY
+================================================================================
+Input CTPA events: 19,942
+Output EHR feature rows: 19,942
+Output feature columns: 84
+ED-associated events: 8,149 (40.86%)
+No associated ED stay: 11,793 (59.14%)
+Age values missing after validation: 20
+Subjects assigned to multiple splits: 0
+Split subject counts: {'test': 2385, 'train': 11110, 'validate': 2380}
+Disposition excluded; inpatient labs, inpatient vitals, and diagnosis features excluded because unavailable or untimestamped for strict pre-index use.
+See ehr_leakage_audit.txt for row counts, cutoff logic, and feature missingness.

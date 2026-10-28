@@ -1,0 +1,13 @@
+FINAL CXR SELECTION SUMMARY
+================================================================================
+Window: 72 hours; split source: cohort/ehr_features.csv subject_id -> split.
+Ranking: minimum hours_before_ctpa; exact-time ties prefer PA, then smallest study_id, then smallest dicom_id.
+Eligible events: 3,692
+Candidate images: 5,195
+Positive/negative: 340/3,352
+Train/validate/test events: {'train': 2584, 'validate': 543, 'test': 565}
+Train/validate/test positives: {'train': 234, 'validate': 56, 'test': 50}
+Duplicate selected dicom_id: 4
+Multi-split subjects: 0
+Output: cohort\pe_cxr_final_selection_72h.csv
+Manifest: cohort\cxr_download_manifest_72h.csv

@@ -1,0 +1,72 @@
+MIMIC-IV-Ext-PE TIMESTAMP MAPPING VALIDATION V3
+================================================================================
+MAPPING FORMULA: YY 00-09 -> 2200-2209; YY 10-99 -> 2110-2199 (mapped_year = 2200 + YY for YY <= 09, otherwise 2100 + YY).
+This v3 report is isolated from the v1 and v2 audit reports and does not modify prior outputs.
+
+1. Independent anchor_year cross-check
+  Patients rows: 364,627
+  PE events matched to patients.csv: 19,937 / 19,942
+  PE subjects matched to patients.csv: 15,871 / 15,875
+  Observed anchor_year shifted space: 2110-2208
+  Agreement: 19,925 / 19,937 (99.94%)
+  Mismatches: 12
+  Agreement rule: mapped CTPA year falls within the observed shifted anchor_year range.
+
+  Boundary-specific counts:
+    YY=09: 12 matched events; agreement 0; mismatches 12
+    YY=10: 98 matched events; agreement 98; mismatches 0
+
+  Mismatch summary by raw YY / mapped year / anchor_year_group:
+    raw_yy | mapped_year | anchor_year_group | count
+    09 | 2209 | 2008 - 2010 | 5
+    09 | 2209 | 2011 - 2013 | 6
+    09 | 2209 | 2014 - 2016 | 1
+
+  Full mismatch breakdown:
+    subject_id | mapped_year | anchor_year | anchor_year_group | ctpa_time
+    10910118 | 2209 | 2198 | 2008 - 2010 | 4/29/09 17:20
+    11292424 | 2209 | 2200 | 2011 - 2013 | 7/31/09 8:05
+    12007265 | 2209 | 2206 | 2014 - 2016 | 6/19/09 9:06
+    12378618 | 2209 | 2110 | 2008 - 2010 | 5/3/09 19:36
+    12648465 | 2209 | 2204 | 2011 - 2013 | 5/26/09 17:11
+    12648465 | 2209 | 2204 | 2011 - 2013 | 8/7/09 14:26
+    14534470 | 2209 | 2202 | 2008 - 2010 | 1/2/09 22:45
+    14534470 | 2209 | 2202 | 2008 - 2010 | 8/10/09 10:27
+    14600016 | 2209 | 2203 | 2011 - 2013 | 1/19/09 16:08
+    17055995 | 2209 | 2198 | 2008 - 2010 | 1/10/09 10:23
+    17083786 | 2209 | 2201 | 2011 - 2013 | 8/8/09 14:13
+    19237328 | 2209 | 2201 | 2011 - 2013 | 9/23/09 5:38
+
+2. ED interval cross-validation under v3
+  Exact subject+hadm_id matched events: 8,212
+  Inside ED interval: 4,647 (56.59%)
+  Outside ED interval: 3,565 (43.41%)
+  Before intime: 96
+  After outtime: 3,469
+  Outside events are deduplicated by note_id; for multiple matching ED stays, the nearest boundary is used.
+
+A) ctpa_time > outtime (n=3,469)
+  Bucket | Count | Percent
+  0-6h | 406 | 11.70%
+  6-24h | 749 | 21.59%
+  24-72h | 841 | 24.24%
+  72h-7d | 740 | 21.33%
+  7d-30d | 658 | 18.97%
+  30d+ | 75 | 2.16%
+
+B) ctpa_time < intime (n=96)
+  Bucket | Count | Percent
+  0-6h | 81 | 84.38%
+  6-24h | 10 | 10.42%
+  24-72h | 0 | 0.00%
+  72h-7d | 0 | 0.00%
+  7d-30d | 0 | 0.00%
+  30d+ | 5 | 5.21%
+
+3. Internal patient-timeline monotonicity
+  Subjects with multiple Ext-PE timestamps: 2,593
+  Non-monotonic subjects under v3: 0
+
+4. Conclusion
+MAPPING VALIDATED - proceed to Step 1
+  Step 1 was intentionally not run in this pass, regardless of outcome.

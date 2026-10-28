@@ -1,0 +1,68 @@
+MIMIC-CXR-JPG PE CANDIDATE LINKAGE SUMMARY
+================================================================================
+
+Scope: event-level AP/PA CXR candidates strictly before CTPA and within 72 hours.
+No JPEGs, DICOMs, or reports were downloaded. The source PE cohort was not modified.
+
+A. Total PE CTPA events
+   19,942
+
+B. Events with AP/PA CXR <=24h
+   3,692
+
+C. PE-positive / PE-negative counts among eligible events
+   pe_label=0: 3,352
+   pe_label=1: 340
+
+D. Total candidate CXR images
+   5,195
+
+E. Total candidate CXR studies
+   4,685
+
+F. Distribution of number of CXRs per CTPA event
+   1: 2,805 events
+   2: 575 events
+   3: 153 events
+   >3: 159 events
+
+G. Distribution of hours_before_ctpa
+   Minimum: 0.012904
+   Mean:    14.468745
+   Median:  4.306341
+   Maximum: 71.973420
+   (-inf, 1.0]: 522 images
+   (1.0, 6.0]: 2,440 images
+   (6.0, 12.0]: 490 images
+   (12.0, 24.0]: 504 images
+
+H. Closest-CXR statistics
+   Closest candidate rows: 4,078
+   Events with tied closest timestamps: 370
+   Closest hours mean: 13.454712
+   Closest hours median: 3.527713
+
+I. ViewPosition distribution
+   AP: 3,052
+   PA: 2,143
+
+J. Patient split distribution among eligible events
+   test: 26 events
+   train: 3,642 events
+   validate: 24 events
+
+K. Timestamp, linkage, and JPEG-path checks
+   Invalid CXR timestamps in source metadata: 0
+   Candidates with non-positive lookback: 0
+   Candidates with lookback >24 hours: 1,239
+   Candidates missing official split: 0
+   Candidates missing theoretical JPEG path: 0
+   Subjects with multiple official splits: 0
+   CXR split rows not linked to metadata: 0
+   Eligible study image-count mean: 1.108858
+   Eligible study image-count median: 1.000000
+   Events with multiple eligible studies: 580
+   Candidate rows with theoretical JPEG path: 5,195
+   Candidate rows without theoretical JPEG path: 0
+   Subjects with multiple split values: 0
+   CTPA events with missing/inconsistent split: 0

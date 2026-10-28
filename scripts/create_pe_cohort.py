@@ -11,23 +11,10 @@ and generates cohort validation reports and documentation.
 import os
 import sys
 import argparse
-import re
-from datetime import datetime
 from pathlib import Path
 import pandas as pd
 
-
-CTPA_TIME_PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
-
-
-def parse_ext_pe_timestamp(value: object) -> datetime:
-    """Normalize Ext-PE M/D/YY timestamps to the de-identified 21xx/22xx timeline."""
-    match = CTPA_TIME_PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid Ext-PE timestamp: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    mapped_year = 2200 + year if year <= 9 else 2100 + year
-    return datetime(mapped_year, month, day, hour, minute)
+from ext_pe_time import parse_ext_pe_datetime
 
 
 def find_ext_pe_file(base_dir: Path) -> Path:
@@ -101,8 +88,8 @@ def create_pe_cohort(input_csv: Path, output_dir: Path):
     # 4. Temporal cutoff definition
     ctpa_time = df_raw["charttime"]
     storetime = df_raw["storetime"]
-    ctpa_time.map(parse_ext_pe_timestamp)
-    yy09_ambiguous_timestamp = ctpa_time.str.extract(CTPA_TIME_PATTERN)[2].eq("09").astype("int64")
+    ctpa_time.map(parse_ext_pe_datetime)
+    yy09_ambiguous_timestamp = ctpa_time.str.extract(r"^(\d{1,2})/(\d{1,2})/(\d{2}) ")[2].eq("09").astype("int64")
 
     # 5. Build Cohort DataFrame
     df_cohort = pd.DataFrame({

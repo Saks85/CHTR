@@ -6,16 +6,14 @@ from pathlib import Path
 
 import pandas as pd
 
+from ext_pe_time import parse_ext_pe_timestamp
+
 
 PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) ")
 
 
 def map_year(value: object) -> int:
-    match = PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid ctpa_time: {value!r}")
-    year = int(match.group(3))
-    return 2200 + year if year <= 19 else 2100 + year
+    return parse_ext_pe_timestamp(value).year
 
 
 def main() -> None:

@@ -1,0 +1,25 @@
+STEP 3D: PRIOR-CTPA FEATURE BLOCK QC REPORT
+Timestamp: 2026-10-26T19:12:11.021588+00:00
+
+CXR subset repeat-CTPA pairs < 72h detected: 5 (target: 5)
+  subject_id=10018328, note_id=10018328-RR-28, gap_hours=43.550
+  subject_id=11928388, note_id=11928388-RR-42, gap_hours=61.800
+  subject_id=12409604, note_id=12409604-RR-24, gap_hours=21.200
+  subject_id=17576736, note_id=17576736-RR-8, gap_hours=42.883
+  subject_id=19219647, note_id=19219647-RR-35, gap_hours=66.100
+CHECK 3D.1 | condition: cxr_repeat_pairs_lt_72h == 5 | measured: 5 | status: PASS
+--- Building Prior-CTPA Block for offset 0h ---
+Events with prior_ctpa_count > 0: 4,064 / 19,942 (20.38%)
+Events with prior_pe_confirmed_event == 1: 562 (2.82%)
+Audit timing check max_prior_ctpa_charttime < cutoff violations: 0
+CHECK 3D.2 | condition: events_with_prior_ctpa_offset0 == 4064 | measured: 4064 | status: PASS
+--- Building Prior-CTPA Block for offset 1h ---
+Events with prior_ctpa_count > 0: 4,054 / 19,942 (20.33%)
+Events with prior_pe_confirmed_event == 1: 562 (2.82%)
+Audit timing check max_prior_ctpa_charttime < cutoff violations: 0
+--- Building Prior-CTPA Block for offset 3h ---
+Events with prior_ctpa_count > 0: 4,050 / 19,942 (20.31%)
+Events with prior_pe_confirmed_event == 1: 562 (2.82%)
+Audit timing check max_prior_ctpa_charttime < cutoff violations: 0
+Sensitivity features saved to sensitivity_features_v5.parquet (excluded from primary modeling feature lists per D3.D)
+CHECK 3D.3 | condition: sensitivity_features_file_created_separate | measured: True | status: PASS

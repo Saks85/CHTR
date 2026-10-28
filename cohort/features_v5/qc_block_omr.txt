@@ -1,0 +1,33 @@
+STEP 3C: OMR FEATURE BLOCK QC REPORT
+Timestamp: 2026-10-26T19:09:56.805877+00:00
+
+Unlabelled OMR cross-check complete triples: 24
+Agreement within 10%: 100.00% (24 / 24)
+CHECK 3C.0 | condition: unlabelled_omr_agreement >= 0.90 | measured: 1.0000 | status: PASS
+--- Building OMR Block for offset 0h ---
+Events with any pre-cutoff OMR record: 13,780 / 19,942 (69.10%)
+Height coverage: 12,379 (62.08%)
+Weight coverage: 13,731 (68.85%)
+BMI recorded coverage: 12,853
+BMI computed coverage: 24
+Total BMI coverage: 12,877 (64.57%)
+Audit timing check max_omr_chartdate < cutoff.date() violations: 0
+Events with any prior OMR record: 13,780 (target: 13,780)
+Events with valid plausible feature: 13,779 (1 excluded with Weight=0)
+CHECK 3C.1 | condition: omr_any_prior_record_coverage_offset0 == 13780 | measured: 13780 | status: PASS
+--- Building OMR Block for offset 1h ---
+Events with any pre-cutoff OMR record: 13,770 / 19,942 (69.05%)
+Height coverage: 12,367 (62.01%)
+Weight coverage: 13,722 (68.81%)
+BMI recorded coverage: 12,842
+BMI computed coverage: 24
+Total BMI coverage: 12,866 (64.52%)
+Audit timing check max_omr_chartdate < cutoff.date() violations: 0
+--- Building OMR Block for offset 3h ---
+Events with any pre-cutoff OMR record: 13,760 / 19,942 (69.00%)
+Height coverage: 12,357 (61.96%)
+Weight coverage: 13,712 (68.76%)
+BMI recorded coverage: 12,832
+BMI computed coverage: 24
+Total BMI coverage: 12,856 (64.47%)
+Audit timing check max_omr_chartdate < cutoff.date() violations: 0

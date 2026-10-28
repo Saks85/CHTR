@@ -1,0 +1,61 @@
+FINAL CXR SELECTION SUMMARY
+================================================================================
+Selection is event-level, deterministic, and uses no PE labels or report text for image selection.
+Ranking: minimum hours_before_ctpa; exact-time ties prefer PA, then smallest study_id, then smallest dicom_id.
+Patient split: deterministic subject-level 70/15/15 stratification using max event pe_label for multi-label subjects.
+No images were downloaded.
+
+Total PE CTPA events: 19,942
+Eligible AP/PA <=24h events: 3,099
+Candidate images: 3,728
+Final selected images: 3,099
+PE-positive selected events: 279
+PE-negative selected events: 2,820
+Hours before CTPA mean: 4.390532
+Hours before CTPA median: 2.702140
+Hours before CTPA maximum: 23.930977
+AP selected: 1,516
+PA selected: 1,583
+Train/validate/test selected events: 2,165 / 457 / 477
+Candidate events with any tied acquisition timestamps: 326
+Selected rows with closest-timestamp tie_break_applied=1: 295
+Duplicate selected dicom_id: 1
+Duplicate selected note_id: 0
+CXR found after CTPA: 0
+CXR >24h before CTPA: 0
+Missing split values: 0
+Multi-split subjects: 0
+Missing/unconstructable JPEG paths: 0
+Manifest rows missing metadata: 0
+
+Output validation: at most one selected row per CTPA event asserted successfully.
+
+Duplicate-image and closely spaced CTPA investigation
+======================================================
+Task A: duplicate selected DICOM
+	Duplicate selected_dicom_id: 6221d6cd-9903c97e9-ed530b0-c56f4a29-e4aaad83
+	The image is selected for two events:
+	subject_id | note_id          | ctpa_time      | hours_before_ctpa | pe_label | Type_of_PE | hadm_id
+	12409604   | 12409604-RR-23  | 7/7/84 20:01   | 0.385517           | 0        | Negative   | 26403741
+	12409604   | 12409604-RR-24  | 7/8/84 17:13   | 21.585517          | 0        | Negative   | 26403741
+	CTPA gap: 21.20 hours.
+	The pair is same subject, same hadm_id, consecutive RR note numbers, and
+	consistent negative labels. This is compatible with a closely spaced repeat
+	CTPA/read or ongoing episode, but report text was not used and no technical
+	limitation is asserted. The duplicate image was not auto-resolved.
+
+Task B: all consecutive same-subject CTPA pairs with gap <72 hours
+	Pair count: 5
+	Subject count: 5
+	Pairs by gap bucket: 0-6h=0; 6-24h=1; 24-48h=2; 48-72h=2.
+	Pairs:
+	subject_id | earlier_note_id | later_note_id | gap_hours | earlier_hadm_id | later_hadm_id | earlier_label | later_label
+	10018328 | 10018328-RR-23 | 10018328-RR-28 | 43.550 | 23786647 | 23786647 | 0 | 0
+	11928388 | 11928388-RR-37 | 11928388-RR-42 | 61.800 | 26013344 | 26013344 | 1 | 0
+	12409604 | 12409604-RR-23 | 12409604-RR-24 | 21.200 | 26403741 | 26403741 | 0 | 0
+	17576736 | 17576736-RR-6 | 17576736-RR-8 | 42.883 | <NA> | 29818571 | 0 | 0
+	19219647 | 19219647-RR-28 | 19219647-RR-35 | 66.100 | 27208948 | 27208948 | 0 | 0
+	Interpretation: the duplicate-image case is not isolated; it is one of five
+	closely spaced event-level pairs. Four pairs share an admission, while one
+	crosses an admission identifier. These events should be documented as a
+	possible non-independence consideration in modeling and limitations.

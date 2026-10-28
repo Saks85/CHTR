@@ -1,0 +1,92 @@
+STEP 3A: ED FEATURE BLOCK QC REPORT
+Timestamp: 2026-10-26T18:56:28.782532+00:00
+
+--- Building ED Block for offset 0h ---
+Total cohort events: 19,942
+Linked ED stays: 11,646 (58.40%)
+Link type breakdown: {'containing': 8165, 'same_hadm_prior': 3465, 'same_subject_24h_24h': 16}
+Assertion ed_stay_present == ed_link_type.notna(): True
+Audit timing check ed_intime < cutoff violations: 0
+Audit timing check max_ed_vitalsign_charttime < cutoff violations: 0
+Audit timing check max_ed_medrecon_charttime < cutoff violations: 0
+Audit timing check max_ed_pyxis_charttime < cutoff violations: 0
+Feature block rows: 19,942, columns: 53
+=== Regression Test: block_ed_offset0 vs ehr_features_v4c ===
+  Unchanged col 'ed_stay_present': diffs = 0
+  Unchanged col 'hours_since_ed_arrival': diffs = 0
+  Unchanged col 'race': diffs = 0
+  Unchanged col 'arrival_transport': diffs = 0
+  Unchanged col 'acuity': diffs = 0
+  Unchanged col 'chief_respiratory_nonspecific': diffs = 0
+  Unchanged col 'chief_chest_pain_nonspecific': diffs = 0
+  Unchanged col 'chief_fever_infection': diffs = 0
+  Unchanged col 'chief_neurologic': diffs = 0
+  Unchanged col 'chief_genitourinary': diffs = 0
+  Unchanged col 'chief_trauma': diffs = 0
+  Unchanged col 'chief_musculoskeletal_or_pain': diffs = 0
+  Unchanged col 'chief_psychiatric_or_substance': diffs = 0
+  Unchanged col 'chief_skin_or_wound': diffs = 0
+  Unchanged col 'chief_edema_or_swelling': diffs = 0
+  Unchanged col 'n_pyxis_pre_index': diffs = 0
+  Unchanged col 'home_med_cardiovascular_non_antithrombotic': diffs = 0
+  Unchanged col 'home_med_respiratory_inhaled_non_thrombotic': diffs = 0
+  Unchanged col 'home_med_diabetes_non_insulin': diffs = 0
+  Unchanged col 'home_med_analgesic_non_opioid': diffs = 0
+  Unchanged col 'home_med_analgesic_opioid': diffs = 0
+  Unchanged col 'home_med_psychotropic': diffs = 0
+  Unchanged col 'home_med_antibiotic_non_pe_specific': diffs = 0
+  Unchanged col 'home_med_gastrointestinal': diffs = 0
+  Unchanged col 'home_med_renal_electrolyte': diffs = 0
+  Unchanged col 'home_med_other_chronic_medication': diffs = 0
+  Unchanged col 'ed_med_cardiovascular_non_antithrombotic': diffs = 0
+  Unchanged col 'ed_med_respiratory_inhaled_non_thrombotic': diffs = 0
+  Unchanged col 'ed_med_diabetes_non_insulin': diffs = 0
+  Unchanged col 'ed_med_analgesic_non_opioid': diffs = 0
+  Unchanged col 'ed_med_analgesic_opioid': diffs = 0
+  Unchanged col 'ed_med_psychotropic': diffs = 0
+  Unchanged col 'ed_med_antibiotic_non_pe_specific': diffs = 0
+  Unchanged col 'ed_med_gastrointestinal': diffs = 0
+  Unchanged col 'ed_med_renal_electrolyte': diffs = 0
+  Unchanged col 'ed_med_other_chronic_medication': diffs = 0
+Total diffs across 36 unchanged columns: 0
+CHECK 3A.1 | condition: unchanged_ed_columns_diffs == 0 | measured: 0 | status: PASS
+Changed columns audit:
+  Rule v3 complaint col 'chief_gastrointestinal': changed rows = 1 (intended: 1 row masked)
+  Rule v3 complaint col 'chief_complaint_other': changed rows = 1 (intended: 1 row masked)
+  D2.4 vital col 'temperature': converted_val = 17, set_to_nan = 1
+  D2.4 vital col 'heartrate': converted_val = 0, set_to_nan = 1
+  D2.4 vital col 'resprate': converted_val = 0, set_to_nan = 2
+  D2.4 vital col 'o2sat': converted_val = 0, set_to_nan = 4
+  D2.4 vital col 'sbp': converted_val = 0, set_to_nan = 4
+  D2.4 vital col 'dbp': converted_val = 0, set_to_nan = 18
+  D2.4 vital col 'pain': converted_val = 0, set_to_nan = 977
+  D2.4 vital col 'ed_last_temperature': converted_val = 37, set_to_nan = 7
+  D2.4 vital col 'ed_last_heartrate': converted_val = 0, set_to_nan = 4
+  D2.4 vital col 'ed_last_resprate': converted_val = 0, set_to_nan = 3
+  D2.4 vital col 'ed_last_o2sat': converted_val = 0, set_to_nan = 7
+  D2.4 vital col 'ed_last_sbp': converted_val = 0, set_to_nan = 14
+  D2.4 vital col 'ed_last_dbp': converted_val = 0, set_to_nan = 6
+  D2.4 vital col 'ed_last_pain': converted_val = 0, set_to_nan = 958
+  ed_last_rhythm: dropped from v5 per D2.4 / A3
+  ed_link_type: moved to audit_only/ed_source_times_offset0.parquet
+CHECK 3A.2 | condition: ed_regression_test_all_changes_explained | measured: True | status: PASS
+--- Building ED Block for offset 1h ---
+Total cohort events: 19,942
+Linked ED stays: 11,341 (56.87%)
+Link type breakdown: {'containing': 7950, 'same_hadm_prior': 3373, 'same_subject_24h_24h': 18}
+Assertion ed_stay_present == ed_link_type.notna(): True
+Audit timing check ed_intime < cutoff violations: 0
+Audit timing check max_ed_vitalsign_charttime < cutoff violations: 0
+Audit timing check max_ed_medrecon_charttime < cutoff violations: 0
+Audit timing check max_ed_pyxis_charttime < cutoff violations: 0
+Feature block rows: 19,942, columns: 53
+--- Building ED Block for offset 3h ---
+Total cohort events: 19,942
+Linked ED stays: 9,064 (45.45%)
+Link type breakdown: {'containing': 5801, 'same_hadm_prior': 3230, 'same_subject_24h_24h': 33}
+Assertion ed_stay_present == ed_link_type.notna(): True
+Audit timing check ed_intime < cutoff violations: 0
+Audit timing check max_ed_vitalsign_charttime < cutoff violations: 0
+Audit timing check max_ed_medrecon_charttime < cutoff violations: 0
+Audit timing check max_ed_pyxis_charttime < cutoff violations: 0
+Feature block rows: 19,942, columns: 53

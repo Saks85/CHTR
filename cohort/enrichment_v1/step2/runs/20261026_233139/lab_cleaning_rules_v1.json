@@ -1,0 +1,180 @@
+{
+  "version": "lab_cleaning_rules_v1",
+  "created_at_iso": "2026-10-26T18:01:39.228021+00:00",
+  "analytes": {
+    "d_dimer": {
+      "itemids": [
+        50915,
+        51196,
+        52551
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        0.0,
+        100000.0
+      ],
+      "units": "ng/mL"
+    },
+    "troponin_t": {
+      "itemids": [
+        51003
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        0.0,
+        100.0
+      ],
+      "units": "ng/mL"
+    },
+    "nt_probnp": {
+      "itemids": [
+        50963
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        0.0,
+        100000.0
+      ],
+      "units": "pg/mL"
+    },
+    "lactate": {
+      "itemids": [
+        50813,
+        52442,
+        53154
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        0.0,
+        30.0
+      ],
+      "units": "mmol/L"
+    },
+    "ph": {
+      "itemids": [
+        50820
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        6.5,
+        8.0
+      ],
+      "units": "units"
+    },
+    "pco2": {
+      "itemids": [
+        50818
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        5.0,
+        200.0
+      ],
+      "units": "mm Hg"
+    },
+    "base_excess": {
+      "itemids": [
+        50802
+      ],
+      "window_hours": 24,
+      "plausibility": [
+        -40.0,
+        40.0
+      ],
+      "units": "mEq/L"
+    },
+    "creatinine": {
+      "itemids": [
+        50912,
+        52546
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        0.1,
+        30.0
+      ],
+      "units": "mg/dL"
+    },
+    "hemoglobin": {
+      "itemids": [
+        51222
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        2.0,
+        25.0
+      ],
+      "units": "g/dL"
+    },
+    "hematocrit": {
+      "itemids": [
+        51221
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        5.0,
+        70.0
+      ],
+      "units": "%"
+    },
+    "platelets": {
+      "itemids": [
+        51265,
+        53189
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        1.0,
+        2000.0
+      ],
+      "units": "K/uL"
+    },
+    "wbc": {
+      "itemids": [
+        51301,
+        51300
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        0.1,
+        500.0
+      ],
+      "units": "K/uL"
+    },
+    "bicarbonate": {
+      "itemids": [
+        50882
+      ],
+      "window_hours": 72,
+      "plausibility": [
+        2.0,
+        60.0
+      ],
+      "units": "mEq/L"
+    }
+  },
+  "dropped_analytes": {
+    "troponin_i": {
+      "itemids": [
+        51002,
+        52642
+      ],
+      "reason": "D2.5.2: event coverage < 2%"
+    }
+  },
+  "excluded_itemids": {
+    "51921": {
+      "label": "proBNP, Pleural",
+      "fluid": "Pleural",
+      "reason": "D2.5.1: pleural fluid, not blood"
+    }
+  },
+  "censoring_policy": {
+    "regex": "^\\s*([<>]=?)\\s*([0-9]*\\.?[0-9]+)\\s*$",
+    "below_limit": "cleaned = L / 2, flag _below_limit created if >= 1% valid rows",
+    "above_limit": "cleaned = L, flag _above_limit created if >= 1% valid rows",
+    "observed_censoring_flags_share": "< 1% for all analytes"
+  },
+  "missing_storetime_policy": "Rows with missing storetime are excluded from all temporal window tests. Never imputed.",
+  "d_dimer_unit_stratification": "Non-FEU units >= 1%; valueuom retained as stratifier."
+}

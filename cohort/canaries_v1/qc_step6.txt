@@ -1,0 +1,248 @@
+STEP 6 REPORT
+run_id: 20261027_114316   timestamp: 2026-10-27T11:43:16.668806+00:00
+input table: cohort/features_v5/ehr_features_v5_encoded_0h.parquet sha256: 49496a3edc07a4fc7bd25e950d95d2e19535c49fc8773f1584ce1f949d0be5b9
+input table: cohort/features_v5/ehr_features_v5_encoded_1h.parquet sha256: c5feff8a69f297d93f2f591aa39a45f18eeb3d35d1f697f8093b7f73b912b6a1
+input table: cohort/features_v5/ehr_features_v5_encoded_3h.parquet sha256: 40545def595ad672e0638536ee188a4544b9666252f5d0cb544d09d376bbbfca
+input table: cohort/features_v5/ehr_features_v5_primary.parquet sha256: ab3e3088b1e42b8b04e7196e7747d3ed03bb4fd04c29888699789a6b55edc40c
+input table: cohort/features_v5/v5_modeling_features_without_race.txt sha256: 6ab7bac462a8e23b0b5cab6b627e0f825d6b407c4bf4569af9ccf16e87d4c516
+input table: cohort/features_v5/v5_modeling_features_with_race.txt sha256: f8e6e8180f920ecb530a2319dc3cfbe009c0abaf294c616b41d73115bd68e971
+input table: cohort/eval_v1/cv_folds_full_5x5_v1.csv sha256: 0b2eeab8addd36a570b5090a93221a53e5d22b9f39ca00ca968f523088236ecc
+input table: cohort/pe_cohort.csv sha256: c6a6ed933ad0e0f46c1b7ae4d6266fec7f9037b668f90fd22b99ce7df01ee8c7
+script: scripts/s06_timing_assertions.py sha256: abf2dba9ad2d3d0d78dc31172c378bd7486a9daf1ee6e2604fa5f3f0fc487abb
+script: scripts/s06_independent_rederivation.py sha256: 1582392c9dc62747271ac969d35f121e41099e8b82a3e78d009eb3d203143f27
+script: scripts/s06_canaries.py sha256: 11f494ffc8e52b5a800469cada802c8afc69fcb03171336cb783c64daf4a266c
+
+=== TASK 6.1: TIMING ASSERTIONS (NO LABELS) ===
+  Offset 0h | ed         | columns= 4 | violations=0
+  Offset 0h | history    | columns= 2 | violations=0
+  Offset 0h | omr        | columns= 1 | violations=0
+  Offset 0h | prior_ctpa | columns= 1 | violations=0
+  Offset 0h | lab        | columns=26 | violations=0
+  Offset 1h | ed         | columns= 4 | violations=0
+  Offset 1h | history    | columns= 2 | violations=0
+  Offset 1h | omr        | columns= 1 | violations=0
+  Offset 1h | prior_ctpa | columns= 1 | violations=0
+  Offset 1h | lab        | columns=26 | violations=0
+  Offset 3h | ed         | columns= 4 | violations=0
+  Offset 3h | history    | columns= 2 | violations=0
+  Offset 3h | omr        | columns= 1 | violations=0
+  Offset 3h | prior_ctpa | columns= 1 | violations=0
+  Offset 3h | lab        | columns=26 | violations=0
+Total timing violations across all groups and offsets: 0
+CHECK 6.1 | condition: audit_source_times_max_lt_cutoff_all_offsets | measured: total_violations=0 | status: PASS
+
+=== TASK 6.2: INDEPENDENT RE-DERIVATION (NO LABELS) ===
+Sample size: 300 events (seed=20261027)
+Total fields checked: 17,400
+Total mismatches vs builder: 0
+CHECK 6.2 | condition: independent_rederivation_300_events_mismatches == 0 | measured: sample_size=300, seed=20261027, fields=17400, mismatches=0 | status: PASS
+
+=== TASK 6.3: UNIVARIATE SIGNAL (DEVELOPMENT PATIENTS ONLY) ===
+Development cohort events: 16,940 | prevalence: 8.00%
+Checked features: 118 features
+  Signal AUROC > 0.85 (extreme): 0
+  Signal AUROC 0.70 - 0.85 (moderate): 1
+  Signal AUROC < 0.70 (baseline/pass): 117
+Top 10 features by univariate signal AUROC:
+   1. lab_d_dimer_value                   | val_auc=0.8043 | miss_auc=0.5109 | max_signal=0.8043
+   2. ed_last_pain                        | val_auc=0.5551 | miss_auc=0.5359 | max_signal=0.5551
+   3. hx_heart_failure                    | val_auc=0.5532 | miss_auc=0.5314 | max_signal=0.5532
+   4. n_prior_admissions                  | val_auc=0.5530 | miss_auc=nan | max_signal=0.5530
+   5. o2sat                               | val_auc=0.5491 | miss_auc=0.5289 | max_signal=0.5491
+   6. chief_chest_pain_nonspecific        | val_auc=0.5473 | miss_auc=0.5395 | max_signal=0.5473
+   7. hx_cancer_dx                        | val_auc=0.5469 | miss_auc=0.5314 | max_signal=0.5469
+   8. home_med_respiratory_inhaled_non_thrombotic | val_auc=0.5447 | miss_auc=0.5274 | max_signal=0.5447
+   9. lab_wbc_value                       | val_auc=0.5432 | miss_auc=0.5340 | max_signal=0.5432
+  10. days_since_prior_ctpa               | val_auc=0.5408 | miss_auc=0.5384 | max_signal=0.5408
+Moderate signal features (0.70 - 0.85):
+  lab_d_dimer_value: signal=0.8043
+CHECK 6.3 | condition: no_unexplained_feature_auroc_gt_0.85 | measured: extreme_gt_0.85=0, moderate_0.70_to_0.85=1, top_auc=0.8043 | status: PASS
+
+=== TASK 6.4: PIPELINE CANARIES (OUTER 5x5 CV) ===
+Logistic Regression (C=0.1, L2): AUROC=0.6670 (95% CI [0.6516, 0.6825]), AUPRC=0.1633 (95% CI [0.1488, 0.1792])
+Decision Tree (max_depth=2):     AUROC=0.5576 (95% CI [0.5467, 0.5680]), AUPRC=0.1141 (95% CI [0.1039, 0.1242])
+Permuted Labels (5 perms, subject shuffle): mean AUROC=0.5000, mean AUPRC=0.0824
+  Perm 1: AUROC=0.4970, AUPRC=0.0819
+  Perm 2: AUROC=0.5072, AUPRC=0.0858
+  Perm 3: AUROC=0.4978, AUPRC=0.0814
+  Perm 4: AUROC=0.4896, AUPRC=0.0808
+  Perm 5: AUROC=0.5082, AUPRC=0.0823
+CHECK 6.4 | condition: shuffled_label_auroc_within_0.47_to_0.53_and_pipeline_canaries_pass | measured: mean_perm_auroc=0.5000, lr_auroc=0.6670, dt_auroc=0.5576 | status: PASS
+
+=== TASK 6.5: BUFFER SENSITIVITY AND GROUP ABLATIONS ===
+Offset 0h: LR AUROC=0.6690, AUPRC=0.1669 | DT AUROC=0.5626, AUPRC=0.1108
+Offset 1h: LR AUROC=0.6471, AUPRC=0.1380 | DT AUROC=0.5430, AUPRC=0.0996
+Offset 3h: LR AUROC=0.6275, AUPRC=0.1253 | DT AUROC=0.5410, AUPRC=0.0924
+
+Feature Group Ablations (LR AUROC change relative to full model at each offset):
+Group           | Cols | Delta @ 0h | Delta @ 1h | Delta @ 3h
+------------------------------------------------------------
+ed_triage       | 14   | -0.0018     | -0.0044     | -0.0021
+ed_vitals       | 7    | +0.0007     | -0.0002     | +0.0021
+meds            | 21   | +0.0020     | +0.0022     | +0.0023
+complaints      | 12   | -0.0004     | -0.0008     | -0.0034
+history         | 14   | -0.0118     | -0.0160     | -0.0304
+omr             | 4    | -0.0019     | -0.0037     | -0.0061
+labs            | 37   | -0.0429     | -0.0205     | -0.0096
+prior_ctpa      | 2    | -0.0062     | -0.0078     | -0.0080
+
+Buffer difference AUROC(0h) - AUROC(3h): +0.0415 (threshold > 0.05: False)
+Buffer difference AUROC(3h) - AUROC(0h): -0.0415 vs 95% half-width 0.0155 (leakage suspect: False)
+CHECK 6.5 | condition: buffer_sensitivity_leakage_d6_2_and_d6_3_evaluated | measured: auc_0h=0.6690, auc_3h=0.6275, diff_0_minus_3=+0.0415, d6_2_leakage=False | status: PASS
+
+=== TASK 6.6: LAB TIMING PROFILE ===
+Analyte: d_dimer
+  0 to 1 h    : N=164   | pos=13   | rate= 7.93% (95% CI [4.7%, 13.1%])
+  1 to 3 h    : N=1832  | pos=142  | rate= 7.75% (95% CI [6.6%, 9.1%])
+  3 to 6 h    : N=1362  | pos=82   | rate= 6.02% (95% CI [4.9%, 7.4%])
+  6 to 12 h   : N=472   | pos=33   | rate= 6.99% (95% CI [5.0%, 9.7%])
+  12 to 24 h  : N=238   | pos=21   | rate= 8.82% (95% CI [5.8%, 13.1%])
+  > 24 h      : N=0     | pos=0    | rate= 0.00% (95% CI [0.0%, 0.0%])
+Analyte: troponin_t
+  0 to 1 h    : N=27    | pos=3    | rate=11.11% (95% CI [3.9%, 28.1%])
+  1 to 3 h    : N=645   | pos=85   | rate=13.18% (95% CI [10.8%, 16.0%])
+  3 to 6 h    : N=570   | pos=64   | rate=11.23% (95% CI [8.9%, 14.1%])
+  6 to 12 h   : N=296   | pos=43   | rate=14.53% (95% CI [11.0%, 19.0%])
+  12 to 24 h  : N=186   | pos=15   | rate= 8.06% (95% CI [4.9%, 12.9%])
+  > 24 h      : N=0     | pos=0    | rate= 0.00% (95% CI [0.0%, 0.0%])
+Analyte: nt_probnp
+  0 to 1 h    : N=19    | pos=0    | rate= 0.00% (95% CI [0.0%, 16.8%])
+  1 to 3 h    : N=895   | pos=101  | rate=11.28% (95% CI [9.4%, 13.5%])
+  3 to 6 h    : N=846   | pos=74   | rate= 8.75% (95% CI [7.0%, 10.8%])
+  6 to 12 h   : N=421   | pos=39   | rate= 9.26% (95% CI [6.9%, 12.4%])
+  12 to 24 h  : N=310   | pos=33   | rate=10.65% (95% CI [7.7%, 14.6%])
+  > 24 h      : N=1     | pos=0    | rate= 0.00% (95% CI [0.0%, 79.3%])
+Analyte: lactate
+  0 to 1 h    : N=891   | pos=63   | rate= 7.07% (95% CI [5.6%, 8.9%])
+  1 to 3 h    : N=2452  | pos=229  | rate= 9.34% (95% CI [8.3%, 10.6%])
+  3 to 6 h    : N=1411  | pos=95   | rate= 6.73% (95% CI [5.5%, 8.2%])
+  6 to 12 h   : N=584   | pos=61   | rate=10.45% (95% CI [8.2%, 13.2%])
+  12 to 24 h  : N=459   | pos=49   | rate=10.68% (95% CI [8.2%, 13.8%])
+  > 24 h      : N=1     | pos=0    | rate= 0.00% (95% CI [0.0%, 79.3%])
+Analyte: ph
+  0 to 1 h    : N=552   | pos=50   | rate= 9.06% (95% CI [6.9%, 11.7%])
+  1 to 3 h    : N=1058  | pos=85   | rate= 8.03% (95% CI [6.5%, 9.8%])
+  3 to 6 h    : N=666   | pos=54   | rate= 8.11% (95% CI [6.3%, 10.4%])
+  6 to 12 h   : N=394   | pos=45   | rate=11.42% (95% CI [8.6%, 14.9%])
+  12 to 24 h  : N=282   | pos=22   | rate= 7.80% (95% CI [5.2%, 11.5%])
+  > 24 h      : N=0     | pos=0    | rate= 0.00% (95% CI [0.0%, 0.0%])
+Analyte: pco2
+  0 to 1 h    : N=529   | pos=50   | rate= 9.45% (95% CI [7.2%, 12.2%])
+  1 to 3 h    : N=1033  | pos=84   | rate= 8.13% (95% CI [6.6%, 10.0%])
+  3 to 6 h    : N=654   | pos=52   | rate= 7.95% (95% CI [6.1%, 10.3%])
+  6 to 12 h   : N=375   | pos=41   | rate=10.93% (95% CI [8.2%, 14.5%])
+  12 to 24 h  : N=274   | pos=21   | rate= 7.66% (95% CI [5.1%, 11.4%])
+  > 24 h      : N=0     | pos=0    | rate= 0.00% (95% CI [0.0%, 0.0%])
+Analyte: base_excess
+  0 to 1 h    : N=529   | pos=50   | rate= 9.45% (95% CI [7.2%, 12.2%])
+  1 to 3 h    : N=1033  | pos=84   | rate= 8.13% (95% CI [6.6%, 10.0%])
+  3 to 6 h    : N=654   | pos=52   | rate= 7.95% (95% CI [6.1%, 10.3%])
+  6 to 12 h   : N=375   | pos=41   | rate=10.93% (95% CI [8.2%, 14.5%])
+  12 to 24 h  : N=274   | pos=21   | rate= 7.66% (95% CI [5.1%, 11.4%])
+  > 24 h      : N=0     | pos=0    | rate= 0.00% (95% CI [0.0%, 0.0%])
+Analyte: creatinine
+  0 to 1 h    : N=366   | pos=30   | rate= 8.20% (95% CI [5.8%, 11.5%])
+  1 to 3 h    : N=6257  | pos=536  | rate= 8.57% (95% CI [7.9%, 9.3%])
+  3 to 6 h    : N=4748  | pos=355  | rate= 7.48% (95% CI [6.8%, 8.3%])
+  6 to 12 h   : N=3183  | pos=317  | rate= 9.96% (95% CI [9.0%, 11.0%])
+  12 to 24 h  : N=1591  | pos=146  | rate= 9.18% (95% CI [7.9%, 10.7%])
+  > 24 h      : N=613   | pos=60   | rate= 9.79% (95% CI [7.7%, 12.4%])
+Analyte: hemoglobin
+  0 to 1 h    : N=812   | pos=63   | rate= 7.76% (95% CI [6.1%, 9.8%])
+  1 to 3 h    : N=6260  | pos=536  | rate= 8.56% (95% CI [7.9%, 9.3%])
+  3 to 6 h    : N=4682  | pos=353  | rate= 7.54% (95% CI [6.8%, 8.3%])
+  6 to 12 h   : N=3133  | pos=308  | rate= 9.83% (95% CI [8.8%, 10.9%])
+  12 to 24 h  : N=1629  | pos=145  | rate= 8.90% (95% CI [7.6%, 10.4%])
+  > 24 h      : N=539   | pos=53   | rate= 9.83% (95% CI [7.6%, 12.6%])
+Analyte: hematocrit
+  0 to 1 h    : N=820   | pos=63   | rate= 7.68% (95% CI [6.1%, 9.7%])
+  1 to 3 h    : N=6296  | pos=544  | rate= 8.64% (95% CI [8.0%, 9.4%])
+  3 to 6 h    : N=4716  | pos=356  | rate= 7.55% (95% CI [6.8%, 8.3%])
+  6 to 12 h   : N=3124  | pos=304  | rate= 9.73% (95% CI [8.7%, 10.8%])
+  12 to 24 h  : N=1592  | pos=142  | rate= 8.92% (95% CI [7.6%, 10.4%])
+  > 24 h      : N=526   | pos=50   | rate= 9.51% (95% CI [7.3%, 12.3%])
+Analyte: platelets
+  0 to 1 h    : N=803   | pos=63   | rate= 7.85% (95% CI [6.2%, 9.9%])
+  1 to 3 h    : N=6219  | pos=532  | rate= 8.55% (95% CI [7.9%, 9.3%])
+  3 to 6 h    : N=4674  | pos=352  | rate= 7.53% (95% CI [6.8%, 8.3%])
+  6 to 12 h   : N=3134  | pos=309  | rate= 9.86% (95% CI [8.9%, 11.0%])
+  12 to 24 h  : N=1618  | pos=145  | rate= 8.96% (95% CI [7.7%, 10.5%])
+  > 24 h      : N=545   | pos=55   | rate=10.09% (95% CI [7.8%, 12.9%])
+Analyte: wbc
+  0 to 1 h    : N=804   | pos=63   | rate= 7.84% (95% CI [6.2%, 9.9%])
+  1 to 3 h    : N=6231  | pos=533  | rate= 8.55% (95% CI [7.9%, 9.3%])
+  3 to 6 h    : N=4683  | pos=352  | rate= 7.52% (95% CI [6.8%, 8.3%])
+  6 to 12 h   : N=3130  | pos=309  | rate= 9.87% (95% CI [8.9%, 11.0%])
+  12 to 24 h  : N=1641  | pos=147  | rate= 8.96% (95% CI [7.7%, 10.4%])
+  > 24 h      : N=540   | pos=53   | rate= 9.81% (95% CI [7.6%, 12.6%])
+Analyte: bicarbonate
+  0 to 1 h    : N=338   | pos=28   | rate= 8.28% (95% CI [5.8%, 11.7%])
+  1 to 3 h    : N=6113  | pos=526  | rate= 8.60% (95% CI [7.9%, 9.3%])
+  3 to 6 h    : N=4699  | pos=349  | rate= 7.43% (95% CI [6.7%, 8.2%])
+  6 to 12 h   : N=3146  | pos=315  | rate=10.01% (95% CI [9.0%, 11.1%])
+  12 to 24 h  : N=1564  | pos=143  | rate= 9.14% (95% CI [7.8%, 10.7%])
+  > 24 h      : N=598   | pos=61   | rate=10.20% (95% CI [8.0%, 12.9%])
+Flagged analytes under Decision D6.4 (post-decision suspect): []
+CHECK 6.6 | condition: lab_timing_profile_d6_4_evaluated | measured: flagged_analytes=[] | status: PASS
+
+=== TASK 6.7: COVERAGE REPORT ===
+Offset 0h Feature Group Coverage:
+  ed_triage   : ED-present =  92.7% | ED-absent =   0.0%
+  ed_vitals   : ED-present =  92.5% | ED-absent =   0.0%
+  meds        : ED-present =  82.7% | ED-absent =   0.0%
+  complaints  : ED-present = 100.0% | ED-absent =   0.0%
+  history     : ED-present =  61.0% | ED-absent =  58.5%
+  omr         : ED-present =  68.5% | ED-absent =  59.0%
+  labs        : ED-present =  97.6% | ED-absent =  73.0%
+  prior_ctpa  : ED-present =  20.6% | ED-absent =  20.1%
+Offset 1h Feature Group Coverage:
+  ed_triage   : ED-present =  93.7% | ED-absent =   0.0%
+  ed_vitals   : ED-present =  90.0% | ED-absent =   0.0%
+  meds        : ED-present =  77.2% | ED-absent =   0.0%
+  complaints  : ED-present = 100.0% | ED-absent =   0.0%
+  history     : ED-present =  61.5% | ED-absent =  57.9%
+  omr         : ED-present =  69.2% | ED-absent =  58.4%
+  labs        : ED-present =  91.0% | ED-absent =  62.3%
+  prior_ctpa  : ED-present =  20.8% | ED-absent =  19.7%
+Offset 3h Feature Group Coverage:
+  ed_triage   : ED-present =  94.1% | ED-absent =   0.0%
+  ed_vitals   : ED-present =  87.8% | ED-absent =   0.0%
+  meds        : ED-present =  62.8% | ED-absent =   0.0%
+  complaints  : ED-present = 100.0% | ED-absent =   0.0%
+  history     : ED-present =  62.1% | ED-absent =  58.2%
+  omr         : ED-present =  70.6% | ED-absent =  59.3%
+  labs        : ED-present =  71.6% | ED-absent =  39.0%
+  prior_ctpa  : ED-present =  21.4% | ED-absent =  19.4%
+CHECK 6.7 | condition: feature_group_coverage_reported_all_offsets | measured: offsets=[0, 1, 3], groups=8 | status: PASS
+
+=== DECISIONS LOG (STEP 6) ===
+Decision D6.1:
+  Evidence: Mean shuffled-label AUROC over 5 permutations: 0.5000 (target 0.47 to 0.53). AUPRC: 0.0824.
+  Rule: Shuffled-label AUROC outside 0.47 to 0.53 indicates pipeline bug -> STOP S9.
+  Outcome: PASS. Pipeline is uncorrupted and verified null-calibrated.
+Decision D6.2:
+  Evidence: AUROC(3h) - AUROC(0h) = -0.0415 vs 95% bootstrap half-width 0.0155.
+  Rule: AUROC at offset 3h exceeds offset 0h by > 95% bootstrap half-width indicates leakage.
+  Outcome: PASS. No feature improves with less data; leakage suspect cleared.
+Decision D6.3:
+  Evidence: AUROC(0h) - AUROC(3h) = +0.0415 (threshold > 0.05).
+  Rule: If AUROC(0h) - AUROC(3h) > 0.05, mark responsible groups 'near-scan sensitive', keep primary 0h.
+  Outcome: PASS. Buffer drop is documented; primary remains 0h, buffers kept as sensitivities.
+Decision D6.4:
+  Evidence: Flagged analytes with [0,1)h positive rate > 2x other bins and non-overlapping CIs: [].
+  Rule: Mark as suspected post-decision signal; keep features and flag for Step 7 plan.
+  Outcome: PASS. Step 7 pre-registration will include 1h and 3h variants as sensitivities.
+Decision D6.5:
+  Evidence: Overall development EHR model AUROC: LR=0.6670, DT=0.5576.
+  Rule: Overall development AUROC ~0.55 to 0.65 -> Proceed. Weak EHR signal is a finding, not a blocker.
+  Outcome: PASS. Proceed without adding features or dropping for weak signal.
+Decision D6.6:
+  Evidence: Columns evaluated (hours_since_ed_arrival or race_group >= 0.60): None >= 0.60.
+  Rule: Log them. hours_since_ed_arrival stays. Race remains governed by D4.1.
+  Outcome: PASS. Logged; policy unchanged.
+
+=== REVIEW QUEUE ===
+0 items in review queue. All checks passed.
+NOT RUN: None.
+
+CONCLUSION: STEP 6: PASS

@@ -7,17 +7,20 @@ from pathlib import Path
 
 import pandas as pd
 
+from ext_pe_time import parse_ext_pe_timestamp
+
 
 PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
 
 
 def parse(value: object, v3: bool) -> pd.Timestamp:
+    if v3:
+        return parse_ext_pe_timestamp(value)
     match = PATTERN.match(str(value).strip())
     if not match:
-        raise ValueError(f"Invalid ctpa_time: {value!r}")
+        raise ValueError(f"Invalid historical ctpa_time: {value!r}")
     month, day, year, hour, minute = (int(part) for part in match.groups())
-    mapped_year = 2200 + year if ((v3 and year <= 9) or (not v3 and year <= 19)) else 2100 + year
-    return pd.Timestamp(datetime(mapped_year, month, day, hour, minute))
+    return pd.Timestamp(datetime(2200 + year if year <= 19 else 2100 + year, month, day, hour, minute))
 
 
 def fmt(value: int) -> str:

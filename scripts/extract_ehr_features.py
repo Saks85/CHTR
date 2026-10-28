@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Extract the approved pre-index EHR feature set at CTPA-event level."""
 
-from datetime import datetime
 from pathlib import Path
 import re
 import unicodedata
 
 import pandas as pd
 
+from audit_config import GLOBAL_SEED, SPLIT_FRACTIONS
+from ext_pe_time import parse_ext_pe_datetime
 
-TIME_PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
+
 AGE_MIN = 18
 AGE_MAX = 120
 
@@ -86,14 +87,6 @@ MEDICATION_NAME_CLASSES = {
     "cholecalciferol vitamin d3": "other_chronic_medication",
     "nicotine": "other_chronic_medication",
 }
-
-
-def parse_ext_pe_timestamp(value: object) -> datetime:
-    match = TIME_PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid CTPA timestamp: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    return datetime(2200 + year if year <= 9 else 2100 + year, month, day, hour, minute)
 
 
 def normalize_ascii(value: object) -> str:
@@ -174,7 +167,13 @@ def choose_ed_stay(cohort: pd.DataFrame, edstays: pd.DataFrame) -> pd.DataFrame:
     return selected
 
 
-def assign_splits(cohort: pd.DataFrame, final_selection: pd.DataFrame) -> pd.Series:
+def assign_splits(cohort: pd.DataFrame, final_selection: pd.DataFrame, frozen: pd.DataFrame | None = None) -> pd.Series:
+    if frozen is not None:
+        mapping = frozen.drop_duplicates("subject_id").set_index("subject_id")["split"].to_dict()
+        result = cohort["subject_id"].map(mapping).astype("string")
+        if result.isna().any():
+            raise ValueError("Frozen subject split is missing cohort subjects")
+        return result
     known = final_selection.drop_duplicates("subject_id").set_index("subject_id")["cxr_split"].to_dict()
     all_subjects = sorted(cohort["subject_id"].dropna().astype(int).unique())
     unknown = [subject for subject in all_subjects if subject not in known]
@@ -193,7 +192,7 @@ def main() -> None:
     cohort_dir = base / "cohort"
     audit: list[str] = ["EHR COHORT CONSTRUCTION AND LEAKAGE AUDIT", "=" * 80]
     cohort = pd.read_csv(cohort_dir / "pe_cohort.csv", dtype={"subject_id": "Int64", "hadm_id": "Int64", "note_id": "string", "pe_label": "Int64", "ctpa_time": "string"})
-    cohort["index_time"] = cohort["ctpa_time"].map(parse_ext_pe_timestamp)
+    cohort["index_time"] = cohort["ctpa_time"].map(parse_ext_pe_datetime)
     audit.append(f"Input PE cohort rows: {len(cohort):,}")
     audit.append(f"Input unique note_id: {cohort['note_id'].nunique():,}")
 
@@ -224,7 +223,7 @@ def main() -> None:
     vital_names = {"temperature": "ed_last_temperature", "heartrate": "ed_last_heartrate", "resprate": "ed_last_resprate", "o2sat": "ed_last_o2sat", "sbp": "ed_last_sbp", "dbp": "ed_last_dbp", "pain": "ed_last_pain", "rhythm": "ed_last_rhythm"}
     vital_join = cohort[["note_id", "stay_id", "index_time"]].merge(vitals, on="stay_id", how="left")
     vital_future = vital_join["charttime"].notna() & (vital_join["charttime"] > vital_join["index_time"])
-    vital_join = vital_join.loc[vital_join["charttime"].notna() & (vital_join["charttime"] <= vital_join["index_time"])]
+    vital_join = vital_join.loc[vital_join["charttime"].notna() & (vital_join["charttime"] < vital_join["index_time"])]
     latest_vitals = vital_join.sort_values(["note_id", "charttime"], kind="mergesort").drop_duplicates("note_id", keep="last")
     latest_vitals = latest_vitals[["note_id"] + list(vital_names)].rename(columns=vital_names)
     cohort = cohort.merge(latest_vitals, on="note_id", how="left", validate="one_to_one")
@@ -238,7 +237,7 @@ def main() -> None:
     medications = pd.concat([medrecon[["stay_id", "charttime", "name", "gsn", "ndc", "source_table"]], pyxis[["stay_id", "charttime", "name", "gsn", "ndc", "source_table"]]], ignore_index=True)
     medication_join = cohort[["note_id", "stay_id", "index_time"]].merge(medications, on="stay_id", how="left")
     medication_future = medication_join["charttime"].notna() & (medication_join["charttime"] > medication_join["index_time"])
-    medication_join = medication_join.loc[medication_join["charttime"].notna() & (medication_join["charttime"] <= medication_join["index_time"])].copy()
+    medication_join = medication_join.loc[medication_join["charttime"].notna() & (medication_join["charttime"] < medication_join["index_time"])].copy()
     medication_lookup = build_medication_lookup(medications)
     medication_join[["medication_class", "identifier_source"]] = medication_join.apply(lambda row: medication_class(row, medication_lookup), axis=1, result_type="expand")
     mapped = medication_join.loc[medication_join["medication_class"].ne("")]
@@ -262,7 +261,9 @@ def main() -> None:
     repeat_pairs = selected_events.loc[selected_events["gap_hours"].lt(72)].copy()
     repeat_note_ids = set(repeat_pairs["note_id"]) | set(repeat_pairs["previous_note_id"].dropna())
     cohort["known_cxr_repeat_ctpa_within_72h"] = cohort["note_id"].isin(repeat_note_ids).astype("int8")
-    cohort["split"] = assign_splits(cohort, final_selection)
+    frozen_path = cohort_dir / "ehr_features.csv"
+    frozen = pd.read_csv(frozen_path, usecols=["subject_id", "split"]) if frozen_path.exists() else None
+    cohort["split"] = assign_splits(cohort, final_selection, frozen)
     split_subject_counts = cohort.drop_duplicates("subject_id").groupby("split").size().to_dict()
     multi_split = cohort.groupby("subject_id")["split"].nunique().gt(1).sum()
     overlap = cohort[["subject_id", "split"]].drop_duplicates().merge(final_selection[["subject_id", "cxr_split"]].drop_duplicates(), on="subject_id", how="inner")
@@ -287,7 +288,7 @@ def main() -> None:
     audit.extend(["", "6. Feature missingness", f"Output feature rows: {len(feature_table):,}", f"Output feature columns: {len(feature_table.columns):,}", "Feature missing counts:"])
     for column in feature_table.columns:
         audit.append(f"  {column}: {int(feature_table[column].isna().sum()):,}")
-    audit.extend(["", "7. Cutoff audit", "All timestamped source rows used for serial vitals and medications were filtered with event_time <= index_time before aggregation.", f"Post-filter vital rows: {len(vital_join):,}", f"Post-filter medication rows: {len(medication_join):,}", "No CTPA report text, CXR report text, PE label, or disposition was used as a feature.", "", "CONCLUSION", "PASS"])
+    audit.extend(["", "7. Cutoff audit", "All timestamped source rows used for serial vitals and medications were filtered with event_time < index_time before aggregation.", f"Post-filter vital rows: {len(vital_join):,}", f"Post-filter medication rows: {len(medication_join):,}", "ED stays are matched by subject_id + hadm_id when hadm_id is present, otherwise by same-subject interval containment; outtime is used only to establish containment and is never a predictor.", f"Global seed configuration: {GLOBAL_SEED}; split fractions: {SPLIT_FRACTIONS}.", "No CTPA report text, CXR report text, PE label, or disposition was used as a feature.", "", "CONCLUSION", "PASS"])
     (cohort_dir / "ehr_leakage_audit.txt").write_text("\n".join(audit) + "\n", encoding="utf-8")
 
     summary = [

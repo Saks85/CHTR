@@ -179,6 +179,9 @@ def main() -> None:
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--timeout-seconds", type=float, default=60)
     parser.add_argument("--workers", type=int, default=6, help="Number of concurrent download workers.")
+    parser.add_argument("--manifest-path", type=Path, help="Manifest to download; defaults to the primary cohort manifest.")
+    parser.add_argument("--log-path", type=Path, help="Download log path; defaults to the primary cohort log.")
+    parser.add_argument("--verification-path", type=Path, help="Verification report path; defaults to the primary report.")
     parser.add_argument("--confirm-download", action="store_true", help="Start downloading after the pre-flight and resume summary.")
     args = parser.parse_args()
     if args.workers < 1:
@@ -187,10 +190,10 @@ def main() -> None:
     print(f"Starting targeted downloader for MIMIC-CXR-JPG 2.1.0; base directory: {args.base_dir}", flush=True)
     print("Authenticating with PhysioNet...", flush=True)
 
-    manifest_path = args.base_dir / "cohort" / "cxr_download_manifest.csv"
+    manifest_path = args.manifest_path or args.base_dir / "cohort" / "cxr_download_manifest.csv"
     image_root = args.base_dir / "cxr_images"
-    log_path = args.base_dir / "cohort" / "cxr_download_log.csv"
-    verification_path = args.base_dir / "cohort" / "download_verification.txt"
+    log_path = args.log_path or args.base_dir / "cohort" / "cxr_download_log.csv"
+    verification_path = args.verification_path or args.base_dir / "cohort" / "download_verification.txt"
 
     manifest = pd.read_csv(manifest_path, dtype={"dicom_id": "string", "jpeg_relative_path": "string"})
     required = {"dicom_id", "jpeg_relative_path"}

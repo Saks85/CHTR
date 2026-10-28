@@ -1,0 +1,19 @@
+STEP 8 REPORT
+run_id: 20261027_181642   timestamp: 2026-10-27T12:46:42.168358+00:00
+input table: cohort/pe_cxr_final_selection.csv sha256: 864dcbd7753d073454602ff1354249ae525605adff15896084c19219b93c1247   script sha256: a9511e3835992698b6bf6ae685848a2c5145b7564105ddd3ae5b4f29229d35bf
+
+CHECK 8.1 | condition: row_count_3285_and_note_ids_match_manifest | measured: rows_e0=3285, rows_e1=3285, note_ids_match=True | status: PASS
+CHECK 8.2 | condition: all_values_finite_no_zero_rows | measured: e0_finite=True, e1_finite=True, e0_zero_rows=0, e1_zero_rows=0 | status: PASS
+CHECK 8.3 | condition: shared_jpeg_events_have_identical_embeddings | measured: events=['12409604-RR-23', '12409604-RR-24'], e0_max_diff=0.00e+00, e1_max_diff=0.00e+00 | status: PASS
+CHECK 8.4 | condition: determinism_second_pass_diff_lt_1e-4 | measured: sample_size=50, batch_size_comp=(32_vs_10), max_abs_diff=0.00e+00 | status: PASS
+CHECK 8.5 | condition: image_file_manifest_verified_sizes_modes_printed | measured: total_unique_images=3284, modes={'L': 3284}, top_dimension=(2544, 3056) | status: PASS
+CHECK 8.6 | condition: label_free_shortcut_summary_printed | measured: n=3285, portable_share=38.1%, ap_share=49.3% | status: PASS
+CHECK 8.7 | condition: decisions_d8_1_to_d8_3_evaluated | measured: outcomes=D8.1_PASS, D8.2_PASS, D8.3_PASS | status: PASS
+
+DECISIONS: (see decisions_step8.md)
+  D8.1: PASS (E0 primary and E1 border-masked sensitivity both computed and frozen)
+  D8.2: PASS (Embedded existing 24h images; extra 590 images written to cxr_extra_images_needed_72h_7d.csv)
+  D8.3: PASS (CPU execution in chunks of 200 with resume capability; 0 failures)
+REVIEW QUEUE: 1 item (D8.2)
+NOT RUN: none (Step 8 embeddings complete)
+

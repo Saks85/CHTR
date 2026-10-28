@@ -4,15 +4,15 @@ This document describes the local data expected by the CHTR Pre-CTPA PE Predicti
 
 ## Folder Map
 
-| Local folder | Contents | Used by | GitHub status |
-|---|---|---|---|
-| `mimic-iv-3.1/` | MIMIC-IV patient demographics, currently `patients.csv.gz` | Age-at-index and gender features | Local only; ignored |
-| `mimic-iv-ed-2.2/` | MIMIC-IV-ED tables: `edstays`, `triage`, `vitalsign`, `medrecon`, `pyxis`, and ED diagnoses | ED linkage, triage, pre-index vitals, and medication features | Local only; ignored |
-| `mimic-iv-cxr-metadata/` | MIMIC-CXR metadata and official split tables | CXR study/image identity, view position, timestamps, and paths | Local only; ignored |
-| `mimic-iv-ext-pe-pulmonary-embolism-labels-for-ct-pulmonary-angiography-radiology-reports-1.0.0/` | MIMIC-IV-Ext-PE source cohort and accompanying documentation | Event-level CTPA cohort construction and PE labels | Local only; ignored |
-| `cxr_images/` | Targeted MIMIC-CXR-JPG image files under `files/p1X/pSUBJECTID/sSTUDYID/` | Manual CXR QA and eventual image modeling | Local only; ignored; never re-download the full corpus |
-| `cohort/` | Derived cohort tables, selected-image manifests, audit reports, feature plans, and validation summaries | Reproducibility and audit trail | Documentation/audits tracked; CSV/Parquet data tables ignored |
-| `cohort_archive_pre_v3_mapping/` | Archived pre-v3 linkage outputs retained for historical comparison | Audit/reference only | Text audits tracked; archived data tables ignored |
+| Local folder                                                                                      | Contents                                                                                                | Used by                                                        | GitHub status                                                 |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
+| `mimic-iv-3.1/`                                                                                   | MIMIC-IV patient demographics, currently `patients.csv.gz`                                              | Age-at-index and gender features                               | Local only; ignored                                           |
+| `mimic-iv-ed-2.2/`                                                                                | MIMIC-IV-ED tables: `edstays`, `triage`, `vitalsign`, `medrecon`, `pyxis`, and ED diagnoses             | ED linkage, triage, pre-index vitals, and medication features  | Local only; ignored                                           |
+| `mimic-iv-cxr-metadata/`                                                                          | MIMIC-CXR metadata and official split tables                                                            | CXR study/image identity, view position, timestamps, and paths | Local only; ignored                                           |
+| `mimic-iv-ext-pe-pulmonary-embolism-labels-for-ct-pulmonary-angiography-radiology-reports-1.0.0/` | MIMIC-IV-Ext-PE source cohort and accompanying documentation                                            | Event-level CTPA cohort construction and PE labels             | Local only; ignored                                           |
+| `cxr_images/`                                                                                     | Targeted MIMIC-CXR-JPG image files under `files/p1X/pSUBJECTID/sSTUDYID/`                               | Manual CXR QA and eventual image modeling                      | Local only; ignored; never re-download the full corpus        |
+| `cohort/`                                                                                         | Derived cohort tables, selected-image manifests, audit reports, feature plans, and validation summaries | Reproducibility and audit trail                                | Documentation/audits tracked; CSV/Parquet data tables ignored |
+| `cohort_archive_pre_v3_mapping/`                                                                  | Archived pre-v3 linkage outputs retained for historical comparison                                      | Audit/reference only                                           | Text audits tracked; archived data tables ignored             |
 
 ## Important Files Under `cohort/`
 

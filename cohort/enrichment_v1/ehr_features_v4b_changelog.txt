@@ -1,0 +1,154 @@
+ehr_features_v4b Stage 2A review correction
+Label-free diagnostics ran first over ED-present complaints; empty/null complaints: 0
+A substring counts: embol=4; thromb=4; clot=6; angio=1; dimer=217; d dimer=5; vte=0; cta=8; ct chest=0; ct head=0
+Rule version: stage2a-sensitive-v2
+Pattern SHA256: 38cb341ecb22ebdab64f07038cfca81830b3afa5383138e862e513f69d2f1a2b
+Pattern source: \b(?:pulmonary embol\w*|embolism\w*|deep vein thromb\w*|venous throm\w*|blood clot\w*|d[- ]?dimer\w*|ct ?angio\w*|ct ?chest\w*|pe|cta|dvt|vte|clot)\b
+Original v1 pattern: \b(?:pulmonary embol|embolism|deep vein thromb|dvt|venous throm|blood clot|pe|clot|d-?dimer|cta|ct ?angio|ct ?chest)\b
+v2 term counts: pulmonary embol=4; embolism=1; deep vein thromb=0; dvt=64; venous throm=0; blood clot=1; pe=64; clot=3; d[- ]?dimer=216; cta=1; ct ?angio=0; ct ?chest=0; vte=0
+v2 pe/dvt overlap: 0; the marginal pe=64 and dvt=64 counts are equal by coincidence, not because they are the same rows.
+Rows changed versus v1: 8; matched-row PE-positive rate: 0.253561
+ED coverage: 11,646/19,942; ed_link_type counts: {'containing': 8165, 'same_hadm_prior': 3465, 'same_subject_24h_24h': 16}
+Source reconciliation: medrecon no-row events=2,606 (Stage 1=2,597); pyxis no-row events=3,702 (Stage 1=3,692)
+NaN rate by ED link type:
+containing: race=0.000000; arrival_transport=0.000000; hours_since_ed_arrival=0.000000; ed_link_type=0.000000; ed_stay_present=0.000000; temperature=0.068585; heartrate=0.047642; resprate=0.056338; o2sat=0.056583; sbp=0.049847; dbp=0.052419; pain=0.026454; acuity=0.014452; ed_last_temperature=0.591427; ed_last_heartrate=0.097367; ed_last_resprate=0.105083; ed_last_o2sat=0.115615; ed_last_sbp=0.106430; ed_last_dbp=0.106430; ed_last_pain=0.339620; ed_last_rhythm=0.956277; home_med_cardiovascular_non_antithrombotic=0.223882; home_med_respiratory_inhaled_non_thrombotic=0.223882; home_med_diabetes_non_insulin=0.223882; home_med_analgesic_non_opioid=0.223882; home_med_analgesic_opioid=0.223882; home_med_psychotropic=0.223882; home_med_antibiotic_non_pe_specific=0.223882; home_med_gastrointestinal=0.223882; home_med_renal_electrolyte=0.223882; home_med_other_chronic_medication=0.223882; ed_med_cardiovascular_non_antithrombotic=0.000000; ed_med_respiratory_inhaled_non_thrombotic=0.000000; ed_med_diabetes_non_insulin=0.000000; ed_med_analgesic_non_opioid=0.000000; ed_med_analgesic_opioid=0.000000; ed_med_psychotropic=0.000000; ed_med_antibiotic_non_pe_specific=0.000000; ed_med_gastrointestinal=0.000000; ed_med_renal_electrolyte=0.000000; ed_med_other_chronic_medication=0.000000; n_pyxis_pre_index=0.000000; chief_respiratory_nonspecific=0.000000; chief_chest_pain_nonspecific=0.000000; chief_fever_infection=0.000000; chief_neurologic=0.000000; chief_gastrointestinal=0.000000; chief_genitourinary=0.000000; chief_trauma=0.000000; chief_musculoskeletal_or_pain=0.000000; chief_psychiatric_or_substance=0.000000; chief_skin_or_wound=0.000000; chief_edema_or_swelling=0.000000; chief_complaint_other=0.000000
+same_hadm_prior: race=0.000000; arrival_transport=0.000000; hours_since_ed_arrival=0.000000; ed_link_type=0.000000; ed_stay_present=0.000000; temperature=0.168831; heartrate=0.144300; resprate=0.157576; o2sat=0.154690; sbp=0.148918; dbp=0.150361; pain=0.061760; acuity=0.045599; ed_last_temperature=0.331890; ed_last_heartrate=0.076768; ed_last_resprate=0.081674; ed_last_o2sat=0.094661; ed_last_sbp=0.077633; ed_last_dbp=0.077633; ed_last_pain=0.250505; ed_last_rhythm=0.964502; home_med_cardiovascular_non_antithrombotic=0.222799; home_med_respiratory_inhaled_non_thrombotic=0.222799; home_med_diabetes_non_insulin=0.222799; home_med_analgesic_non_opioid=0.222799; home_med_analgesic_opioid=0.222799; home_med_psychotropic=0.222799; home_med_antibiotic_non_pe_specific=0.222799; home_med_gastrointestinal=0.222799; home_med_renal_electrolyte=0.222799; home_med_other_chronic_medication=0.222799; ed_med_cardiovascular_non_antithrombotic=0.000000; ed_med_respiratory_inhaled_non_thrombotic=0.000000; ed_med_diabetes_non_insulin=0.000000; ed_med_analgesic_non_opioid=0.000000; ed_med_analgesic_opioid=0.000000; ed_med_psychotropic=0.000000; ed_med_antibiotic_non_pe_specific=0.000000; ed_med_gastrointestinal=0.000000; ed_med_renal_electrolyte=0.000000; ed_med_other_chronic_medication=0.000000; n_pyxis_pre_index=0.000000; chief_respiratory_nonspecific=0.000000; chief_chest_pain_nonspecific=0.000000; chief_fever_infection=0.000000; chief_neurologic=0.000000; chief_gastrointestinal=0.000000; chief_genitourinary=0.000000; chief_trauma=0.000000; chief_musculoskeletal_or_pain=0.000000; chief_psychiatric_or_substance=0.000000; chief_skin_or_wound=0.000000; chief_edema_or_swelling=0.000000; chief_complaint_other=0.000000
+same_subject_24h_24h: race=0.000000; arrival_transport=0.000000; hours_since_ed_arrival=0.000000; ed_link_type=0.000000; ed_stay_present=0.000000; temperature=0.062500; heartrate=0.062500; resprate=0.062500; o2sat=0.062500; sbp=0.062500; dbp=0.062500; pain=0.062500; acuity=0.062500; ed_last_temperature=0.312500; ed_last_heartrate=0.125000; ed_last_resprate=0.062500; ed_last_o2sat=0.125000; ed_last_sbp=0.125000; ed_last_dbp=0.125000; ed_last_pain=0.437500; ed_last_rhythm=1.000000; home_med_cardiovascular_non_antithrombotic=0.375000; home_med_respiratory_inhaled_non_thrombotic=0.375000; home_med_diabetes_non_insulin=0.375000; home_med_analgesic_non_opioid=0.375000; home_med_analgesic_opioid=0.375000; home_med_psychotropic=0.375000; home_med_antibiotic_non_pe_specific=0.375000; home_med_gastrointestinal=0.375000; home_med_renal_electrolyte=0.375000; home_med_other_chronic_medication=0.375000; ed_med_cardiovascular_non_antithrombotic=0.000000; ed_med_respiratory_inhaled_non_thrombotic=0.000000; ed_med_diabetes_non_insulin=0.000000; ed_med_analgesic_non_opioid=0.000000; ed_med_analgesic_opioid=0.000000; ed_med_psychotropic=0.000000; ed_med_antibiotic_non_pe_specific=0.000000; ed_med_gastrointestinal=0.000000; ed_med_renal_electrolyte=0.000000; ed_med_other_chronic_medication=0.000000; n_pyxis_pre_index=0.000000; chief_respiratory_nonspecific=0.000000; chief_chest_pain_nonspecific=0.000000; chief_fever_infection=0.000000; chief_neurologic=0.000000; chief_gastrointestinal=0.000000; chief_genitourinary=0.000000; chief_trauma=0.000000; chief_musculoskeletal_or_pain=0.000000; chief_psychiatric_or_substance=0.000000; chief_skin_or_wound=0.000000; chief_edema_or_swelling=0.000000; chief_complaint_other=0.000000
+Dropped columns versus v3 (one-line reason):
+chief_complaint_missing: replaced/recomputed for v4b semantics
+chief_complaint_excluded_sensitive: replaced/recomputed for v4b semantics
+med_analgesic_non_opioid: replaced/recomputed for v4b semantics
+med_analgesic_opioid: replaced/recomputed for v4b semantics
+med_antibiotic_non_pe_specific: replaced/recomputed for v4b semantics
+med_cardiovascular_non_antithrombotic: replaced/recomputed for v4b semantics
+med_diabetes_non_insulin: replaced/recomputed for v4b semantics
+med_gastrointestinal: replaced/recomputed for v4b semantics
+med_other_chronic_medication: replaced/recomputed for v4b semantics
+med_psychotropic: replaced/recomputed for v4b semantics
+med_renal_electrolyte: replaced/recomputed for v4b semantics
+med_respiratory_inhaled_non_thrombotic: replaced/recomputed for v4b semantics
+ed_block_missing: replaced/recomputed for v4b semantics
+gender_missing: replaced/recomputed for v4b semantics
+race_missing: replaced/recomputed for v4b semantics
+arrival_transport_missing: replaced/recomputed for v4b semantics
+temperature_missing: replaced/recomputed for v4b semantics
+heartrate_missing: replaced/recomputed for v4b semantics
+resprate_missing: replaced/recomputed for v4b semantics
+o2sat_missing: replaced/recomputed for v4b semantics
+sbp_missing: replaced/recomputed for v4b semantics
+dbp_missing: replaced/recomputed for v4b semantics
+pain_missing: replaced/recomputed for v4b semantics
+acuity_missing: replaced/recomputed for v4b semantics
+chief_respiratory_nonspecific_missing: replaced/recomputed for v4b semantics
+chief_chest_pain_nonspecific_missing: replaced/recomputed for v4b semantics
+chief_fever_infection_missing: replaced/recomputed for v4b semantics
+chief_neurologic_missing: replaced/recomputed for v4b semantics
+chief_gastrointestinal_missing: replaced/recomputed for v4b semantics
+chief_genitourinary_missing: replaced/recomputed for v4b semantics
+chief_trauma_missing: replaced/recomputed for v4b semantics
+chief_musculoskeletal_or_pain_missing: replaced/recomputed for v4b semantics
+chief_psychiatric_or_substance_missing: replaced/recomputed for v4b semantics
+chief_skin_or_wound_missing: replaced/recomputed for v4b semantics
+chief_edema_or_swelling_missing: replaced/recomputed for v4b semantics
+ed_last_temperature_missing: replaced/recomputed for v4b semantics
+ed_last_heartrate_missing: replaced/recomputed for v4b semantics
+ed_last_resprate_missing: replaced/recomputed for v4b semantics
+ed_last_o2sat_missing: replaced/recomputed for v4b semantics
+ed_last_sbp_missing: replaced/recomputed for v4b semantics
+ed_last_dbp_missing: replaced/recomputed for v4b semantics
+ed_last_pain_missing: replaced/recomputed for v4b semantics
+ed_last_rhythm_missing: replaced/recomputed for v4b semantics
+Added columns versus v3 (one-line reason):
+ed_link_type: v4b ED linkage or source-separated feature
+hours_since_ed_arrival: v4b ED linkage or source-separated feature
+home_med_cardiovascular_non_antithrombotic: v4b ED linkage or source-separated feature
+home_med_respiratory_inhaled_non_thrombotic: v4b ED linkage or source-separated feature
+home_med_diabetes_non_insulin: v4b ED linkage or source-separated feature
+home_med_analgesic_non_opioid: v4b ED linkage or source-separated feature
+home_med_analgesic_opioid: v4b ED linkage or source-separated feature
+home_med_psychotropic: v4b ED linkage or source-separated feature
+home_med_antibiotic_non_pe_specific: v4b ED linkage or source-separated feature
+home_med_gastrointestinal: v4b ED linkage or source-separated feature
+home_med_renal_electrolyte: v4b ED linkage or source-separated feature
+home_med_other_chronic_medication: v4b ED linkage or source-separated feature
+n_pyxis_pre_index: v4b ED linkage or source-separated feature
+ed_med_cardiovascular_non_antithrombotic: v4b ED linkage or source-separated feature
+ed_med_respiratory_inhaled_non_thrombotic: v4b ED linkage or source-separated feature
+ed_med_diabetes_non_insulin: v4b ED linkage or source-separated feature
+ed_med_analgesic_non_opioid: v4b ED linkage or source-separated feature
+ed_med_analgesic_opioid: v4b ED linkage or source-separated feature
+ed_med_psychotropic: v4b ED linkage or source-separated feature
+ed_med_antibiotic_non_pe_specific: v4b ED linkage or source-separated feature
+ed_med_gastrointestinal: v4b ED linkage or source-separated feature
+ed_med_renal_electrolyte: v4b ED linkage or source-separated feature
+ed_med_other_chronic_medication: v4b ED linkage or source-separated feature
+Renamed/restructured: med_* -> home_med_* and ed_med_*; old single medication indicators split by source semantics
+Independent 200-event re-derivation (separate script): seed=91357; sample=200; mismatch_count=0; covered link type, hours, home/ED medications, race/arrival_transport, sensitive flag.
+SHA256 CSV: 746b36c601c4e415c5d6dbb3387d17a77b735033302d81643c919ec244d2aa7a
+SHA256 Parquet: b5c01493636c76ba218e52f9b0253241ad539e4ec9997b47d3e304002c2fce38
+Set identity versus v3: note_id=True; pe_label=True; split=True
+NaN rates by column, ED-present / ED-absent:
+subject_id: 0.000000 / nan
+hadm_id: 0.301649 / nan
+note_id: 0.000000 / nan
+pe_label: 0.000000 / nan
+split: 0.000000 / nan
+yy09_ambiguous_timestamp: 0.000000 / nan
+known_cxr_repeat_ctpa_within_72h: 0.000000 / nan
+gender: 0.000258 / nan
+age_at_index: 0.000258 / nan
+age_at_index_missing: 0.000000 / nan
+race: 0.000000 / nan
+arrival_transport: 0.000000 / nan
+ed_link_type: 0.000000 / nan
+hours_since_ed_arrival: 0.000000 / nan
+ed_stay_present: 0.000000 / nan
+temperature: 0.098403 / nan
+heartrate: 0.076421 / nan
+resprate: 0.086467 / nan
+o2sat: 0.085781 / nan
+sbp: 0.079341 / nan
+dbp: 0.081573 / nan
+pain: 0.037008 / nan
+acuity: 0.023785 / nan
+chief_respiratory_nonspecific: 0.000000 / nan
+chief_chest_pain_nonspecific: 0.000000 / nan
+chief_fever_infection: 0.000000 / nan
+chief_neurologic: 0.000000 / nan
+chief_gastrointestinal: 0.000000 / nan
+chief_genitourinary: 0.000000 / nan
+chief_trauma: 0.000000 / nan
+chief_musculoskeletal_or_pain: 0.000000 / nan
+chief_psychiatric_or_substance: 0.000000 / nan
+chief_skin_or_wound: 0.000000 / nan
+chief_edema_or_swelling: 0.000000 / nan
+chief_complaint_other: 0.000000 / nan
+ed_last_temperature: 0.513824 / nan
+ed_last_heartrate: 0.091276 / nan
+ed_last_resprate: 0.098059 / nan
+ed_last_o2sat: 0.109394 / nan
+ed_last_sbp: 0.097888 / nan
+ed_last_dbp: 0.097888 / nan
+ed_last_pain: 0.313241 / nan
+ed_last_rhythm: 0.958784 / nan
+home_med_cardiovascular_non_antithrombotic: 0.223768 / nan
+home_med_respiratory_inhaled_non_thrombotic: 0.223768 / nan
+home_med_diabetes_non_insulin: 0.223768 / nan
+home_med_analgesic_non_opioid: 0.223768 / nan
+home_med_analgesic_opioid: 0.223768 / nan
+home_med_psychotropic: 0.223768 / nan
+home_med_antibiotic_non_pe_specific: 0.223768 / nan
+home_med_gastrointestinal: 0.223768 / nan
+home_med_renal_electrolyte: 0.223768 / nan
+home_med_other_chronic_medication: 0.223768 / nan
+n_pyxis_pre_index: 0.000000 / nan
+ed_med_cardiovascular_non_antithrombotic: 0.000000 / nan
+ed_med_respiratory_inhaled_non_thrombotic: 0.000000 / nan
+ed_med_diabetes_non_insulin: 0.000000 / nan
+ed_med_analgesic_non_opioid: 0.000000 / nan
+ed_med_analgesic_opioid: 0.000000 / nan
+ed_med_psychotropic: 0.000000 / nan
+ed_med_antibiotic_non_pe_specific: 0.000000 / nan
+ed_med_gastrointestinal: 0.000000 / nan
+ed_med_renal_electrolyte: 0.000000 / nan
+ed_med_other_chronic_medication: 0.000000 / nan

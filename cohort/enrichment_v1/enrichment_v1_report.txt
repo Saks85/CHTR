@@ -1,0 +1,228 @@
+COHORT ENRICHMENT V1 AGGREGATE REPORT
+No patient-level rows or free-text fields are included.
+
+0. Parser check
+Events in cohort: 19,942
+Timestamp mismatches versus parse_ext_pe_timestamp(raw charttime): 0
+
+1. MIMIC-IV-3.1 hosp file inventory
+labevents.csv	18,402,851,720 bytes	labevent_id,subject_id,hadm_id,specimen_id,itemid,order_provider_id,charttime,storetime,value,valuenum,valueuom,ref_range_lower,ref_range_upper,flag,priority,comments
+d_labitems.csv	64,663 bytes	itemid,label,fluid,category
+diagnoses_icd.csv	181,408,906 bytes	subject_id,hadm_id,seq_num,icd_code,icd_version
+d_icd_diagnoses.csv	9,076,788 bytes	icd_code,icd_version,long_title
+procedures_icd.csv	34,244,689 bytes	subject_id,hadm_id,seq_num,chartdate,icd_code,icd_version
+d_icd_procedures.csv	7,459,603 bytes	icd_code,icd_version,long_title
+admissions.csv	94,156,458 bytes	subject_id,hadm_id,admittime,dischtime,deathtime,admission_type,admit_provider_id,admission_location,discharge_location,insurance,language,marital_status,race,edregtime,edouttime,hospital_expire_flag
+omr.csv	320,875,376 bytes	subject_id,chartdate,seq_num,result_name,result_value
+
+2. Matching d_labitems rows
+itemid	label	fluid	category
+50802	Base Excess	Blood	Blood Gas
+50803	Calculated Bicarbonate, Whole Blood	Blood	Blood Gas
+50809	Glucose	Blood	Blood Gas
+50810	Hematocrit, Calculated	Blood	Blood Gas
+50811	Hemoglobin	Blood	Blood Gas
+50813	Lactate	Blood	Blood Gas
+50818	pCO2	Blood	Blood Gas
+50820	pH	Blood	Blood Gas
+50821	pO2	Blood	Blood Gas
+50822	Potassium, Whole Blood	Blood	Blood Gas
+50824	Sodium, Whole Blood	Blood	Blood Gas
+50830	pCO2, Body Fluid	Other Body Fluid	Blood Gas
+50831	pH	Other Body Fluid	Blood Gas
+50832	pO2, Body Fluid	Other Body Fluid	Blood Gas
+50833	Potassium	Other Body Fluid	Blood Gas
+50834	Sodium, Body Fluid	Other Body Fluid	Blood Gas
+50837	Bicarbonate, Ascites	Ascites	Chemistry
+50841	Creatinine, Ascites	Ascites	Chemistry
+50842	Glucose, Ascites	Ascites	Chemistry
+50843	Lactate Dehydrogenase, Ascites	Ascites	Chemistry
+50847	Potassium, Ascites	Ascites	Chemistry
+50848	Sodium, Ascites	Ascites	Chemistry
+50852	% Hemoglobin A1c	Blood	Chemistry
+50855	Absolute Hemoglobin	Blood	Chemistry
+50882	Bicarbonate	Blood	Chemistry
+50912	Creatinine	Blood	Chemistry
+50915	D-Dimer	Blood	Chemistry
+50931	Glucose	Blood	Chemistry
+50954	Lactate Dehydrogenase (LD)	Blood	Chemistry
+50971	Potassium	Blood	Chemistry
+50983	Sodium	Blood	Chemistry
+51002	Troponin I	Blood	Chemistry
+51003	Troponin T	Blood	Chemistry
+51021	Creatinine, Joint Fluid	Joint Fluid	Chemistry
+51022	Glucose, Joint Fluid	Joint Fluid	Chemistry
+51027	Bicarbonate, Other Fluid	Other Body Fluid	Chemistry
+51032	Creatinine, Body Fluid	Other Body Fluid	Chemistry
+51034	Glucose, Body Fluid	Other Body Fluid	Chemistry
+51041	Potassium, Body Fluid	Other Body Fluid	Chemistry
+51042	Sodium, Body Fluid	Other Body Fluid	Chemistry
+51048	Bicarbonate, Pleural	Pleural	Chemistry
+51052	Creatinine, Pleural	Pleural	Chemistry
+51053	Glucose, Pleural	Pleural	Chemistry
+51054	Lactate Dehydrogenase, Pleural	Pleural	Chemistry
+51057	Potassium, Pleural	Pleural	Chemistry
+51058	Sodium, Pleural	Pleural	Chemistry
+51061	Bicarbonate, Stool	Stool	Chemistry
+51064	Potassium, Stool	Stool	Chemistry
+51065	Sodium, Stool	Stool	Chemistry
+51067	24 hr Creatinine	Urine	Chemistry
+51070	Albumin/Creatinine, Urine	Urine	Chemistry
+51073	Amylase/Creatinine Ratio, Urine	Urine	Chemistry
+51076	Bicarbonate, Urine	Urine	Chemistry
+51080	Creatinine Clearance	Urine	Chemistry
+51081	Creatinine, Serum	Urine	Chemistry
+51082	Creatinine, Urine	Urine	Chemistry
+51084	Glucose, Urine	Urine	Chemistry
+51094	pH	Urine	Chemistry
+51097	Potassium, Urine	Urine	Chemistry
+51099	Protein/Creatinine Ratio	Urine	Chemistry
+51100	Sodium, Urine	Urine	Chemistry
+51106	Urine Creatinine	Urine	Chemistry
+51115	Hematocrit, Ascites	Ascites	Hematology
+51196	D-Dimer	Blood	Hematology
+51212	Fetal Hemoglobin	Blood	Hematology
+51221	Hematocrit	Blood	Hematology
+51222	Hemoglobin	Blood	Hematology
+51223	Hemoglobin A2	Blood	Hematology
+51224	Hemoglobin C	Blood	Hematology
+51225	Hemoglobin F	Blood	Hematology
+51237	INR(PT)	Blood	Hematology
+51264	Platelet Clumps	Blood	Hematology
+51265	Platelet Count	Blood	Hematology
+51266	Platelet Smear	Blood	Hematology
+51274	PT	Blood	Hematology
+51275	PTT	Blood	Hematology
+51285	Reticulocyte, Cellular Hemoglobin	Blood	Hematology
+51300	WBC Count	Blood	Hematology
+51301	White Blood Cells	Blood	Hematology
+51369	Hematocrit, Joint Fluid	Joint Fluid	Hematology
+51422	Hematocrit, Other Fluid	Other Body Fluid	Hematology
+51445	Hematocrit, Pleural	Pleural	Hematology
+51478	Glucose	Urine	Hematology
+51480	Hematocrit	Urine	Hematology
+51491	pH	Urine	Hematology
+51516	WBC	Urine	Hematology
+51517	WBC Casts	Urine	Hematology
+51518	WBC Clumps	Urine	Hematology
+51631	Glycated Hemoglobin	Blood	Chemistry
+51638	Hematocrit	Blood	Chemistry
+51639	Hematocrit	Blood	Chemistry
+51640	Hemoglobin	Blood	Chemistry
+51641	Hemoglobin  A	Blood	Chemistry
+51642	Hemoglobin  A1	Blood	Chemistry
+51643	Hemoglobin  A2	Blood	Chemistry
+51644	Hemoglobin  C	Blood	Chemistry
+51645	Hemoglobin, Calculated	Blood	Chemistry
+51646	Hemoglobin  F	Blood	Chemistry
+51647	Hemoglobin  S	Blood	Chemistry
+51675	INR(PT)	Blood	Chemistry
+51755	White Blood Cells	Blood	Chemistry
+51756	White Blood Cells	Blood	Chemistry
+51782	Bicarbonate, CSF	Cerebrospinal Fluid	Chemistry
+51787	Creatinine, CSF	Cerebrospinal Fluid	Chemistry
+51790	Glucose, CSF	Cerebrospinal Fluid	Chemistry
+51795	Lactate Dehydrogenase, CSF	Cerebrospinal Fluid	Chemistry
+51800	Potassium, CSF	Cerebrospinal Fluid	Chemistry
+51801	Sodium, CSF	Cerebrospinal Fluid	Chemistry
+51811	Bicarbonate,Joint Fluid	Joint Fluid	Chemistry
+51822	Potassium, Joint Fluid	Joint Fluid	Chemistry
+51823	Sodium, Joint Fluid	Joint Fluid	Chemistry
+51937	Creatinine, Stool	Stool	Chemistry
+51941	Glucose, Stool	Stool	Chemistry
+51944	Lactate Dehydrogenase, Stool	Stool	Chemistry
+51963	Amylase/Creatinine Clearance	Urine	Chemistry
+51977	Creatinine, Blood	Urine	Chemistry
+51981	Glucose	Urine	Chemistry
+52000	Urine  Creatinine	Urine	Chemistry
+52024	Creatinine, Whole Blood	Blood	Blood Gas
+52027	Glucose, Whole Blood	Blood	Blood Gas
+52028	Hematocrit	Blood	Blood Gas
+52032	P50 of Hemoglobin	Blood	Blood Gas
+52038	Base Excess	Fluid	Blood Gas
+52039	Calculated Bicarbonate	Fluid	Blood Gas
+52040	pCO2	Fluid	Blood Gas
+52041	pH	Fluid	Blood Gas
+52042	pO2	Fluid	Blood Gas
+52045	pH, Urine	Urine	Blood Gas
+52046	Potassium, Urine	Urine	Blood Gas
+52047	Sodium, Urine	Urine	Blood Gas
+52128	Hemoglobin H Inclusion	Blood	Hematology
+52129	Hemoglobin Other	Blood	Hematology
+52142	Mean Platelet Volume	Blood	Hematology
+52157	Plasma Hemoglobin	Blood	Hematology
+52159	Platelet Aggregation	Blood	Hematology
+52163	PT Control	Blood	Hematology
+52164	PT Mean	Blood	Hematology
+52165	PTT Control	Blood	Hematology
+52166	PTT-LA	Blood	Hematology
+52167	PTT mea	Blood	Hematology
+52257	Hematocrit, CSF	Cerebrospinal Fluid	Hematology
+52407	WBC	Stool	Hematology
+52442	Lactate	Blood	Blood Gas
+52452	Potassium, Whole Blood	Blood	Blood Gas
+52455	Sodium, Whole Blood	Blood	Blood Gas
+52546	Creatinine	Blood	Chemistry
+52551	D-Dimer	Blood	Chemistry
+52569	Glucose	Blood	Chemistry
+52610	Potassium	Blood	Chemistry
+52623	Sodium	Blood	Chemistry
+52642	Troponin I	Blood	Chemistry
+52730	pH	Urine	Chemistry
+52921	PT	Blood	Hematology
+52923	PTT	Blood	Hematology
+53154	Lactate	Blood	Chemistry
+53189	Platelet Count	Blood	Chemistry
+
+3. History coverage by dischtime buffer
+Buffer 0 h:
+  events with >=1 prior admission: 11,965 / 19,942
+  prior-admission count distribution: 0:7,977, 1:3,797, 2:2,174, 3:1,371, 4:969, 5:671, 6:505, 7:375, 8:323, 9:260, 10:219, 11:169, 12:145, 13:96, 14:95, 15:77, 16:69, 17:63, 18:45, 19:48, 20:50, 21:37, 22:42, 23:27, 24:26, 25:21, 26:31, 27:32, 28:15, 29:18, 30:24, 31:18, 32:10, 33:9, 34:9, 35:13, 36:9, 37:4, 38:11, 39:8, 40:3, 41:6, 42:5, 43:5, 44:2, 45:1, 46:2, 47:3, 48:5, 49:2, 50:2, 52:5, 53:2, 54:4, 56:2, 57:2, 58:1, 62:1, 63:4, 64:2, 65:1, 66:4, 69:1, 74:2, 75:2, 78:1, 79:1, 80:1, 81:1, 87:2, 89:1, 134:1, 136:1, 137:1, 141:1
+  hours from latest prior dischtime to index: n=11,965; p25=519.417; p50=2257.767; p75=9864.817; p90=28750.880; p95=45836.310
+  prior diagnoses_icd rows by ICD version: v9:281,796, v10:218,538
+  prior procedures_icd rows by ICD version: v9:37,089, v10:19,991
+Buffer 1 h:
+  events with >=1 prior admission: 11,965 / 19,942
+  prior-admission count distribution: 0:7,977, 1:3,797, 2:2,174, 3:1,372, 4:968, 5:671, 6:505, 7:375, 8:323, 9:260, 10:219, 11:169, 12:145, 13:96, 14:95, 15:77, 16:69, 17:63, 18:45, 19:48, 20:50, 21:37, 22:42, 23:27, 24:26, 25:21, 26:31, 27:32, 28:15, 29:18, 30:24, 31:18, 32:10, 33:9, 34:9, 35:13, 36:9, 37:4, 38:11, 39:8, 40:3, 41:6, 42:5, 43:5, 44:2, 45:1, 46:2, 47:3, 48:5, 49:2, 50:2, 52:5, 53:2, 54:4, 56:2, 57:2, 58:1, 62:1, 63:4, 64:2, 65:1, 66:4, 69:1, 74:2, 75:2, 78:1, 79:1, 80:1, 81:1, 87:2, 89:1, 134:1, 136:1, 137:1, 141:1
+  hours from latest prior dischtime to index: n=11,965; p25=519.417; p50=2257.767; p75=9864.817; p90=28750.880; p95=45836.310
+  prior diagnoses_icd rows by ICD version: v9:281,796, v10:218,525
+  prior procedures_icd rows by ICD version: v9:37,089, v10:19,991
+Buffer 3 h:
+  events with >=1 prior admission: 11,965 / 19,942
+  prior-admission count distribution: 0:7,977, 1:3,797, 2:2,175, 3:1,371, 4:968, 5:671, 6:505, 7:376, 8:322, 9:260, 10:219, 11:169, 12:145, 13:96, 14:95, 15:77, 16:69, 17:63, 18:45, 19:48, 20:50, 21:37, 22:42, 23:27, 24:26, 25:21, 26:31, 27:32, 28:15, 29:18, 30:24, 31:18, 32:10, 33:9, 34:9, 35:13, 36:9, 37:4, 38:11, 39:8, 40:3, 41:6, 42:5, 43:5, 44:2, 45:1, 46:2, 47:3, 48:5, 49:2, 50:2, 52:5, 53:2, 54:4, 56:2, 57:2, 58:1, 62:1, 63:4, 64:2, 65:1, 66:4, 69:1, 74:2, 75:2, 78:1, 79:1, 80:1, 81:1, 87:2, 89:1, 134:1, 136:1, 137:1, 141:1
+  hours from latest prior dischtime to index: n=11,965; p25=520.133; p50=2258.017; p75=9864.817; p90=28750.880; p95=45836.310
+  prior diagnoses_icd rows by ICD version: v9:281,792, v10:218,525
+  prior procedures_icd rows by ICD version: v9:37,084, v10:19,991
+Buffer 6 h:
+  events with >=1 prior admission: 11,960 / 19,942
+  prior-admission count distribution: 0:7,982, 1:3,794, 2:2,174, 3:1,370, 4:968, 5:671, 6:505, 7:376, 8:322, 9:260, 10:219, 11:169, 12:145, 13:96, 14:95, 15:77, 16:69, 17:63, 18:45, 19:48, 20:50, 21:37, 22:42, 23:27, 24:26, 25:21, 26:31, 27:32, 28:15, 29:18, 30:24, 31:18, 32:10, 33:9, 34:9, 35:13, 36:9, 37:4, 38:11, 39:8, 40:3, 41:6, 42:5, 43:5, 44:2, 45:1, 46:2, 47:3, 48:5, 49:2, 50:2, 52:5, 53:2, 54:4, 56:2, 57:2, 58:1, 62:1, 63:4, 64:2, 65:1, 66:4, 69:1, 74:2, 75:2, 78:1, 79:1, 80:1, 81:1, 87:2, 89:1, 134:1, 136:1, 137:1, 141:1
+  hours from latest prior dischtime to index: n=11,960; p25=521.513; p50=2262.883; p75=9872.979; p90=28762.775; p95=45843.704
+  prior diagnoses_icd rows by ICD version: v9:281,761, v10:218,473
+  prior procedures_icd rows by ICD version: v9:37,081, v10:19,984
+Buffer 12 h:
+  events with >=1 prior admission: 11,951 / 19,942
+  prior-admission count distribution: 0:7,991, 1:3,788, 2:2,173, 3:1,374, 4:963, 5:670, 6:508, 7:374, 8:321, 9:260, 10:219, 11:170, 12:145, 13:96, 14:94, 15:77, 16:69, 17:63, 18:45, 19:48, 20:50, 21:37, 22:42, 23:27, 24:26, 25:21, 26:31, 27:32, 28:15, 29:18, 30:24, 31:18, 32:10, 33:9, 34:9, 35:13, 36:9, 37:4, 38:11, 39:8, 40:3, 41:6, 42:5, 43:5, 44:2, 45:1, 46:2, 47:3, 48:5, 49:2, 50:2, 52:5, 53:2, 54:4, 56:2, 57:2, 58:1, 62:1, 63:4, 64:2, 65:1, 66:4, 69:1, 74:2, 75:2, 78:1, 79:1, 80:1, 81:1, 87:2, 89:1, 134:1, 136:1, 137:1, 141:1
+  hours from latest prior dischtime to index: n=11,951; p25=525.500; p50=2290.500; p75=9915.117; p90=28838.050; p95=45849.142
+  prior diagnoses_icd rows by ICD version: v9:281,614, v10:218,287
+  prior procedures_icd rows by ICD version: v9:37,049, v10:19,945
+
+4. Same-hadm rule
+Events with non-null hadm_id and current admittime >= index: 5,615
+Events with non-null hadm_id and current admittime < index: 6,737
+
+5. OMR prior anthropometrics
+Events with prior weight/BMI/height record: 13,780 / 19,942
+Median age in days of latest prior record: 22.0
+
+6. ED linkage v2
+Precedence (a) exact hadm stay ending before index: 3,475
+Precedence (b) containing stay: 8,165
+Precedence (c) same-subject stay ending within 24 h before index: 1,221
+Union count: 11,646
+Overlap between (a) and (c): 1,160
+Hours from selected ED intime to index: n=11,646; p25=3.183; p50=5.183; p75=17.692; p90=110.458; p95=208.054
+
+7. ED-present medication coverage
+ED-present events: 11,646
+medrecon: zero pre-index rows=2,597; rows present but zero class matches=1,298
+pyxis: zero pre-index rows=3,692; rows present but zero class matches=1,869

@@ -1,0 +1,24 @@
+{
+  "variant": "E0",
+  "role": "Primary multimodal CXR embedding",
+  "channels": 3,
+  "grayscale_conversion": "RGB (channel replication)",
+  "resize_longer_side": 224,
+  "aspect_ratio_preserved": true,
+  "interpolation": "BILINEAR",
+  "padding": "Centered letterbox pad to 224x224 with black (0, 0, 0)",
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "outer_border_masking_pct": 0.0,
+  "augmentation": "None"
+}

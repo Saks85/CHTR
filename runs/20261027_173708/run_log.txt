@@ -1,0 +1,17 @@
+STEP 7 REPORT
+run_id: 20261027_173708   timestamp: 2026-10-27T12:07:08.724053+00:00
+input table: cohort/FROZEN_REGISTRY.csv sha256: 32778e11f98b86516ed869d4ba8d9daa3e31d416bb5e0607ec45566531380ee3   script sha256: 7010f947533cab99500dd4f3c2fb23283e746d15f4b1ac52657751c443f46208
+
+CHECK 7.1 | condition: analysis_plan_v1_contains_all_required_sections | measured: missing_sections=[] | status: PASS
+CHECK 7.2 | condition: plan_hash_records_sha256_date_commit | measured: sha256_len=64, commit_len=40, valid=True | status: PASS
+CHECK 7.3 | condition: frozen_input_hashes_match_registry | measured: total_checked=30, mismatches=0 | status: PASS
+CHECK 7.4 | condition: no_models_trained_in_step_7 | measured: models_trained=0 | status: PASS
+CHECK 7.5 | condition: decisions_d7_1_to_d7_3_evaluated | measured: outcomes=D7.1_PASS, D7.2_PASS, D7.3_PASS | status: PASS
+
+DECISIONS: (see decisions_step7.md)
+  D7.1: PASS (primary feature list excludes race; with-race sensitivity)
+  D7.2: PASS (72h and 7d CXR analyses conditional on image presence; if absent, NOT RUN)
+  D7.3: PASS (pre-registered defaults verified against Step 6; no conflicts)
+REVIEW QUEUE: 3 items (D4.1/D7.1, D5.2, D7.2)
+NOT RUN: none (Step 7 complete; training deferred to after Step 9)
+

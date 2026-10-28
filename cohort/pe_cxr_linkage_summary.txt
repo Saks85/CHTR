@@ -8,48 +8,48 @@ A. Total PE CTPA events
    19,942
 
 B. Events with AP/PA CXR <=24h
-   3,099
+   3,285
 
 C. PE-positive / PE-negative counts among eligible events
-   pe_label=0: 2,820
-   pe_label=1: 279
+   pe_label=0: 2,986
+   pe_label=1: 299
 
 D. Total candidate CXR images
-   3,728
+   3,956
 
 E. Total candidate CXR studies
-   3,378
+   3,580
 
 F. Distribution of number of CXRs per CTPA event
-   1: 2,591 events
-   2: 426 events
-   3: 55 events
-   >3: 27 events
+   1: 2,741 events
+   2: 457 events
+   3: 59 events
+   >3: 28 events
 
 G. Distribution of hours_before_ctpa
    Minimum: 0.012904
-   Mean:    5.071108
-   Median:  2.906382
+   Mean:    5.110088
+   Median:  2.938288
    Maximum: 23.990000
-   (-inf, 1.0]: 492 images
-   (1.0, 6.0]: 2,310 images
-   (6.0, 12.0]: 458 images
-   (12.0, 24.0]: 468 images
+   (-inf, 1.0]: 522 images
+   (1.0, 6.0]: 2,440 images
+   (6.0, 12.0]: 490 images
+   (12.0, 24.0]: 504 images
 
 H. Closest-CXR statistics
-   Closest candidate rows: 3,417
-   Events with tied closest timestamps: 309
-   Closest hours mean: 5.068754
-   Closest hours median: 2.880044
+   Closest candidate rows: 3,628
+   Events with tied closest timestamps: 333
+   Closest hours mean: 5.105487
+   Closest hours median: 2.904909
 
 I. ViewPosition distribution
-   AP: 1,948
-   PA: 1,780
+   AP: 2,076
+   PA: 1,880
 
 J. Patient split distribution among eligible events
    test: 22 events
-   train: 3,059 events
-   validate: 18 events
+   train: 3,244 events
+   validate: 19 events
 
 K. Timestamp, linkage, and JPEG-path checks
    Invalid CXR timestamps in source metadata: 0
@@ -59,10 +59,10 @@ K. Timestamp, linkage, and JPEG-path checks
    Candidates missing theoretical JPEG path: 0
    Subjects with multiple official splits: 0
    CXR split rows not linked to metadata: 0
-   Eligible study image-count mean: 1.103612
+   Eligible study image-count mean: 1.105028
    Eligible study image-count median: 1.000000
-   Events with multiple eligible studies: 232
-   Candidate rows with theoretical JPEG path: 3,728
+   Events with multiple eligible studies: 246
+   Candidate rows with theoretical JPEG path: 3,956
    Candidate rows without theoretical JPEG path: 0
    Subjects with multiple split values: 0
    CTPA events with missing/inconsistent split: 0

@@ -1,0 +1,22 @@
+feature_group,audit_file,audit_column,cutoff_rule,features_covered
+ed_arrival,audit_only/ed_source_times_offset<X>.parquet,ed_intime,ed_intime < cutoff,"ed_stay_present, hours_since_ed_arrival, race_group_*, arrival_transport_*, triage vitals, chief complaints"
+serial_vital,audit_only/ed_source_times_offset<X>.parquet,max_ed_vitalsign_charttime,max_ed_vitalsign_charttime < cutoff,"ed_last_temperature, ed_last_heartrate, ed_last_resprate, ed_last_o2sat, ed_last_sbp, ed_last_dbp, ed_last_pain"
+home_medication,audit_only/ed_source_times_offset<X>.parquet,max_ed_medrecon_charttime,max_ed_medrecon_charttime < cutoff,home_med_*
+ed_medication,audit_only/ed_source_times_offset<X>.parquet,max_ed_pyxis_charttime,max_ed_pyxis_charttime < cutoff,"n_pyxis_pre_index, ed_med_*"
+history_admission,audit_only/history_source_times_offset<X>.parquet,max_prior_adm_dischtime,max_prior_adm_dischtime < cutoff,"has_prior_admission, n_prior_admissions, days_since_last_discharge, hx_*"
+history_surgery,audit_only/history_source_times_offset<X>.parquet,max_surgery_chartdate,max_surgery_chartdate < cutoff.date(),recent_surgery_28d_prior_adm
+omr,audit_only/omr_source_times_offset<X>.parquet,max_omr_chartdate,max_omr_chartdate < cutoff.date(),"omr_height_in, omr_weight_lb, omr_bmi, omr_days_since_weight, omr_bmi_computed"
+prior_ctpa,audit_only/prior_ctpa_source_times_offset<X>.parquet,max_prior_ctpa_charttime,max_prior_ctpa_charttime < cutoff,"prior_ctpa_count, days_since_prior_ctpa"
+lab_d_dimer,audit_only/lab_source_times_offset<X>.parquet,"max_lab_d_dimer_charttime, max_lab_d_dimer_storetime",charttime < cutoff AND storetime < cutoff,"lab_d_dimer_ordered, lab_d_dimer_value, lab_d_dimer_hours_since"
+lab_troponin_t,audit_only/lab_source_times_offset<X>.parquet,"max_lab_troponin_t_charttime, max_lab_troponin_t_storetime",charttime < cutoff AND storetime < cutoff,"lab_troponin_t_ordered, lab_troponin_t_value, lab_troponin_t_hours_since"
+lab_nt_probnp,audit_only/lab_source_times_offset<X>.parquet,"max_lab_nt_probnp_charttime, max_lab_nt_probnp_storetime",charttime < cutoff AND storetime < cutoff,"lab_nt_probnp_ordered, lab_nt_probnp_value, lab_nt_probnp_hours_since"
+lab_lactate,audit_only/lab_source_times_offset<X>.parquet,"max_lab_lactate_charttime, max_lab_lactate_storetime",charttime < cutoff AND storetime < cutoff,"lab_lactate_ordered, lab_lactate_value, lab_lactate_hours_since"
+lab_ph,audit_only/lab_source_times_offset<X>.parquet,"max_lab_ph_charttime, max_lab_ph_storetime",charttime < cutoff AND storetime < cutoff,"lab_ph_ordered, lab_ph_value, lab_ph_hours_since"
+lab_pco2,audit_only/lab_source_times_offset<X>.parquet,"max_lab_pco2_charttime, max_lab_pco2_storetime",charttime < cutoff AND storetime < cutoff,"lab_pco2_ordered, lab_pco2_value, lab_pco2_hours_since"
+lab_base_excess,audit_only/lab_source_times_offset<X>.parquet,"max_lab_base_excess_charttime, max_lab_base_excess_storetime",charttime < cutoff AND storetime < cutoff,"lab_base_excess_ordered, lab_base_excess_value, lab_base_excess_hours_since"
+lab_creatinine,audit_only/lab_source_times_offset<X>.parquet,"max_lab_creatinine_charttime, max_lab_creatinine_storetime",charttime < cutoff AND storetime < cutoff,"lab_creatinine_ordered, lab_creatinine_value, lab_creatinine_hours_since"
+lab_hemoglobin,audit_only/lab_source_times_offset<X>.parquet,"max_lab_hemoglobin_charttime, max_lab_hemoglobin_storetime",charttime < cutoff AND storetime < cutoff,"lab_hemoglobin_ordered, lab_hemoglobin_value, lab_hemoglobin_hours_since"
+lab_hematocrit,audit_only/lab_source_times_offset<X>.parquet,"max_lab_hematocrit_charttime, max_lab_hematocrit_storetime",charttime < cutoff AND storetime < cutoff,"lab_hematocrit_ordered, lab_hematocrit_value, lab_hematocrit_hours_since"
+lab_platelets,audit_only/lab_source_times_offset<X>.parquet,"max_lab_platelets_charttime, max_lab_platelets_storetime",charttime < cutoff AND storetime < cutoff,"lab_platelets_ordered, lab_platelets_value, lab_platelets_hours_since"
+lab_wbc,audit_only/lab_source_times_offset<X>.parquet,"max_lab_wbc_charttime, max_lab_wbc_storetime",charttime < cutoff AND storetime < cutoff,"lab_wbc_ordered, lab_wbc_value, lab_wbc_hours_since"
+lab_bicarbonate,audit_only/lab_source_times_offset<X>.parquet,"max_lab_bicarbonate_charttime, max_lab_bicarbonate_storetime",charttime < cutoff AND storetime < cutoff,"lab_bicarbonate_ordered, lab_bicarbonate_value, lab_bicarbonate_hours_since"

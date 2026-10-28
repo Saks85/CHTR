@@ -7,17 +7,14 @@ from pathlib import Path
 
 import pandas as pd
 
+from ext_pe_time import EXT_PE_TIME_PATTERN, parse_ext_pe_timestamp
+
 
 CTPA_PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
 
 
 def parse_ctpa(value: object) -> pd.Timestamp:
-    match = CTPA_PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid Ext-PE timestamp: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    full_year = 2200 + year if year <= 19 else 2100 + year
-    return pd.Timestamp(year=full_year, month=month, day=day, hour=hour, minute=minute)
+    return parse_ext_pe_timestamp(value)
 
 
 def format_count(value: int) -> str:

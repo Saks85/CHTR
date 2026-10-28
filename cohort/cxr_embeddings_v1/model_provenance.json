@@ -1,0 +1,17 @@
+{
+  "model_architecture": "torchvision.models.densenet121",
+  "weights_specification": "torchvision.models.DenseNet121_Weights.IMAGENET1K_V1",
+  "weights_url": "https://download.pytorch.org/models/densenet121-a639ec97.pth",
+  "weights_sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+  "weights_bytes": 32342954,
+  "torch_version": "2.7.0+cpu",
+  "torchvision_version": "0.22.0+cpu",
+  "pillow_version": "10.4.0",
+  "numpy_version": "1.26.4",
+  "python_version": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+  "device": "cpu",
+  "num_threads": 8,
+  "global_seed": 20260924,
+  "output_dim": 1024,
+  "pooling": "ReLU followed by AdaptiveAvgPool2d((1,1)) and Flatten"
+}

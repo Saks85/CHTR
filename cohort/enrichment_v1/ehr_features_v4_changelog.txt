@@ -1,0 +1,135 @@
+ehr_features_v4 Stage 2A changelog
+Rule version: stage2a-sensitive-v1
+Pattern SHA256: 8f7f0f23f22ca9d363a56ae64196ec7325858b3fc4eaf68f477af06d8ab7b971
+Pattern source: \b(?:pulmonary embol|embolism|deep vein thromb|dvt|venous throm|blood clot|pe|clot|d-?dimer|cta|ct ?angio|ct ?chest)\b
+Original extract_ehr_features.py pattern: \b(?:pulmonary embol|embolism|deep vein thromb|dvt|venous throm|blood clot|pe|clot)\b
+Rows: v3=19,942; v4=19,942; columns: v3=84; v4=54
+ED coverage: 11,646/19,942 (58.399358%)
+ed_link_type is audit-only and excluded from the modeling feature list; no edstays.disposition, note storetime, lag, or current-admission field was used.
+Sensitive old matches: 132; new matches: 343; changed rows: 211; matched-row PE-positive rate: 0.250729
+Term match counts:
+  pulmonary embol: 0
+  embolism: 1
+  deep vein thromb: 0
+  dvt: 64
+  venous throm: 0
+  blood clot: 1
+  pe: 64
+  clot: 3
+  d-?dimer: 211
+  cta: 1
+  ct ?angio: 0
+  ct ?chest: 0
+medrecon events with pre-index rows: 9,040; pyxis events with pre-index rows: 7,944
+Independent 200-event ED re-derivation seed: 24017; mismatch count: 0
+Set identity versus v3: note_id=True; pe_label=True; split=True
+NaN rates by column (ED-present / ED-absent):
+subject_id: present_nan_rate=0.000000; absent_nan_rate=0.000000
+hadm_id: present_nan_rate=0.301649; absent_nan_rate=0.491080
+note_id: present_nan_rate=0.000000; absent_nan_rate=0.000000
+pe_label: present_nan_rate=0.000000; absent_nan_rate=0.000000
+split: present_nan_rate=0.000000; absent_nan_rate=0.000000
+yy09_ambiguous_timestamp: present_nan_rate=0.000000; absent_nan_rate=0.000000
+known_cxr_repeat_ctpa_within_72h: present_nan_rate=0.000000; absent_nan_rate=0.000000
+gender: present_nan_rate=0.000258; absent_nan_rate=0.000241
+age_at_index: present_nan_rate=0.000258; absent_nan_rate=0.002049
+age_at_index_missing: present_nan_rate=0.000000; absent_nan_rate=0.000000
+race: present_nan_rate=0.300275; absent_nan_rate=1.000000
+arrival_transport: present_nan_rate=0.300275; absent_nan_rate=1.000000
+hours_since_ed_arrival: present_nan_rate=0.000000; absent_nan_rate=1.000000
+ed_link_type: present_nan_rate=0.000000; absent_nan_rate=1.000000
+ed_stay_present: present_nan_rate=0.000000; absent_nan_rate=0.000000
+temperature: present_nan_rate=0.098403; absent_nan_rate=1.000000
+heartrate: present_nan_rate=0.076421; absent_nan_rate=1.000000
+resprate: present_nan_rate=0.086467; absent_nan_rate=1.000000
+o2sat: present_nan_rate=0.085781; absent_nan_rate=1.000000
+sbp: present_nan_rate=0.079341; absent_nan_rate=1.000000
+dbp: present_nan_rate=0.081573; absent_nan_rate=1.000000
+pain: present_nan_rate=0.037008; absent_nan_rate=1.000000
+acuity: present_nan_rate=0.023785; absent_nan_rate=1.000000
+chief_respiratory_nonspecific: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_chest_pain_nonspecific: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_fever_infection: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_neurologic: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_gastrointestinal: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_genitourinary: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_trauma: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_musculoskeletal_or_pain: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_psychiatric_or_substance: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_skin_or_wound: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_edema_or_swelling: present_nan_rate=0.000000; absent_nan_rate=1.000000
+chief_complaint_other: present_nan_rate=0.000000; absent_nan_rate=1.000000
+ed_last_temperature: present_nan_rate=0.513824; absent_nan_rate=1.000000
+ed_last_heartrate: present_nan_rate=0.091276; absent_nan_rate=1.000000
+ed_last_resprate: present_nan_rate=0.098059; absent_nan_rate=1.000000
+ed_last_o2sat: present_nan_rate=0.109394; absent_nan_rate=1.000000
+ed_last_sbp: present_nan_rate=0.097888; absent_nan_rate=1.000000
+ed_last_dbp: present_nan_rate=0.097888; absent_nan_rate=1.000000
+ed_last_pain: present_nan_rate=0.313241; absent_nan_rate=1.000000
+ed_last_rhythm: present_nan_rate=0.958784; absent_nan_rate=1.000000
+med_cardiovascular_non_antithrombotic: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_respiratory_inhaled_non_thrombotic: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_diabetes_non_insulin: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_analgesic_non_opioid: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_analgesic_opioid: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_psychotropic: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_antibiotic_non_pe_specific: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_gastrointestinal: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_renal_electrolyte: present_nan_rate=0.000000; absent_nan_rate=1.000000
+med_other_chronic_medication: present_nan_rate=0.000000; absent_nan_rate=1.000000
+n_pyxis_pre_index: present_nan_rate=0.000000; absent_nan_rate=1.000000
+Distinct non-NaN values among ED-absent events (required value: 1, NaN):
+subject_id: absent_distinct_non_nan=7052
+hadm_id: absent_distinct_non_nan=4098
+note_id: absent_distinct_non_nan=8296
+pe_label: absent_distinct_non_nan=2
+split: absent_distinct_non_nan=3
+yy09_ambiguous_timestamp: absent_distinct_non_nan=2
+known_cxr_repeat_ctpa_within_72h: absent_distinct_non_nan=2
+gender: absent_distinct_non_nan=2
+age_at_index: absent_distinct_non_nan=83
+age_at_index_missing: absent_distinct_non_nan=2
+race: absent_distinct_non_nan=0
+arrival_transport: absent_distinct_non_nan=0
+hours_since_ed_arrival: absent_distinct_non_nan=0
+ed_link_type: absent_distinct_non_nan=0
+ed_stay_present: absent_distinct_non_nan=1
+temperature: absent_distinct_non_nan=0
+heartrate: absent_distinct_non_nan=0
+resprate: absent_distinct_non_nan=0
+o2sat: absent_distinct_non_nan=0
+sbp: absent_distinct_non_nan=0
+dbp: absent_distinct_non_nan=0
+pain: absent_distinct_non_nan=0
+acuity: absent_distinct_non_nan=0
+chief_respiratory_nonspecific: absent_distinct_non_nan=0
+chief_chest_pain_nonspecific: absent_distinct_non_nan=0
+chief_fever_infection: absent_distinct_non_nan=0
+chief_neurologic: absent_distinct_non_nan=0
+chief_gastrointestinal: absent_distinct_non_nan=0
+chief_genitourinary: absent_distinct_non_nan=0
+chief_trauma: absent_distinct_non_nan=0
+chief_musculoskeletal_or_pain: absent_distinct_non_nan=0
+chief_psychiatric_or_substance: absent_distinct_non_nan=0
+chief_skin_or_wound: absent_distinct_non_nan=0
+chief_edema_or_swelling: absent_distinct_non_nan=0
+chief_complaint_other: absent_distinct_non_nan=0
+ed_last_temperature: absent_distinct_non_nan=0
+ed_last_heartrate: absent_distinct_non_nan=0
+ed_last_resprate: absent_distinct_non_nan=0
+ed_last_o2sat: absent_distinct_non_nan=0
+ed_last_sbp: absent_distinct_non_nan=0
+ed_last_dbp: absent_distinct_non_nan=0
+ed_last_pain: absent_distinct_non_nan=0
+ed_last_rhythm: absent_distinct_non_nan=0
+med_cardiovascular_non_antithrombotic: absent_distinct_non_nan=0
+med_respiratory_inhaled_non_thrombotic: absent_distinct_non_nan=0
+med_diabetes_non_insulin: absent_distinct_non_nan=0
+med_analgesic_non_opioid: absent_distinct_non_nan=0
+med_analgesic_opioid: absent_distinct_non_nan=0
+med_psychotropic: absent_distinct_non_nan=0
+med_antibiotic_non_pe_specific: absent_distinct_non_nan=0
+med_gastrointestinal: absent_distinct_non_nan=0
+med_renal_electrolyte: absent_distinct_non_nan=0
+med_other_chronic_medication: absent_distinct_non_nan=0
+n_pyxis_pre_index: absent_distinct_non_nan=0

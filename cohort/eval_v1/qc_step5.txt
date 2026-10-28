@@ -1,0 +1,79 @@
+STEP 5 MASTER REPORT
+run_id: 20261026_194000   timestamp: 2026-10-26T19:40:00.008051+00:00
+input table: cohort/pe_cohort.csv sha256: c6a6ed933ad0e0f46c1b7ae4d6266fec7f9037b668f90fd22b99ce7df01ee8c7
+input table: cohort/ehr_features.csv sha256: 6068f44d266e8e8ea48ba85acb33a17e9a35e5c4270e2cc03af4105cd2780bd6
+input table: cohort/pe_cxr_final_selection.csv sha256: 864dcbd7753d073454602ff1354249ae525605adff15896084c19219b93c1247
+input table: cohort/pe_cxr_final_selection_6h.csv sha256: 86bef811575dc1d0901803686964cd8971329bf2e7ae3982359cddd64f42ae75
+input table: cohort/pe_cxr_final_selection_72h.csv sha256: 00044a738903aa68406c0786d85fd2da079cc6cd0f9aff23438d9c3912b201c9
+input table: cohort/pe_cxr_final_selection_7d.csv sha256: 9d4e9b2588a2091728c839df52d31e5ba7a4eb32340751d351540e9abea1ebf7
+input table: cohort/cxr_download_manifest.csv sha256: f878f2bee3cd4c7ce3393d872969e7f0b7cc06707c189d36bbabee652d19e5ca
+input table: cohort/readiness_audit/v3/cxr_5x_repeated_grouped_folds.csv sha256: de3e15d5529b07476978ee8c406ade8627ce464c116d66d4eff106cbf23ebfe4
+script: scripts/s05_evaluation_folds.py sha256: cc6d901d50d52a6ce79770bed1418271f321c147dfd425927b578004b77738e1
+
+=== TASK 5.1: 24H CXR MANIFEST VERIFICATION ===
+Candidate files searched: 15
+  candidate: cohort\readiness_audit\v3\cxr_5x_repeated_grouped_folds.csv
+  candidate: cohort\cxr_download_log.csv
+  candidate: cohort\cxr_download_log_v2.csv
+  candidate: cohort\cxr_download_manifest.csv
+  candidate: cohort\cxr_download_manifest_6h.csv
+  candidate: cohort\cxr_download_manifest_72h.csv
+  candidate: cohort\cxr_download_manifest_7d.csv
+  candidate: cohort\pe_cxr_candidates_24h_ap_pa.csv
+  candidate: cohort\pe_cxr_candidates_6h_ap_pa.csv
+  candidate: cohort\pe_cxr_candidates_72h_ap_pa.csv
+  candidate: cohort\pe_cxr_candidates_7d_ap_pa.csv
+  candidate: cohort\pe_cxr_final_selection.csv
+  candidate: cohort\pe_cxr_final_selection_6h.csv
+  candidate: cohort\pe_cxr_final_selection_72h.csv
+  candidate: cohort\pe_cxr_final_selection_7d.csv
+Selected CXR 24h file: pe_cxr_final_selection.csv | rows=3,285 | unique_note_id=3,285
+Comparison vs v3 audit folds (unique note_ids=3,285): symmetrical difference = 0
+CXR download manifest: cxr_download_manifest.csv | rows=3,285
+CHECK 5.0.1 | condition: cxr24_manifest_rows_and_unique_note_id == 3285 and candidate_diff == 0 | measured: rows=3285, unique=3285, id_diff=0, dl_manifest_rows=3285 | status: PASS
+
+Stratum breakdown (pe_label * 2 + cxr24_eligible):
+  stratum 0: 15,365 events
+  stratum 1: 2,986 events
+  stratum 2: 1,292 events
+  stratum 3: 299 events
+
+=== TASK 5.2: 5x5 REPEATED GROUPED FOLDS (StratifiedGroupKFold) ===
+Repeat 0 (seed=20260924, k=0): max_ev_dev=1.17%, max_pos_dev=2.14%, min_cxr_pos=48, passed=True
+Repeat 1 (seed=20260925, k=0): max_ev_dev=1.64%, max_pos_dev=3.08%, min_cxr_pos=53, passed=True
+Repeat 2 (seed=20260926, k=0): max_ev_dev=1.34%, max_pos_dev=8.74%, min_cxr_pos=54, passed=True
+Repeat 3 (seed=20260927, k=0): max_ev_dev=1.04%, max_pos_dev=8.42%, min_cxr_pos=53, passed=True
+Repeat 4 (seed=20260928, k=0): max_ev_dev=1.97%, max_pos_dev=12.95%, min_cxr_pos=46, passed=True
+Wrote F:\CHTR\CODE\cohort\eval_v1\cv_folds_full_5x5_v1.csv (99,710 rows)
+
+=== TASK 5.3: DERIVE CXR-SUBSET FOLDS ===
+Wrote F:\CHTR\CODE\cohort\eval_v1\cv_folds_cxr_24h_5x5_v1.csv (16,425 rows, 3,285 unique events)
+Wrote F:\CHTR\CODE\cohort\eval_v1\cv_folds_cxr_6h_5x5_v1.csv (13,065 rows, 2,613 unique events)
+Wrote F:\CHTR\CODE\cohort\eval_v1\cv_folds_cxr_72h_5x5_v1.csv (18,460 rows, 3,692 unique events)
+Wrote F:\CHTR\CODE\cohort\eval_v1\cv_folds_cxr_7d_5x5_v1.csv (19,395 rows, 3,879 unique events)
+
+=== SECTION 5 CHECKS ===
+CHECK 5.1 | condition: every_event_appears_once_per_repeat | measured: all_5_repeats_have_19942_events=True | status: PASS
+CHECK 5.2 | condition: no_subject_in_multiple_folds_within_repeat | measured: multi_fold_subjects=0 | status: PASS
+CHECK 5.3 | condition: events_per_fold_within_10pct_of_mean | measured: max_dev=1.97% | status: PASS
+CHECK 5.4 | condition: positives_per_fold_within_15pct_of_mean | measured: max_dev=12.95% | status: PASS
+CHECK 5.5 | condition: cxr24_positives_per_fold_ge_40_all_repeats | measured: min_positives=46 | status: PASS
+CHECK 5.6 | condition: repeats_are_different_assignments | measured: repeat0_vs_1_change_frac=79.37% | status: PASS
+CHECK 5.7 | condition: determinism_rebuilding_gives_same_file_hash | measured: rebuilt_matches_disk=True (sha256=0b2eeab8addd36a5...) | status: PASS
+CHECK 5.8 | condition: cxr_event_fold_equals_full_file_fold_all_windows | measured: diffs={'24h': 0, '6h': 0, '72h': 0, '7d': 0} | status: PASS
+
+=== DECISIONS LOG (STEP 5) ===
+Decision D5.1: Balance check outcome across repeats
+  Evidence: All 5 repeats (r=0..4) passed balance checks on initial seed (k=0). Max event deviation: 1.97% (<=10%); max positive deviation: 12.95% (<=15%); min CXR-24h positives: 46 (>=40). No seed offsets needed.
+  Rule: If balance check fails, try seed offsets GLOBAL_SEED + r + 100*k.
+  Outcome: PASS. k=0 succeeded for all repeats.
+Decision D5.2: Role of the frozen test split in evaluation
+  Evidence: Frozen test split preserved via is_frozen_test indicator (split == 'test'). Primary evaluation uses outer 5x5 CV with nested tuning inside folds; frozen test reported as a labelled stratum and final confirmation.
+  Rule: Log deviation note as per operating contract Appendix A / Section 5.
+  Outcome: PASS. is_frozen_test preserved.
+
+=== REVIEW QUEUE ===
+0 items in review queue. All checks passed.
+NOT RUN: None.
+
+CONCLUSION: STEP 5: PASS

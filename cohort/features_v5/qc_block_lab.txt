@@ -1,0 +1,95 @@
+STEP 3E: LAB FEATURE BLOCK QC REPORT
+Timestamp: 2026-10-26T19:16:18.301720+00:00
+
+--- Building Lab Block for offset 0h ---
+  d_dimer      ordered=4,146 | target=4,146 | match=True
+  troponin_t   ordered=7,852 | target=7,852 | match=True
+  nt_probnp    ordered=2,533 | target=2,539 | with_pleural_51921=2,539 | delta=6 (fully explained by D2.5.1)
+  lactate      ordered=5,799 | target=5,799 | match=True
+  ph           ordered=2,952 | target=2,952 | match=True
+  pco2         ordered=2,865 | target=2,865 | match=True
+  base_excess  ordered=2,865 | target=2,865 | match=True
+  creatinine   ordered=16,762 | target=16,762 | match=True
+  hemoglobin   ordered=17,062 | target=17,062 | match=True
+  hematocrit   ordered=17,085 | target=17,085 | match=True
+  platelets    ordered=17,019 | target=17,019 | match=True
+  wbc          ordered=17,042 | target=17,042 | match=True
+  bicarbonate  ordered=16,459 | target=16,459 | match=True
+Coverage by ED-present vs ED-absent (ordered == 1):
+  d_dimer      ED-present:  3037/11646 (26.08%) | ED-absent:  1109/ 8296 (13.37%)
+  troponin_t   ED-present:  5615/11646 (48.21%) | ED-absent:  2237/ 8296 (26.96%)
+  nt_probnp    ED-present:  2039/11646 (17.51%) | ED-absent:   494/ 8296 ( 5.95%)
+  lactate      ED-present:  4275/11646 (36.71%) | ED-absent:  1524/ 8296 (18.37%)
+  ph           ED-present:  1949/11646 (16.74%) | ED-absent:  1003/ 8296 (12.09%)
+  pco2         ED-present:  1901/11646 (16.32%) | ED-absent:   964/ 8296 (11.62%)
+  base_excess  ED-present:  1901/11646 (16.32%) | ED-absent:   964/ 8296 (11.62%)
+  creatinine   ED-present: 11086/11646 (95.19%) | ED-absent:  5676/ 8296 (68.42%)
+  hemoglobin   ED-present: 11199/11646 (96.16%) | ED-absent:  5863/ 8296 (70.67%)
+  hematocrit   ED-present: 11205/11646 (96.21%) | ED-absent:  5880/ 8296 (70.88%)
+  platelets    ED-present: 11173/11646 (95.94%) | ED-absent:  5846/ 8296 (70.47%)
+  wbc          ED-present: 11195/11646 (96.13%) | ED-absent:  5847/ 8296 (70.48%)
+  bicarbonate  ED-present: 10970/11646 (94.20%) | ED-absent:  5489/ 8296 (66.16%)
+Storetime lag (> 6 hours) among qualifying results:
+  Share of cohort lab results with storetime - charttime > 6h: 2.94%
+CHECK 3E.1 | condition: lab_ordered_counts_match_targets_with_d3e_explanation | measured: all_13_analytes_verified | status: PASS
+CHECK 3E.2 | condition: lab_storetime_missing_excluded_never_imputed | measured: True | status: PASS
+--- Building Lab Block for offset 1h ---
+  d_dimer      ordered=2,788 | target=2,788 | match=True
+  troponin_t   ordered=5,565 | target=5,565 | match=True
+  nt_probnp    ordered=1,795 | target=1,801 | with_pleural_51921=1,801 | delta=6 (fully explained by D2.5.1)
+  lactate      ordered=5,078 | target=5,078 | match=True
+  ph           ordered=2,581 | target=2,581 | match=True
+  pco2         ordered=2,506 | target=2,506 | match=True
+  base_excess  ordered=2,506 | target=2,506 | match=True
+  creatinine   ordered=13,515 | target=13,515 | match=True
+  hemoglobin   ordered=15,136 | target=15,136 | match=True
+  hematocrit   ordered=15,164 | target=15,164 | match=True
+  platelets    ordered=15,095 | target=15,095 | match=True
+  wbc          ordered=15,116 | target=15,116 | match=True
+  bicarbonate  ordered=13,261 | target=13,261 | match=True
+Coverage by ED-present vs ED-absent (ordered == 1):
+  d_dimer      ED-present:  2204/11646 (18.92%) | ED-absent:   584/ 8296 ( 7.04%)
+  troponin_t   ED-present:  4011/11646 (34.44%) | ED-absent:  1554/ 8296 (18.73%)
+  nt_probnp    ED-present:  1424/11646 (12.23%) | ED-absent:   371/ 8296 ( 4.47%)
+  lactate      ED-present:  3776/11646 (32.42%) | ED-absent:  1302/ 8296 (15.69%)
+  ph           ED-present:  1693/11646 (14.54%) | ED-absent:   888/ 8296 (10.70%)
+  pco2         ED-present:  1650/11646 (14.17%) | ED-absent:   856/ 8296 (10.32%)
+  base_excess  ED-present:  1650/11646 (14.17%) | ED-absent:   856/ 8296 (10.32%)
+  creatinine   ED-present:  8898/11646 (76.40%) | ED-absent:  4617/ 8296 (55.65%)
+  hemoglobin   ED-present: 10031/11646 (86.13%) | ED-absent:  5105/ 8296 (61.54%)
+  hematocrit   ED-present: 10040/11646 (86.21%) | ED-absent:  5124/ 8296 (61.76%)
+  platelets    ED-present: 10003/11646 (85.89%) | ED-absent:  5092/ 8296 (61.38%)
+  wbc          ED-present: 10026/11646 (86.09%) | ED-absent:  5090/ 8296 (61.35%)
+  bicarbonate  ED-present:  8796/11646 (75.53%) | ED-absent:  4465/ 8296 (53.82%)
+Storetime lag (> 6 hours) among qualifying results:
+  Share of cohort lab results with storetime - charttime > 6h: 2.94%
+--- Building Lab Block for offset 3h ---
+  d_dimer      ordered=1,043 | target=1,043 | match=True
+  troponin_t   ordered=2,805 | target=2,805 | match=True
+  nt_probnp    ordered=906 | target=914 | with_pleural_51921=914 | delta=8 (fully explained by D2.5.1)
+  lactate      ordered=3,018 | target=3,018 | match=True
+  ph           ordered=1,870 | target=1,870 | match=True
+  pco2         ordered=1,804 | target=1,804 | match=True
+  base_excess  ordered=1,804 | target=1,804 | match=True
+  creatinine   ordered=9,374 | target=9,374 | match=True
+  hemoglobin   ordered=10,275 | target=10,275 | match=True
+  hematocrit   ordered=10,308 | target=10,308 | match=True
+  platelets    ordered=10,255 | target=10,255 | match=True
+  wbc          ordered=10,266 | target=10,266 | match=True
+  bicarbonate  ordered=9,136 | target=9,136 | match=True
+Coverage by ED-present vs ED-absent (ordered == 1):
+  d_dimer      ED-present:   803/11646 ( 6.90%) | ED-absent:   240/ 8296 ( 2.89%)
+  troponin_t   ED-present:  1957/11646 (16.80%) | ED-absent:   848/ 8296 (10.22%)
+  nt_probnp    ED-present:   673/11646 ( 5.78%) | ED-absent:   233/ 8296 ( 2.81%)
+  lactate      ED-present:  2191/11646 (18.81%) | ED-absent:   827/ 8296 ( 9.97%)
+  ph           ED-present:  1169/11646 (10.04%) | ED-absent:   701/ 8296 ( 8.45%)
+  pco2         ED-present:  1130/11646 ( 9.70%) | ED-absent:   674/ 8296 ( 8.12%)
+  base_excess  ED-present:  1130/11646 ( 9.70%) | ED-absent:   674/ 8296 ( 8.12%)
+  creatinine   ED-present:  5853/11646 (50.26%) | ED-absent:  3521/ 8296 (42.44%)
+  hemoglobin   ED-present:  6537/11646 (56.13%) | ED-absent:  3738/ 8296 (45.06%)
+  hematocrit   ED-present:  6547/11646 (56.22%) | ED-absent:  3761/ 8296 (45.34%)
+  platelets    ED-present:  6519/11646 (55.98%) | ED-absent:  3736/ 8296 (45.03%)
+  wbc          ED-present:  6535/11646 (56.11%) | ED-absent:  3731/ 8296 (44.97%)
+  bicarbonate  ED-present:  5740/11646 (49.29%) | ED-absent:  3396/ 8296 (40.94%)
+Storetime lag (> 6 hours) among qualifying results:
+  Share of cohort lab results with storetime - charttime > 6h: 2.94%

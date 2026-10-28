@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from ext_pe_time import parse_ext_pe_timestamp
+
 
 PATTERN = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}) (\d{1,2}):(\d{1,2})$")
 BUCKETS = [0, 6, 24, 72, 168, 720, float("inf")]
@@ -14,11 +16,7 @@ BUCKET_LABELS = ["0-6h", "6-24h", "24-72h", "72h-7d", "7d-30d", "30d+"]
 
 
 def parse_ctpa(value: object) -> pd.Timestamp:
-    match = PATTERN.match(str(value).strip())
-    if not match:
-        raise ValueError(f"Invalid ctpa_time: {value!r}")
-    month, day, year, hour, minute = (int(part) for part in match.groups())
-    return pd.Timestamp(datetime(2100 + year, month, day, hour, minute))
+    return parse_ext_pe_timestamp(value)
 
 
 def count(value: int) -> str:

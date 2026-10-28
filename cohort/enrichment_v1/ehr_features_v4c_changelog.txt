@@ -1,0 +1,2 @@
+Root cause: the v4b blanking loop included ed_stay_present in ED_DERIVED.
+v4c changes only ed_stay_present to int 1 where ed_link_type is notna else 0.

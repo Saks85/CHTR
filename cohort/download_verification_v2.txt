@@ -1,0 +1,19 @@
+MIMIC-CXR-JPG TARGETED DOWNLOAD VERIFICATION
+================================================================================
+Dataset URL: https://physionet.org/files/mimic-cxr-jpg/2.1.0/
+Images sourced from mimic-cxr-jpg 2.1.0; manifest/metadata derive from MIMIC-CXR-JPG 2.0.0.
+Credential method: PhysioNet form login (PHYSIONET_USERNAME/PHYSIONET_PASSWORD)
+Manifest rows: 3,285
+Unique dicom_id/path requests: 3,284
+Files expected: 3,284
+Files downloaded successfully this run: 169
+Files skipped as existing non-zero files: 3,115
+Permanent request failures: 0
+Valid, non-zero JPEGs present after run: 3,284
+Total disk space used by downloaded JPG files: 5,985,532,572 bytes (5.574 GiB)
+
+Failed or missing downloads:
+  None
+
+Sanity check: every expected path was checked with Pillow Image.verify(); HTML/error responses saved as .jpg are rejected.
+Sanity-check failures: 0

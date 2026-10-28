@@ -1,0 +1,134 @@
+column,dtype,source_table,time_column,window,cutoff_rule,nan_meaning,feature_group,in_modeling_with_race,in_modeling_without_race
+subject_id,Int64,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+hadm_id,Int64,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+note_id,object,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+pe_label,Int64,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+split,string,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+yy09_ambiguous_timestamp,int64,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+known_cxr_repeat_ctpa_within_72h,int64,cohort/pe_cohort.csv + ehr_features.csv,ctpa_time,index,ctpa_time,Not missing (metadata),metadata,0,0
+gender,string,mimic-iv-3.1/hosp/patients.csv,anchor_year,pre-index,anchor_year <= index_year,Missing in patient table,demographic,0,0
+age_at_index,float64,mimic-iv-3.1/hosp/patients.csv,anchor_year,pre-index,anchor_year <= index_year,Missing in patient table,demographic,1,1
+ed_stay_present,int8,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED stay,intime < cutoff,ED-absent (for hours_since),ed_linkage,1,1
+hours_since_ed_arrival,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED stay,intime < cutoff,ED-absent (for hours_since),ed_linkage,1,1
+race,string,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,0,0
+arrival_transport,string,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,0,0
+temperature,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+heartrate,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+resprate,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+o2sat,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+sbp,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+dbp,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+pain,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+acuity,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent or unrecorded/out-of-range,triage_vital,1,1
+chief_respiratory_nonspecific,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_chest_pain_nonspecific,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_fever_infection,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_neurologic,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_gastrointestinal,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_genitourinary,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_trauma,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_musculoskeletal_or_pain,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_psychiatric_or_substance,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_skin_or_wound,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_edema_or_swelling,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+chief_complaint_other,float64,mimic-iv-ed-2.2/ed/triage.csv,intime,Triage,intime < cutoff,ED-absent,chief_complaint,1,1
+ed_last_temperature,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_heartrate,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_resprate,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_o2sat,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_sbp,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_dbp,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+ed_last_pain,float64,mimic-iv-ed-2.2/ed/vitalsign.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no serial vital pre-cutoff,serial_vital,1,1
+n_pyxis_pre_index,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+home_med_cardiovascular_non_antithrombotic,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_respiratory_inhaled_non_thrombotic,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_diabetes_non_insulin,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_analgesic_non_opioid,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_analgesic_opioid,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_psychotropic,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_antibiotic_non_pe_specific,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_gastrointestinal,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_renal_electrolyte,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+home_med_other_chronic_medication,float64,mimic-iv-ed-2.2/ed/medrecon.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent or no medrecon pre-cutoff,home_medication,1,1
+ed_med_cardiovascular_non_antithrombotic,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_respiratory_inhaled_non_thrombotic,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_diabetes_non_insulin,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_analgesic_non_opioid,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_analgesic_opioid,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_psychotropic,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_antibiotic_non_pe_specific,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_gastrointestinal,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_renal_electrolyte,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+ed_med_other_chronic_medication,float64,mimic-iv-ed-2.2/ed/pyxis.csv,charttime,pre-cutoff,charttime < cutoff,ED-absent,ed_medication,1,1
+has_prior_admission,int8,mimic-iv-3.1/hosp/admissions.csv,dischtime,pre-cutoff,dischtime < cutoff,No prior admission (for days_since),history_admission,1,1
+n_prior_admissions,int64,mimic-iv-3.1/hosp/admissions.csv,dischtime,pre-cutoff,dischtime < cutoff,No prior admission (for days_since),history_admission,1,1
+days_since_last_discharge,float64,mimic-iv-3.1/hosp/admissions.csv,dischtime,pre-cutoff,dischtime < cutoff,No prior admission (for days_since),history_admission,1,1
+hx_vte_deep_pe,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_vte_superficial,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_chronic_pe_pulm_heart,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_cancer_dx,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_cancer_personal_history,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_heart_failure,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_copd,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_asthma,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_ckd,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+hx_thrombophilia,float64,mimic-iv-3.1/hosp/diagnoses_icd.csv,dischtime,pre-cutoff prior admissions,dischtime < cutoff,No prior admission,history_diagnosis,1,1
+recent_surgery_28d_prior_adm,float64,mimic-iv-3.1/hosp/procedures_icd.csv,chartdate,28 days pre-cutoff,chartdate < cutoff.date(),No prior admission,history_surgery,1,1
+omr_height_in,Float64,mimic-iv-3.1/hosp/omr.csv,chartdate,pre-cutoff,chartdate < cutoff.date(),No pre-cutoff OMR record,omr,1,1
+omr_weight_lb,Float64,mimic-iv-3.1/hosp/omr.csv,chartdate,pre-cutoff,chartdate < cutoff.date(),No pre-cutoff OMR record,omr,1,1
+omr_bmi,Float64,mimic-iv-3.1/hosp/omr.csv,chartdate,pre-cutoff,chartdate < cutoff.date(),No pre-cutoff OMR record,omr,1,1
+omr_days_since_weight,float64,mimic-iv-3.1/hosp/omr.csv,chartdate,pre-cutoff,chartdate < cutoff.date(),No pre-cutoff OMR record,omr,1,1
+omr_bmi_computed,float64,mimic-iv-3.1/hosp/omr.csv,chartdate,pre-cutoff,chartdate < cutoff.date(),No pre-cutoff OMR record,omr,0,0
+prior_ctpa_count,int64,cohort/pe_cohort.csv,ctpa_time,pre-cutoff,charttime < cutoff,No prior CTPA (for days_since),prior_ctpa,1,1
+days_since_prior_ctpa,float64,cohort/pe_cohort.csv,ctpa_time,pre-cutoff,charttime < cutoff,No prior CTPA (for days_since),prior_ctpa,1,1
+lab_d_dimer_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_d_dimer_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_d_dimer_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_troponin_t_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_troponin_t_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_troponin_t_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_nt_probnp_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_nt_probnp_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_nt_probnp_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_lactate_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_lactate_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_lactate_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_ph_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_ph_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_ph_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_pco2_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_pco2_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_pco2_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_base_excess_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,0,0
+lab_base_excess_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_base_excess_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,0,0
+lab_creatinine_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_creatinine_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_creatinine_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_hemoglobin_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_hemoglobin_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_hemoglobin_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_hematocrit_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_hematocrit_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_hematocrit_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_platelets_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_platelets_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_platelets_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_wbc_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_wbc_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_wbc_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+lab_bicarbonate_ordered,int8,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,"Never NaN (1 if ordered, 0 if not)",lab,1,1
+lab_bicarbonate_value,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered or out-of-range,lab,1,1
+lab_bicarbonate_hours_since,float64,cohort/enrichment_v1/labs_cohort_filtered.parquet,"charttime, storetime",24h or 72h pre-cutoff,charttime < cutoff & storetime < cutoff,Lab never ordered,lab,1,1
+gender_male,float64,mimic-iv-3.1/hosp/patients.csv,anchor_year,pre-index,anchor_year <= index_year,Missing in patient table,demographic,1,1
+race_group,object,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,0,0
+race_group_WHITE,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,1,0
+race_group_BLACK,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,1,0
+race_group_HISPANIC,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,1,0
+race_group_ASIAN,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,1,0
+race_group_OTHER_UNKNOWN,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_demographic,1,0
+arrival_transport_WALK_IN,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,1,1
+arrival_transport_AMBULANCE,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,1,1
+arrival_transport_UNKNOWN,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,1,1
+arrival_transport_HELICOPTER,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,1,1
+arrival_transport_OTHER,float64,mimic-iv-ed-2.2/ed/edstays.csv,intime,ED arrival,intime < cutoff,ED-absent,ed_arrival,0,0

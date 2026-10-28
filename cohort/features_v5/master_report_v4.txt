@@ -1,0 +1,85 @@
+STEP 4 MASTER REPORT
+run_id: 20261026_192501   timestamp: 2026-10-26T19:25:01.977453+00:00
+
+=== TASK 4.1 & 4.2: ASSEMBLY OF UNENCODED TABLES AND IDENTITY CHECKS ===
+CHECK 4.0.1 | condition: primary_table_rows == 19942 | measured: 19942 | status: PASS
+CHECK 4.0.2 | condition: note_id_unique == 19942 | measured: 19942 | status: PASS
+CHECK 4.0.3 | condition: pe_label_diffs_vs_v3 == 0 | measured: 0 | status: PASS
+CHECK 4.0.4 | condition: split_diffs_vs_v3 == 0 | measured: 0 | status: PASS
+CHECK 4.0.5 | condition: ed_stay_present_nulls == 0 | measured: 0 | status: PASS
+CHECK 4.0.6 | condition: has_prior_admission_nulls == 0 | measured: 0 | status: PASS
+CHECK 4.0.7 | condition: history_flags_nan_exactly_where_no_prior_admission | measured: 0 | status: PASS
+CHECK 4.0.8 | condition: ed_derived_cols_all_nan_on_ed_absent | measured: 0 | status: PASS
+
+=== TASK 4.3: ENCODED MATRICES ===
+Race group distribution on ED-present events (n=11,646):
+  race_group_WHITE         :  7112 (61.07%) | >= 2%: True
+  race_group_BLACK         :  2424 (20.81%) | >= 2%: True
+  race_group_HISPANIC      :   768 ( 6.59%) | >= 2%: True
+  race_group_ASIAN         :   451 ( 3.87%) | >= 2%: True
+  race_group_OTHER_UNKNOWN :   891 ( 7.65%) | >= 2%: True
+Arrival transport distribution on ED-present events:
+  arrival_transport_WALK_IN    :  5703 (48.97%) | >= 30 ones: True
+  arrival_transport_AMBULANCE  :  5407 (46.43%) | >= 30 ones: True
+  arrival_transport_UNKNOWN    :   450 ( 3.86%) | >= 30 ones: True
+  arrival_transport_HELICOPTER :    65 ( 0.56%) | >= 30 ones: True
+  arrival_transport_OTHER      :    21 ( 0.18%) | >= 30 ones: False
+
+=== TASK 4.4 & 4.5: MODELING LISTS AND DROP RULES ===
+Initial candidate modeling features: 121
+Dropped features count: 3
+  DROPPED: lab_base_excess_ordered | reason: rule_b_duplicate_of_lab_pco2_ordered
+  DROPPED: lab_base_excess_hours_since | reason: rule_b_duplicate_of_lab_pco2_hours_since
+  DROPPED: arrival_transport_OTHER | reason: rule_c_indicator_ones_lt_30 (ones=21)
+Modeling features WITH race: 118
+Modeling features WITHOUT race: 113
+CHECK 4.0.9 | condition: modeling_features_with_race_count | measured: 118 | status: PASS
+CHECK 4.0.10 | condition: modeling_features_without_race_count | measured: 113 | status: PASS
+CHECK 4.0.11 | condition: all_modeling_columns_numeric | measured: all_numeric=True, non_numeric=[] | status: PASS
+
+=== TASK 4.6: DATA DICTIONARY ===
+Wrote F:\CHTR\CODE\cohort\features_v5\v5_data_dictionary.csv (133 columns cataloged)
+
+=== TASK 4.7: LEAKAGE MANIFEST ===
+Wrote F:\CHTR\CODE\cohort\features_v5\v5_leakage_manifest.csv (21 feature group timing proofs)
+
+=== TASK 4.8: COVERAGE TABLE (BY OFFSET AND ED-PRESENT) ===
+Feature                             | 0h ED-Pres   | 0h ED-Abs    | 1h ED-Pres   | 1h ED-Abs    | 3h ED-Pres   | 3h ED-Abs   
+-------------------------------------------------------------------------------------------------------------------
+hours_since_ed_arrival              | 11646 (100.0%) |     0 ( 0.0%) | 11341 (100.0%) |     0 ( 0.0%) |  9064 (100.0%) |     0 ( 0.0%)
+temperature                         | 10499 (90.2%) |     0 ( 0.0%) | 10350 (91.3%) |     0 ( 0.0%) |  8331 (91.9%) |     0 ( 0.0%)
+ed_last_temperature                 |  5655 (48.6%) |     0 ( 0.0%) |  5692 (50.2%) |     0 ( 0.0%) |  5579 (61.6%) |     0 ( 0.0%)
+n_pyxis_pre_index                   | 11646 (100.0%) |     0 ( 0.0%) | 11341 (100.0%) |     0 ( 0.0%) |  9064 (100.0%) |     0 ( 0.0%)
+has_prior_admission                 | 11646 (100.0%) |  8296 (100.0%) | 11341 (100.0%) |  8601 (100.0%) |  9064 (100.0%) | 10878 (100.0%)
+hx_vte_deep_pe                      |  7104 (61.0%) |  4855 (58.5%) |  6978 (61.5%) |  4981 (57.9%) |  5630 (62.1%) |  6329 (58.2%)
+recent_surgery_28d_prior_adm        |  7104 (61.0%) |  4855 (58.5%) |  6978 (61.5%) |  4981 (57.9%) |  5630 (62.1%) |  6329 (58.2%)
+omr_bmi                             |  7980 (68.5%) |  4897 (59.0%) |  7847 (69.2%) |  5019 (58.4%) |  6402 (70.6%) |  6454 (59.3%)
+prior_ctpa_count                    | 11646 (100.0%) |  8296 (100.0%) | 11341 (100.0%) |  8601 (100.0%) |  9064 (100.0%) | 10878 (100.0%)
+lab_d_dimer_ordered                 | 11646 (100.0%) |  8296 (100.0%) | 11341 (100.0%) |  8601 (100.0%) |  9064 (100.0%) | 10878 (100.0%)
+lab_d_dimer_value                   |  2989 (25.7%) |  1079 (13.0%) |  2162 (19.1%) |   571 ( 6.6%) |   698 ( 7.7%) |   315 ( 2.9%)
+lab_troponin_t_ordered              | 11646 (100.0%) |  8296 (100.0%) | 11341 (100.0%) |  8601 (100.0%) |  9064 (100.0%) | 10878 (100.0%)
+lab_creatinine_ordered              | 11646 (100.0%) |  8296 (100.0%) | 11341 (100.0%) |  8601 (100.0%) |  9064 (100.0%) | 10878 (100.0%)
+
+=== TASK 4.9: CROSS-OFFSET CONSISTENCY ===
+CHECK 4.0.12 | condition: cross_offset_columns_identical | measured: True | status: PASS
+CHECK 4.0.13 | condition: cross_offset_row_order_identical | measured: True | status: PASS
+
+=== DECISIONS LOG (STEP 4) ===
+Decision D4.1: Race in primary model feature list
+  Evidence: Both modeling lists generated: v5_modeling_features_with_race.txt (118 features) and v5_modeling_features_without_race.txt (113 features).
+  Rule: Default per manual: primary = without race; race is a labelled sensitivity. Final choice confirmed in Step 7.
+  Outcome: PASS. Both lists written and frozen.
+Decision D4.2: Feature drop rules application
+  Evidence: 3 columns dropped label-free: lab_base_excess_ordered and lab_base_excess_hours_since (rule b: exact duplicates of pCO2), arrival_transport_OTHER (rule c: indicator with 21 ones < 30).
+  Rule: Apply rules (a-d), log, and list in review queue.
+  Outcome: PASS. 3 features dropped.
+Decision D4.3: Object / categorical dtype conversion
+  Evidence: All modeling columns in encoded matrices are strictly numeric (float64 or int8). Gender binary-encoded as gender_male. Race and arrival_transport one-hot encoded.
+  Rule: Never leave an object column in a modeling list.
+  Outcome: PASS. All modeling features are numeric.
+
+=== REVIEW QUEUE ===
+1. Dropped features: lab_base_excess_ordered (duplicate of lab_pco2_ordered), lab_base_excess_hours_since (duplicate of lab_pco2_hours_since), arrival_transport_OTHER (indicator with 21 ones < 30).
+NOT RUN: None.
+
+CONCLUSION: STEP 4: PASS

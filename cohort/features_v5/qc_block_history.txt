@@ -1,0 +1,67 @@
+STEP 3B: HISTORY FEATURE BLOCK QC REPORT
+Timestamp: 2026-10-26T19:00:26.987719+00:00
+
+Code map hash verification 'cohort/enrichment_v1/step2/icd_group_map_v1.csv': PASS
+Code map hash verification 'cohort/enrichment_v1/step2/surgery_code_map_v1.csv': PASS
+CHECK 3B.0 | condition: frozen_code_maps_hash_verified | measured: True | status: PASS
+--- Building History Block for offset 0h ---
+Events with prior admissions (dischtime < cutoff): 11,959 / 19,942 (59.97%)
+Straddling admissions count: 272 across 272 events
+Straddling admissions contributing diagnosis codes: 0
+Events with recent surgery within 28d on prior admission: 962
+Prevalence among events with prior admission:
+  hx_vte_deep_pe: 2,498 / 11,959 (20.89%)
+  hx_vte_superficial: 315 / 11,959 (2.63%)
+  hx_chronic_pe_pulm_heart: 182 / 11,959 (1.52%)
+  hx_cancer_dx: 3,579 / 11,959 (29.93%)
+  hx_cancer_personal_history: 2,538 / 11,959 (21.22%)
+  hx_heart_failure: 2,604 / 11,959 (21.77%)
+  hx_copd: 2,224 / 11,959 (18.60%)
+  hx_asthma: 2,377 / 11,959 (19.88%)
+  hx_ckd: 1,996 / 11,959 (16.69%)
+  hx_thrombophilia: 281 / 11,959 (2.35%)
+  recent_surgery_28d_prior_adm: 962 / 11,959 (8.04%)
+Audit timing check max_prior_adm_dischtime < cutoff violations: 0
+Audit timing check max_surgery_chartdate < cutoff.date() violations: 0
+Stage 1 comparison: all_admissions_dischtime_lt_cutoff = 11,965 (target: 11,965)
+Contract rule (hadm_id != event.hadm_id): 11,959 (delta = 6, fully explained by 6 post-discharge events with same hadm_id)
+CHECK 3B.1 | condition: stage1_target_11965_reconciled | measured: all=11965, contract=11959, delta=6_explained | status: PASS
+CHECK 3B.2 | condition: straddling_admissions_contribution == 0 | measured: 0 | status: PASS
+--- Building History Block for offset 1h ---
+Events with prior admissions (dischtime < cutoff): 11,959 / 19,942 (59.97%)
+Straddling admissions count: 255 across 255 events
+Straddling admissions contributing diagnosis codes: 0
+Events with recent surgery within 28d on prior admission: 963
+Prevalence among events with prior admission:
+  hx_vte_deep_pe: 2,498 / 11,959 (20.89%)
+  hx_vte_superficial: 315 / 11,959 (2.63%)
+  hx_chronic_pe_pulm_heart: 182 / 11,959 (1.52%)
+  hx_cancer_dx: 3,579 / 11,959 (29.93%)
+  hx_cancer_personal_history: 2,538 / 11,959 (21.22%)
+  hx_heart_failure: 2,604 / 11,959 (21.77%)
+  hx_copd: 2,224 / 11,959 (18.60%)
+  hx_asthma: 2,377 / 11,959 (19.88%)
+  hx_ckd: 1,996 / 11,959 (16.69%)
+  hx_thrombophilia: 281 / 11,959 (2.35%)
+  recent_surgery_28d_prior_adm: 963 / 11,959 (8.05%)
+Audit timing check max_prior_adm_dischtime < cutoff violations: 0
+Audit timing check max_surgery_chartdate < cutoff.date() violations: 0
+--- Building History Block for offset 3h ---
+Events with prior admissions (dischtime < cutoff): 11,959 / 19,942 (59.97%)
+Straddling admissions count: 236 across 236 events
+Straddling admissions contributing diagnosis codes: 0
+Events with recent surgery within 28d on prior admission: 965
+Prevalence among events with prior admission:
+  hx_vte_deep_pe: 2,498 / 11,959 (20.89%)
+  hx_vte_superficial: 315 / 11,959 (2.63%)
+  hx_chronic_pe_pulm_heart: 182 / 11,959 (1.52%)
+  hx_cancer_dx: 3,579 / 11,959 (29.93%)
+  hx_cancer_personal_history: 2,538 / 11,959 (21.22%)
+  hx_heart_failure: 2,604 / 11,959 (21.77%)
+  hx_copd: 2,224 / 11,959 (18.60%)
+  hx_asthma: 2,377 / 11,959 (19.88%)
+  hx_ckd: 1,996 / 11,959 (16.69%)
+  hx_thrombophilia: 281 / 11,959 (2.35%)
+  recent_surgery_28d_prior_adm: 965 / 11,959 (8.07%)
+Audit timing check max_prior_adm_dischtime < cutoff violations: 0
+Audit timing check max_surgery_chartdate < cutoff.date() violations: 0
