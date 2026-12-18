@@ -1,0 +1,7 @@
+RAD-DINO CXR EMBEDDING REPORT
+run_id: 20261105_213518
+output: F:/CHTR/CODE/cohort/cxr_embeddings_v1/cxr_emb_RAD_DINO_cls_518.parquet
+output_sha256: 95fa7dcd21accbc291ef36c7312d0c12af9625bbc56eabe189ab6bb5f383b79c
+checks: {"all_values_finite": true, "embedding_dimension": 768, "row_count": 3285, "shared_image_max_abs_diff": 0.0, "unique_note_ids_match_selection": true, "zero_rows": 0}
+preprocessing: official microsoft/rad-dino AutoImageProcessor; 518x518 center crop; CXR-specific normalization
+model: microsoft/rad-dino; frozen eval mode; no training

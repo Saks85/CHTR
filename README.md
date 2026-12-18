@@ -19,6 +19,7 @@ Event-level research pipeline for predicting pulmonary embolism before CTPA usin
 - `dataset.md`: local dataset-folder map and GitHub data-handling policy.
 - `cohort/ehr_feature_plan.md`: approved EHR feature dictionary and cutoff rules.
 - `cohort/preprocessing_decisions.md`: intended CXR preprocessing decisions.
+- `scripts/s08_rad_dino_embeddings.py`: extracts frozen 768-dimensional RAD-DINO CLS embeddings for the Step 8 CXR selection; outputs are stored alongside the DenseNet embeddings under `cohort/cxr_embeddings_v1/`.
 
 ## Data Policy
 
